@@ -12,5 +12,7 @@
     { "pattern": "superthoughts.com", "custom_domain": true },
     { "pattern": "preview.superthoughts.com", "custom_domain": true }
   ],
-  "assets": { "directory": "../_site", "binding": "ASSETS", "html_handling": "none", "not_found_handling": "none" }
+  "assets": { "directory": "../_site", "binding": "ASSETS", "html_handling": "none", "not_found_handling": "none",
+    // Audio and motion loops go through range.js so Range requests get 206 (iPhone Safari needs it). 2026-11-29.
+    "run_worker_first": ["/audio/*", "/images/art/*"] }
 }

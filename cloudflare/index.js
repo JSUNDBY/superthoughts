@@ -1,7 +1,11 @@
 // Runs only when no asset matches the path exactly (html_handling "none"), so files are served as they are named.
 // Mirrors GitHub Pages: /dir/ -> /dir/index.html, /page -> /page.html, /dir -> 301 /dir/, else the 404 page.
+import { serveMedia } from './range.js';
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
+    const media = await serveMedia(request, env, ctx);
+    if (media) return media;
     const url = new URL(request.url);
     const get = (path) => env.ASSETS.fetch(new URL(path, url.origin + '/'), request);
     const ok = async (path) => { const r = await get(path); return r.ok ? r : null; };

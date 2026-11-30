@@ -175,6 +175,11 @@ for page in OUT.rglob('*.html'):
  assert not desc or '\u2014' not in desc.group(1),f'em dash in description: {page.relative_to(OUT)}'
 for url in re.findall(r'\]\((https://superthoughts\.com/[^)]*)\)',(OUT/'llms.txt').read_text()):
  assert indexable(source(url)),f'llms.txt names a page that is missing or noindex: {url}'
+# Media sizes for HTTP Range (cloudflare/range.js): the assets binding streams files without a Content-Length,
+# so the Worker reads sizes from here. Written from the published files on every build so it cannot drift.
+media_sizes={'/'+p.relative_to(OUT).as_posix():p.stat().st_size for p in sorted(OUT.rglob('*')) if p.is_file() and p.suffix.lower() in ('.mp3','.m4a','.mp4') and p.relative_to(OUT).parts[0] in ('audio','images')}
+(OUT/'media-sizes.json').write_text(json.dumps(media_sizes,separators=(',',':')))
+print(f'media-sizes.json: {len(media_sizes)} files')
 (OUT/'.nojekyll').touch()
 (OUT/'404.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Come back to Superthoughts</title><body style="background:#131716;color:#f6f0e6;font:20px system-ui;padding:12vw"><h1>A new place to listen.</h1><p>This page has moved. Your next moment is in the library.</p><a style="color:inherit" href="/">Come back to Superthoughts →</a></body></html>')
 # Check the exact release worker and catalog after membership URL rewriting.
