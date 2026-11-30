@@ -146,7 +146,7 @@ today=__import__('datetime').date.today().isoformat()
 lines=['# Superthoughts','',
  f'> Superthoughts (superthoughts.com) publishes guided meditation sessions and original music, made to be listened to slowly. '
  f'Each session is built around one real moment, such as racing thoughts at bedtime, the Sunday scaries or the pause before saying yes. '
- f'{len(free_sessions)} sessions are free to stream on the site; more are part of a paid membership at members.superthoughts.com. '
+ f'The {len(free_sessions)} free sessions listed below stream on the site; more sessions are part of a paid membership at members.superthoughts.com. '
  'The recordings are for relaxation and attention, made as art. They are not medical or mental health care. '
  f'This file was generated {today}.','',
  '## Guides (one question, one practice)']
