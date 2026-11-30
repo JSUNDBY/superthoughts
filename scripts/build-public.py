@@ -97,7 +97,9 @@ for g in sorted((OUT/'guides').glob('*/index.html')):
  h1=_html.unescape(re.search(r'<h1>(.*?)</h1>',text).group(1))
  desc=_html.unescape(re.search(r'<meta name="description" content="([^"]*)"',text).group(1))
  guide_meta.append((slug,h1,desc))
- for sid in dict.fromkeys(re.findall(r'href="sessions/([a-z0-9-]+)/"',text)):links.setdefault(sid,[]).append((slug,h1))
+ cards=re.findall(r'class="guide-practice" href="sessions/([a-z0-9-]+)/"',text)
+ for sid in dict.fromkeys(re.findall(r'href="sessions/([a-z0-9-]+)/"',text)):links.setdefault(sid,[]).append((sid not in cards,slug,h1))
+links={sid:[(s,h) for _,s,h in sorted(v)[:2]] for sid,v in links.items()}  # card guides first, at most two
 by_id={item['id']:item for item in catalog}
 iso=lambda s:'PT'+(f'{s//60}M' if s>=60 else '')+(f'{s%60}S' if s%60 else '')
 pages=0
@@ -130,13 +132,16 @@ def changed(rel):
 sm=OUT/'sitemap.xml';text=sm.read_text()
 def stamp(m):
  if '<lastmod>' in m.group(0):return m.group(0)
- d=changed(source(m.group(1)))
+ rel=source(m.group(1));d=changed(rel)
+ sid=rel.split('/')[1] if rel.startswith('sessions/') else None
+ if d and sid in links:d=max([d]+[changed(f'guides/{s}/index.html') or d for s,_ in links[sid]])  # it shows those guides' titles
  return m.group(0) if not d else m.group(0).replace('</loc>',f'</loc><lastmod>{d}</lastmod>',1)
 text=re.sub(r'<url>\s*<loc>([^<]+)</loc>.*?</url>',stamp,text,flags=re.S);sm.write_text(text)
 locs=re.findall(r'<loc>([^<]+)</loc>',text)
 print(f"seo: sitemap {len(locs)} URLs, {text.count('<lastmod>')} with lastmod")
 # llms.txt (llmstxt.org): what the site is and where its answers live, regenerated every build.
-free_sessions=[i for i in catalog if i['id'] not in gated and not i.get('unlisted') and (OUT/f"sessions/{i['id']}/index.html").is_file()]
+indexable=lambda rel:(OUT/rel).is_file() and 'noindex' not in (OUT/rel).read_text(encoding='utf-8')
+free_sessions=[i for i in catalog if i['id'] not in gated and not i.get('unlisted') and indexable(f"sessions/{i['id']}/index.html")]
 today=__import__('datetime').date.today().isoformat()
 lines=['# Superthoughts','',
  f'> Superthoughts (superthoughts.com) publishes guided meditation sessions and original music, made to be listened to slowly. '
@@ -163,9 +168,13 @@ for page in OUT.rglob('*.html'):
  if rel=='index.html' or rel.startswith('guides/') or (rel.startswith('sessions/') and rel.count('/')==2 and page.parent.name in by_id):
   blocks=re.findall(r'<script type="application/ld\+json">(.*?)</script>',text,re.S)
   assert blocks,f'no JSON-LD: {rel}'
-  for b in blocks:json.loads(b)
+  for b in blocks:
+   data=json.loads(b)
+   if data.get('@type')=='AudioObject' and page.parent.name in gated:assert 'contentUrl' not in data,f'member audio exposed: {rel}'
+ desc=re.search(r'<meta name="description" content="([^"]*)"',text)
+ assert not desc or '\u2014' not in desc.group(1),f'em dash in description: {page.relative_to(OUT)}'
 for url in re.findall(r'\]\((https://superthoughts\.com/[^)]*)\)',(OUT/'llms.txt').read_text()):
- assert (OUT/source(url)).is_file(),f'llms.txt names a page not in the release: {url}'
+ assert indexable(source(url)),f'llms.txt names a page that is missing or noindex: {url}'
 (OUT/'.nojekyll').touch()
 (OUT/'404.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Come back to Superthoughts</title><body style="background:#131716;color:#f6f0e6;font:20px system-ui;padding:12vw"><h1>A new place to listen.</h1><p>This page has moved. Your next moment is in the library.</p><a style="color:inherit" href="/">Come back to Superthoughts →</a></body></html>')
 # Check the exact release worker and catalog after membership URL rewriting.

@@ -3,7 +3,8 @@
 User-agent: *
 Allow: /
 
-# Answer and citation engines (search indexes, and fetches made for a person asking a question)
+# Answer and citation engines (search indexes, and fetches made for a person asking a question),
+# plus Google-Extended and Applebot-Extended, the tokens that govern use in Gemini and Apple models
 User-agent: OAI-SearchBot
 User-agent: ChatGPT-User
 User-agent: PerplexityBot
