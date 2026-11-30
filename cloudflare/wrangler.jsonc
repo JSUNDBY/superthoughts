@@ -1,6 +1,7 @@
 // superthoughts.com on Workers static assets (D81, 2026-11-23). Files match first and never run the script;
 // index.js only resolves folder and extensionless addresses the way GitHub Pages did.
-// Launched 2026-11-24 (Josh): superthoughts.com and www are custom domains here; GitHub Pages is off.
+// Launched 2026-11-24 (Josh): superthoughts.com is a custom domain here; GitHub Pages is off.
+// www moved to the superthoughts-www-redirect Worker (www-redirect/) on 2026-11-29, a 301 to the apex.
 {
   "name": "superthoughts-site",
   "main": "index.js",
@@ -9,7 +10,6 @@
   // Preview for invited listeners before launch (Josh 2026-11-24). Same site as members.superthoughts.com, so member sign-in works here.
   "routes": [
     { "pattern": "superthoughts.com", "custom_domain": true },
-    { "pattern": "www.superthoughts.com", "custom_domain": true },
     { "pattern": "preview.superthoughts.com", "custom_domain": true }
   ],
   "assets": { "directory": "../_site", "binding": "ASSETS", "html_handling": "none", "not_found_handling": "none" }

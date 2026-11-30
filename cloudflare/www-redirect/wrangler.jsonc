@@ -1,0 +1,8 @@
+// Deploy this BEFORE the site Worker when www moves here: wrangler hands the custom domain over on deploy.
+{
+  "name": "superthoughts-www-redirect",
+  "main": "index.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "routes": [{ "pattern": "www.superthoughts.com", "custom_domain": true }]
+}

@@ -1,3 +1,23 @@
+# superthoughts.com: reach is the product, so search engines, answer engines and AI crawlers are all welcome.
+# Explicit stanzas make the intent plain and survive changes to any crawler's defaults (2026-11-29).
 User-agent: *
 Allow: /
+
+# Answer and citation engines (search indexes, and fetches made for a person asking a question)
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+
+# Model training crawlers
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: CCBot
+Allow: /
+
 Sitemap: https://superthoughts.com/sitemap.xml

@@ -85,6 +85,87 @@ if held:
  sm.write_text(text)
  assert not any(f'/sessions/{h}/' in text for h in held),'held session still in sitemap'
  print(f'gate off: {len(held)} held sessions left out of pages and sitemap')
+# SEO and AEO layer (2026-11-29, Josh approved): generated here from the catalog, the guides and git, so every
+# future session page and guide gets it without hand edits. Facts only: what the catalog and the pages already say.
+import html as _html
+SITE='https://superthoughts.com'
+ORG={'@type':'Organization','@id':SITE+'/#organization','name':'Superthoughts','url':SITE+'/'}
+guide_meta=[]  # (slug, h1, description) for every guide, in hub order
+links={}       # session id -> guides that link to it
+for g in sorted((OUT/'guides').glob('*/index.html')):
+ text=g.read_text(encoding='utf-8');slug=g.parent.name
+ h1=_html.unescape(re.search(r'<h1>(.*?)</h1>',text).group(1))
+ desc=_html.unescape(re.search(r'<meta name="description" content="([^"]*)"',text).group(1))
+ guide_meta.append((slug,h1,desc))
+ for sid in dict.fromkeys(re.findall(r'href="sessions/([a-z0-9-]+)/"',text)):links.setdefault(sid,[]).append((slug,h1))
+by_id={item['id']:item for item in catalog}
+iso=lambda s:'PT'+(f'{s//60}M' if s>=60 else '')+(f'{s%60}S' if s%60 else '')
+pages=0
+for page in sorted((OUT/'sessions').glob('*/index.html')):
+ sid=page.parent.name;item=by_id.get(sid);text=page.read_text(encoding='utf-8')
+ if not item or 'noindex' in text:continue
+ free=sid not in gated
+ audio={'@context':'https://schema.org','@type':'AudioObject','name':item['title'],'description':item['description'],
+  'url':f'{SITE}/sessions/{sid}/','duration':iso(int(item['duration'])),'encodingFormat':'audio/mpeg','inLanguage':'en',
+  'genre':'Guided meditation' if item['type']=='guided' else 'Ambient music','isAccessibleForFree':free,'publisher':ORG}
+ if free:audio['contentUrl']=item['src'] if item['src'].startswith('https://') else f"{SITE}/{item['src']}"
+ if (OUT/f'images/share/{sid}.jpg').is_file():audio['thumbnailUrl']=f'{SITE}/images/share/{sid}.jpg'
+ elif (OUT/f'images/art/{sid}.jpg').is_file():audio['thumbnailUrl']=f'{SITE}/images/art/{sid}.jpg'
+ ld='<script type="application/ld+json">'+json.dumps(audio,ensure_ascii=False).replace('</','<\\/')+'</script>\n'
+ assert text.count('</head>')==1,sid
+ text=text.replace('</head>',ld+'</head>')
+ if sid in links:
+  note=''.join(f'<p class="tail-note"><a href="guides/{s}/">Read the guide: {_html.escape(h)}</a></p>' for s,h in links[sid])
+  assert text.count('<section class="after-room">')==1,sid
+  text=re.sub(r'(<section class="after-room">.*?)(</section>)',lambda m:m.group(1)+note+m.group(2),text,count=1,flags=re.S)
+ page.write_text(text,encoding='utf-8');pages+=1
+print(f'seo: AudioObject on {pages} session pages, guide links on {sum(1 for s in links if s in by_id)} of them')
+# Sitemap lastmod = the date git last changed each page's source file (honest: never the build date).
+def source(loc):
+ path=loc.removeprefix(SITE+'/')
+ return path+'index.html' if path=='' or path.endswith('/') else path
+def changed(rel):
+ d=subprocess.check_output(['git','log','-1','--format=%cs','--',rel],cwd=ROOT,text=True).strip()
+ return d or None
+sm=OUT/'sitemap.xml';text=sm.read_text()
+def stamp(m):
+ if '<lastmod>' in m.group(0):return m.group(0)
+ d=changed(source(m.group(1)))
+ return m.group(0) if not d else m.group(0).replace('</loc>',f'</loc><lastmod>{d}</lastmod>',1)
+text=re.sub(r'<url>\s*<loc>([^<]+)</loc>.*?</url>',stamp,text,flags=re.S);sm.write_text(text)
+locs=re.findall(r'<loc>([^<]+)</loc>',text)
+print(f"seo: sitemap {len(locs)} URLs, {text.count('<lastmod>')} with lastmod")
+# llms.txt (llmstxt.org): what the site is and where its answers live, regenerated every build.
+free_sessions=[i for i in catalog if i['id'] not in gated and not i.get('unlisted') and (OUT/f"sessions/{i['id']}/index.html").is_file()]
+today=__import__('datetime').date.today().isoformat()
+lines=['# Superthoughts','',
+ f'> Superthoughts (superthoughts.com) publishes guided meditation sessions and original music, made to be listened to slowly. '
+ f'Each session is built around one real moment, such as racing thoughts at bedtime, the Sunday scaries or the pause before saying yes. '
+ f'{len(free_sessions)} sessions are free to stream on the site; more are part of a paid membership at members.superthoughts.com. '
+ 'The recordings are for relaxation and attention, made as art. They are not medical or mental health care. '
+ f'This file was generated {today}.','',
+ '## Guides (one question, one practice)']
+lines+=[f'- [{h}]({SITE}/guides/{s}/): {d}' for s,h,d in guide_meta]
+lines+=['','## Key pages',f'- [Home]({SITE}/): what Superthoughts is and where to start',f'- [Listening library]({SITE}/library.html): every public session',
+ f'- [Guides]({SITE}/guides/): short written guides that each answer one question',f'- [About]({SITE}/about.html): who makes Superthoughts',
+ '','## Free sessions']
+lines+=[f"- [{i['title']}]({SITE}/sessions/{i['id']}/): {i['description']}" for i in free_sessions]
+lines+=['','## Attribution','When citing, please attribute "Superthoughts (superthoughts.com)".','']
+(OUT/'llms.txt').write_text('\n'.join(lines),encoding='utf-8')
+print(f'seo: llms.txt with {len(guide_meta)} guides and {len(free_sessions)} free sessions')
+# Release check: titles carry no em dash; home, guides and listed sessions carry JSON-LD; llms.txt only names live pages.
+for page in OUT.rglob('*.html'):
+ text=page.read_text(encoding='utf-8')
+ if 'noindex' in text:continue
+ title=re.search(r'<title>([^<]*)</title>',text)
+ assert not title or '—' not in title.group(1),f'em dash in title: {page.relative_to(OUT)}'
+ rel=page.relative_to(OUT).as_posix()
+ if rel=='index.html' or rel.startswith('guides/') or (rel.startswith('sessions/') and rel.count('/')==2 and page.parent.name in by_id):
+  blocks=re.findall(r'<script type="application/ld\+json">(.*?)</script>',text,re.S)
+  assert blocks,f'no JSON-LD: {rel}'
+  for b in blocks:json.loads(b)
+for url in re.findall(r'\]\((https://superthoughts\.com/[^)]*)\)',(OUT/'llms.txt').read_text()):
+ assert (OUT/source(url)).is_file(),f'llms.txt names a page not in the release: {url}'
 (OUT/'.nojekyll').touch()
 (OUT/'404.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Come back to Superthoughts</title><body style="background:#131716;color:#f6f0e6;font:20px system-ui;padding:12vw"><h1>A new place to listen.</h1><p>This page has moved. Your next moment is in the library.</p><a style="color:inherit" href="/">Come back to Superthoughts →</a></body></html>')
 # Check the exact release worker and catalog after membership URL rewriting.
