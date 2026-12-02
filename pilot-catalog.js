@@ -174,20 +174,73 @@ window.STAccess = {
   el.append(join, ' or ', login, ' to listen.');
  };
 })();
-/* 2026-11-25 (Josh): after a free session ends, one quiet line about membership. Never on a member session. */
+/* After a free session ends (2026-11-25 line, widened 2026-12-02 draft): one next free session, the email list,
+   and one line about membership. Never on a member session, never for a member. The next session comes from the
+   free sessions the sitemap lists (same category first, picked at random), so a new free session joins with no change here.
+   Pages without the listening room (#room) keep the single membership line. */
 (() => {
  const A = window.STAccess;
  if (typeof document === 'undefined' || !A.on) return;
+ const KIT = 'https://app.kit.com/forms/10010941/subscriptions', JOINED = 'st-email-joined';
+ const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+ const join = () => el('a', {href: `${A.app}/join`, textContent: 'See membership'});
+ const minutes = s => `${Math.max(1, Math.round(s / 60))} min`;
+ async function nextFree(current) {
+  let listed;
+  try { listed = await (await fetch('/sitemap.xml', {cache: 'force-cache'})).text(); } catch { return null; }
+  const free = (window.STCatalog || []).filter(i => i.id !== current.id && location.pathname !== `/sessions/${i.id}/` && i.access !== 'member' && !i.unlisted
+   && !A.members.includes(i.id) && listed.includes(`/sessions/${i.id}/`));
+  const pick = list => list.length ? list[Math.floor(Math.random() * list.length)] : null;
+  return pick(free.filter(i => i.category === current.category)) || pick(free.filter(i => i.type === current.type)) || pick(free);
+ }
+ function honeypot() {
+  const label = el('label', {className: 'after-honeypot'}, 'Leave this field empty', el('input', {type: 'text', name: 'website', tabIndex: -1, autocomplete: 'off'}));
+  label.setAttribute('aria-hidden', 'true');
+  return label;
+ }
+ function emailForm() {
+  let joined = false; try { joined = localStorage.getItem(JOINED) === 'yes'; } catch {}
+  if (joined) return null;
+  const form = el('form', {action: KIT, method: 'post', className: 'after-email'},
+   el('p', {className: 'after-label', textContent: 'Hear when a new session is ready.'}),
+   el('div', {className: 'after-fields'},
+    el('label', {className: 'sr-only', htmlFor: 'after-email', textContent: 'Email address'}),
+    el('input', {id: 'after-email', type: 'email', name: 'email_address', placeholder: 'Email address', autocomplete: 'email', required: true, maxLength: 254}),
+    el('button', {type: 'submit', textContent: 'Join the email list'})),
+   el('label', {className: 'after-choice'}, el('input', {type: 'checkbox', name: 'newsletter_consent', value: 'yes', required: true}), ' I want to receive occasional Superthoughts emails.'),
+   honeypot(),
+   el('p', {className: 'after-small'}, 'Kit will send a confirmation email. You can unsubscribe whenever you like. ', el('a', {href: '/privacy.html', textContent: 'How we use your email'}), '.'));
+  form.addEventListener('submit', event => {
+   if (form.elements.website.value) { event.preventDefault(); return; }
+   try { localStorage.setItem(JOINED, 'yes'); } catch {}
+  });
+  return form;
+ }
  addEventListener('DOMContentLoaded', () => {
   const audio = document.getElementById('pilot-audio'), note = document.getElementById('resume-note');
   if (!audio || !note) return;
-  audio.addEventListener('ended', () => {
-   if ((audio.currentSrc || audio.src).startsWith(`${A.app}/audio/`)) return;
-   A.isMember().then(member => {
-    if (member) return;
-    note.textContent = `There are ${A.members.length} more sessions like this for members. `;
-    note.append(Object.assign(document.createElement('a'), {href: `${A.app}/join`, textContent: 'See membership'}));
-   });
+  const room = document.getElementById('room'), player = document.getElementById('player');
+  let shown = false;
+  // A second listen starts clean: the panel leaves when Play is pressed again.
+  audio.addEventListener('play', () => { document.getElementById('after-session')?.remove(); shown = false; });
+  audio.addEventListener('ended', async () => {
+   if (shown || (audio.currentSrc || audio.src).startsWith(`${A.app}/audio/`)) return;
+   shown = true;
+   if (await A.isMember()) { shown = false; return; }
+   if (!room || !player) { note.textContent = `There are ${A.members.length} more sessions like this for members. `; note.append(join()); return; }
+   const src = audio.currentSrc || audio.src;
+   const current = (window.STCatalog || []).find(i => i.src && new URL(i.src, document.baseURI).href === src) || {};
+   const next = await nextFree(current);
+   const panel = el('section', {id: 'after-session', className: 'after-session'});
+   panel.setAttribute('aria-label', 'After this session');
+   if (next) panel.append(el('p', {className: 'after-next'}, 'Another free session: ',
+    el('a', {href: `/sessions/${next.id}/`, textContent: next.title}), ` · ${minutes(next.duration)}`));
+   const form = emailForm(); if (form) panel.append(form);
+   panel.append(el('p', {className: 'after-members'}, `There are ${A.members.length} more sessions like this for members. `, join()));
+   player.after(panel);
+   // Bring it into view only when it sits below the screen; never pull a reader back up from the words.
+   if (panel.getBoundingClientRect().top > innerHeight && !document.fullscreenElement && !room.classList.contains('expanded'))
+    panel.scrollIntoView({block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
   });
  });
 })();

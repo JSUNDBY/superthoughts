@@ -43,3 +43,24 @@
 .separator{color:#eeede1d9}.time{color:#f2efe4}.playing small{color:#f2efe4e6}.player{background:#16121ad9}
 .player-controls button{color:#f4efe4;font-size:13px}
 @media(max-width:640px){.room-shade{background:linear-gradient(180deg,#0f0c12f2 0%,#0f0c12d9 50%,#0f0c12b3 70%,#0f0c12ee 100%)}.player-controls button{font-size:12px}}
+
+/* 2026-12-02 draft: what follows a free session (pilot-catalog.js). Same glass as the player, text 4.5:1 or better. */
+.room .player:has(+ .after-session){margin-bottom:16px}
+.after-session{width:min(860px,calc(100% - 80px));margin:0 auto 44px;padding:22px 30px 20px;border:1px solid #eeeece36;background:#16121ad9;backdrop-filter:blur(18px);color:#f4efe4;font-size:14px;line-height:1.55}
+.after-session a{color:#f6f2ea;text-underline-offset:4px}
+.after-session p{margin:0}
+.after-next{font-size:16px;padding-bottom:18px;border-bottom:1px solid #eeeece26}
+.after-email{padding:18px 0;border-bottom:1px solid #eeeece26;display:flex;flex-direction:column;gap:12px}
+.after-label{font-size:15px}
+.after-fields{display:flex;gap:10px;flex-wrap:wrap}
+.after-fields input{flex:1 1 220px;min-height:46px;padding:0 14px;background:#0f0c12;border:1px solid #eeeae38a;color:#f6f2ea;font:inherit;border-radius:4px}
+.after-fields input::placeholder{color:#c9c4ba}
+.after-fields button{min-height:46px;padding:0 20px;background:#ece2d0;color:#1c191c;border:0;border-radius:4px;font:inherit;font-weight:500;cursor:pointer}
+.after-fields button:hover{background:#fff0d8}
+.after-choice{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#e9e4da}
+.after-choice input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:#ece2d0}
+.after-small{font-size:12px;color:#d6d1c7}
+.after-honeypot{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.after-members{padding-top:16px;font-size:13px;color:#e9e4da}
+@media(max-width:640px){.after-session{width:calc(100% - 32px);margin-bottom:24px;padding:18px 18px 16px}.room .player:has(+ .after-session){margin-bottom:12px}}
+.room:is(:fullscreen,.expanded):has(.after-session){overflow-y:auto}
