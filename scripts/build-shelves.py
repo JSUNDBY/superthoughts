@@ -142,7 +142,7 @@ if sound:
 
 need_links = ''.join(f'<a href="library.html?need={n["id"]}">{e(n["name"])}</a>' for n in need_list if any(n['id'] in s.get('needs', []) for s in sessions))
 
-home = f"""{head('Superthoughts. Make room for bigger thoughts.', "Guided sessions and original music. Put on headphones, close your eyes, and let the space open up.", 'https://superthoughts.com/', 'Superthoughts. Make room for bigger thoughts.')}
+home = f"""{head('Superthoughts. Make space for bigger thoughts.', "Guided sessions and original music. Put on headphones, close your eyes, and let the space open up.", 'https://superthoughts.com/', 'Superthoughts. Make space for bigger thoughts.')}
 <body class="threshold home-page page-home">
   <a class="th-skip" href="#main">Skip to content</a>
 {header('home')}
@@ -151,7 +151,7 @@ home = f"""{head('Superthoughts. Make room for bigger thoughts.', "Guided sessio
       <div class="th-light" aria-hidden="true"><span class="teal"></span><span class="glow"></span><span class="seam"></span><span class="shade"></span><span class="grain"></span></div>
       <div class="th-wrap">
         <p class="th-label">Deep listening</p>
-        <h1 id="welcome-title">Make room for bigger thoughts.</h1>
+        <h1 id="welcome-title">Make space for bigger thoughts.</h1>
         <p class="lede">Guided sessions and original music. Put on headphones, close your eyes, and let the space open up.</p>
         <div class="th-actions">
           <a class="th-button" href="still-enough.html"><i class="th-play" aria-hidden="true"></i>Begin with Still Enough to Listen <span>9 min</span></a>
