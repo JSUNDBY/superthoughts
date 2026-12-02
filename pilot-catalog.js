@@ -175,13 +175,14 @@ window.STAccess = {
  };
 })();
 /* After a free session ends (2026-11-25 line, widened 2026-12-02 draft): one next free session, the email list,
-   and one line about membership. Never on a member session, never for a member. The next session comes from the
+   and one line about membership. Signups post to the Kit form "Superthoughts: after a session" so their source shows in Kit;
+   Kit's thank-you pages (email-check-inbox.html, email-confirmed.html) set st-email-joined, which hides the form after any signup. Never on a member session, never for a member. The next session comes from the
    free sessions the sitemap lists (same category first, picked at random), so a new free session joins with no change here.
    Pages without the listening room (#room) keep the single membership line. */
 (() => {
  const A = window.STAccess;
  if (typeof document === 'undefined' || !A.on) return;
- const KIT = 'https://app.kit.com/forms/10010941/subscriptions', JOINED = 'st-email-joined';
+ const KIT = 'https://app.kit.com/forms/10275318/subscriptions', JOINED = 'st-email-joined';
  const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
  const join = () => el('a', {href: `${A.app}/join`, textContent: 'See membership'});
  const minutes = s => `${Math.max(1, Math.round(s / 60))} min`;
@@ -211,8 +212,7 @@ window.STAccess = {
    honeypot(),
    el('p', {className: 'after-small'}, 'Kit will send a confirmation email. You can unsubscribe whenever you like. ', el('a', {href: '/privacy.html', textContent: 'How we use your email'}), '.'));
   form.addEventListener('submit', event => {
-   if (form.elements.website.value) { event.preventDefault(); return; }
-   try { localStorage.setItem(JOINED, 'yes'); } catch {}
+   if (form.elements.website.value) event.preventDefault();
   });
   return form;
  }
