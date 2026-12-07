@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Watershed guests: Superthoughts</title>
+<meta name="description" content="Guided sessions and original music for after your bath at Watershed. Three picks to start, free to play.">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:'Manrope';font-style:normal;font-weight:300 600;font-display:swap;src:url(/fonts/manrope-latin.woff2) format('woff2')}
+:root{
+  --bg:#0b1512;          /* Superthoughts base */
+  --ink:#f3ead9;         /* Superthoughts cream */
+  --sand:#d6ccb8;        /* Superthoughts body text */
+  --muted:#bfb5a2;
+  --cobalt:#151fe1;      /* Watershed cobalt */
+  --mint:#8aecc0;        /* Watershed mint */
+  --line:rgba(243,234,217,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--sand);background:var(--bg);line-height:1.55;font-weight:400;-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
+a{color:inherit}
+
+/* The water: a dim cobalt-to-aqua horizon, Superthoughts' horizon idea in Watershed's colors */
+.water{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.water::before,.water::after{content:"";position:absolute;left:-20%;right:-20%;border-radius:50%}
+.water::before{top:34%;height:46%;background:radial-gradient(ellipse at 50% 40%,rgba(21,31,225,.62),rgba(21,31,225,.16) 45%,transparent 70%);filter:blur(10px);animation:breathe 14s ease-in-out infinite}
+.water::after{top:52%;height:8%;background:radial-gradient(ellipse at 50% 50%,rgba(138,236,192,.30),transparent 70%);filter:blur(6px);animation:breathe 14s ease-in-out infinite reverse}
+.water i{position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,rgba(11,21,18,.55) 30%,rgba(11,21,18,.35) 55%,rgba(11,21,18,.85) 80%,var(--bg) 100%)}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.06);opacity:1}}
+@media (prefers-reduced-motion:reduce){.water::before,.water::after{animation:none}}
+
+.wrap{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:28px 22px 56px}
+.lockup{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink)}
+.lockup .plus{color:var(--mint);letter-spacing:0}
+.lockup .ws{text-transform:lowercase;letter-spacing:.06em;font-size:15px;font-weight:500}
+
+header.hero{padding:16vh 0 34px}
+.kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mint);margin-bottom:14px}
+h1{font-weight:300;font-size:clamp(38px,9vw,56px);line-height:1.06;letter-spacing:-.02em;color:var(--ink);margin-bottom:18px}
+.lede{font-size:17px;color:var(--sand);max-width:30em}
+
+h2{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:34px 0 12px}
+.picks{list-style:none;display:grid;gap:10px}
+.pick a{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:baseline;text-decoration:none;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(11,21,18,.72)}
+.pick a:hover,.pick a:focus-visible{border-color:rgba(138,236,192,.55);outline:none}
+.pick .when{grid-column:1/-1;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mint)}
+.pick .title{font-size:19px;color:var(--ink);font-weight:500}
+.pick .len{font-size:14px;color:var(--muted)}
+.pick .what{grid-column:1/-1;font-size:15px;color:var(--sand)}
+.free{margin-top:12px;font-size:14px;color:var(--muted)}
+
+.more{margin-top:34px;padding:20px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(11,21,18,.72)}
+.more p{font-size:15px}
+.more .price{color:var(--ink);margin-top:6px}
+.btn{display:inline-block;margin-top:14px;padding:12px 18px;border-radius:10px;background:var(--ink);color:#10211f;text-decoration:none;font-weight:500;font-size:15px}
+
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer a{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="water" aria-hidden="true"><i></i></div>
+<main class="wrap">
+  <div class="lockup" aria-label="watershed and Superthoughts">
+    <span class="ws">watershed</span><span class="plus">+</span><span>Superthoughts</span>
+  </div>
+
+  <header class="hero">
+    <p class="kicker">For watershed guests</p>
+    <h1>Keep the quiet going.</h1>
+    <p class="lede">The bathing ritual ends with rest. These sessions are for the rest that comes after: a few spoken words, room to breathe, and music made for each one. Put on headphones and press play.</p>
+  </header>
+
+  <h2>Start with one</h2>
+  <ul class="picks">
+    <li class="pick"><a href="https://superthoughts.com/sessions/three-minute-reset/">
+      <span class="when">When you get home</span>
+      <span class="title">Three Minute Reset</span><span class="len">3 min</span>
+      <span class="what">The breath, the weight of your body, and what is already true right now.</span>
+    </a></li>
+    <li class="pick"><a href="https://superthoughts.com/still-enough.html">
+      <span class="when">When you have ten quiet minutes</span>
+      <span class="title">Still Enough to Listen</span><span class="len">9 min</span>
+      <span class="what">Be still, notice your breath, and perhaps hear your heartbeat.</span>
+    </a></li>
+    <li class="pick"><a href="https://superthoughts.com/sessions/letting-go-into-sleep/">
+      <span class="when">Tonight, in bed</span>
+      <span class="title">Letting go into sleep</span><span class="len">30 min</span>
+      <span class="what">Breathe out the day and let your body grow heavy. Twenty minutes of guidance, then ten of quiet sound.</span>
+    </a></li>
+  </ul>
+  <p class="free">Ten sessions are always free. No account needed.</p>
+
+  <section class="more">
+    <p>The whole library has 63 member sessions, each with its own music, and new ones most weeks.</p>
+    <p class="price">$12.99 a month or $99 a year.</p>
+    <a class="btn" href="https://members.superthoughts.com/join">See membership</a>
+  </section>
+
+  <footer>
+    <p>Superthoughts is made in Minneapolis. Your next bath: <a href="https://www.watershedspa.com/">watershedspa.com</a></p>
+  </footer>
+</main>
+</body>
+</html>
