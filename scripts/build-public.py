@@ -13,6 +13,8 @@ files += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'images/session-c
 files += ['email-check-inbox.html', 'email-confirmed.html', 'email-confirmation.css']
 # Partner doorway: superthoughts.com/watershed for Watershed spa guests (table-card QR). Josh approved 2026-12-07. noindex.
 files += ['watershed/index.html']
+# Room: all-day sound and light for a spa or quiet room, played or left alone. Josh asked to publish it 2026-12-08. noindex.
+files += ['room/index.html','room/room.js','room/schedule.js','room/render.js','room/render.html','room/engine/soundbath.js']
 if (ROOT/'images/art/still-enough-motion-loop.mp4').is_file():files.append('images/art/still-enough-motion-loop.mp4')
 access=json.loads(subprocess.check_output(['node','-e',"global.window={};require('./pilot-catalog.js');console.log(JSON.stringify(window.STAccess))"],cwd=ROOT))
 # Gate off: held sessions (members app only) publish no page; their old paths become the library redirect below.

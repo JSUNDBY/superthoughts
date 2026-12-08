@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b09">
+<title>Room: Superthoughts</title>
+<meta name="description" content="Sound and light for a quiet room. A held tone in C and one soft horizon of light that move with the time of day.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<style>
+  @font-face { font-family: "Manrope"; src: url("/fonts/manrope-latin.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+  html, body { margin: 0; height: 100%; background: #0b0b09; overflow: hidden; }
+  body { font-family: "Manrope", system-ui, sans-serif; color: #e9e1d2; -webkit-font-smoothing: antialiased; }
+  body.idle { cursor: none; }
+  #light { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #door { position: fixed; inset: 0; display: grid; place-items: center; transition: opacity 3s ease; }
+  #door.away { opacity: 0; pointer-events: none; }
+  .door-inner { text-align: center; max-width: 30rem; padding: 2rem; }
+  .eyebrow { font-size: .72rem; letter-spacing: .32em; text-transform: uppercase; color: #cdbf9f; margin: 0 0 1.4rem; }
+  h1 { font-weight: 200; font-size: clamp(2.2rem, 5vw, 3.4rem); letter-spacing: .01em; margin: 0 0 1rem; }
+  p.lede { font-weight: 300; font-size: 1.05rem; line-height: 1.6; color: #d8cfbf; margin: 0 0 2.2rem; }
+  #begin { font: inherit; font-size: .8rem; letter-spacing: .28em; text-transform: uppercase; color: #f3ead9;
+    background: rgba(255, 240, 210, .06); border: 1px solid rgba(243, 222, 180, .45); border-radius: 999px;
+    padding: 1rem 2.4rem; cursor: pointer; transition: background .4s, border-color .4s; }
+  #begin:hover, #begin:focus-visible { background: rgba(255, 240, 210, .12); border-color: rgba(243, 222, 180, .8); outline: none; }
+  .note { margin-top: 1.6rem; font-size: .78rem; color: #b9ae99; letter-spacing: .04em; }
+  #label { position: fixed; left: 2.2rem; bottom: 2rem; font-size: .72rem; letter-spacing: .3em; text-transform: uppercase;
+    color: #d9ccb2; opacity: 0; transition: opacity 2.5s ease; pointer-events: none; }
+  #label.on { opacity: .75; }
+  /* controls: hidden until someone moves, never on screen in an unattended room */
+  #controls { position: fixed; right: 2rem; bottom: 1.6rem; font: inherit; font-size: .72rem; letter-spacing: .26em; text-transform: uppercase;
+    color: #e9e1d2; background: rgba(11, 11, 9, .55); border: 1px solid rgba(243, 222, 180, .35); border-radius: 999px;
+    padding: .7rem 1.3rem; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 1.2s ease; }
+  #controls.on { opacity: .9; pointer-events: auto; }
+  #panel { position: fixed; left: 50%; bottom: 4.6rem; transform: translate(-50%, 1rem); width: min(60rem, calc(100vw - 2rem));
+    max-height: calc(100vh - 7rem); overflow: auto; box-sizing: border-box;
+    background: rgba(12, 13, 12, .82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(243, 222, 180, .18); border-radius: 18px; padding: 1.3rem 1.5rem 1.4rem;
+    opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .6s ease, transform .6s ease, visibility 0s linear .6s; }
+  #panel.open { opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0); transition: opacity .6s ease, transform .6s ease; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.2rem; margin: 0 0 1rem; }
+  .row:last-child { margin-bottom: 0; }
+  .group { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .k { font-size: .68rem; letter-spacing: .24em; text-transform: uppercase; color: #c4b89f; min-width: 6.5rem; }
+  #panel button, #renderDlg button { font: inherit; font-size: .9rem; color: #e9e1d2; background: rgba(255, 240, 210, .05);
+    border: 1px solid rgba(243, 222, 180, .28); border-radius: 999px; padding: .55rem 1rem; cursor: pointer; transition: background .3s, border-color .3s; }
+  #panel button:hover, #renderDlg button:hover { border-color: rgba(243, 222, 180, .65); }
+  #panel button:focus-visible, #renderDlg button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid #e8c98f; outline-offset: 2px; }
+  #panel button[aria-pressed="true"] { background: rgba(243, 214, 160, .2); border-color: rgba(243, 222, 180, .85); color: #fff7e8; }
+  #voicings button { min-width: 6.6rem; padding: .8rem 1rem; }
+  #shift { border-color: rgba(232, 201, 143, .7) !important; }
+  .spacer { flex: 1; }
+  select, input[type=range] { font: inherit; font-size: .9rem; color: #e9e1d2; background: #1a1a17; border: 1px solid rgba(243, 222, 180, .3); border-radius: 8px; padding: .45rem .6rem; }
+  input[type=range] { padding: 0; accent-color: #e8c98f; width: 10rem; background: transparent; border: 0; }
+  #close { padding: .45rem .9rem !important; font-size: .8rem !important; }
+  #renderDlg { background: #12130f; color: #e9e1d2; border: 1px solid rgba(243, 222, 180, .25); border-radius: 16px; padding: 1.6rem 1.8rem; width: min(30rem, calc(100vw - 2rem)); box-sizing: border-box; }
+  #renderDlg::backdrop { background: rgba(0, 0, 0, .55); }
+  #renderDlg h2 { font-weight: 300; font-size: 1.5rem; margin: 0 0 .6rem; }
+  #renderDlg p { font-size: .95rem; line-height: 1.55; color: #d8cfbf; margin: 0 0 1rem; }
+  #renderDlg label { display: block; font-size: .68rem; letter-spacing: .24em; text-transform: uppercase; color: #c4b89f; margin: 0 0 .35rem; }
+  #renderDlg select { width: 100%; margin: 0 0 1rem; }
+  #rBar { width: 100%; height: .5rem; accent-color: #e8c98f; margin: .4rem 0 .6rem; }
+  #rStatus { min-height: 1.5em; font-size: .88rem !important; }
+  .actions { display: flex; gap: .6rem; justify-content: flex-end; margin-top: .4rem; }
+  #rGo { background: rgba(243, 214, 160, .18) !important; border-color: rgba(243, 222, 180, .8) !important; }
+  @media (max-width: 640px) { .k { min-width: 100%; } #panel { bottom: 4.2rem; padding: 1rem; } }
+</style>
+</head>
+<body>
+<canvas id="light" aria-hidden="true"></canvas>
+<div id="door">
+  <div class="door-inner">
+    <p class="eyebrow">Superthoughts · Room</p>
+    <h1>Sound and light for the room</h1>
+    <p class="lede">A held tone in C and one soft horizon of light. It moves with the time of day and never repeats. Start it once and leave it, or open the controls and play it.</p>
+    <button id="begin" type="button">Begin</button>
+    <p class="note">Now: <span id="now"></span></p>
+  </div>
+</div>
+<div id="label" role="status" aria-live="polite"></div>
+<button id="controls" type="button" aria-controls="panel" aria-expanded="false">Controls</button>
+<section id="panel" aria-label="Controls">
+  <div class="row">
+    <span class="k">Room</span>
+    <div class="group"><button id="follow" type="button">Follow the day</button><button id="holdBtn" type="button">Hold</button></div>
+    <span class="spacer"></span>
+    <button id="shift" type="button" title="A new voicing and character (S)">Shift</button>
+    <button id="close" type="button">Close</button>
+  </div>
+  <div class="row"><span class="k">Voicing</span><div class="group" id="voicings"></div></div>
+  <div class="row"><span class="k">Character</span><div class="group" id="characters"></div><button id="ebb" type="button">Breathing on</button></div>
+  <div class="row"><span class="k">Field</span><div class="group" id="fields"></div></div>
+  <div class="row">
+    <span class="k">Level</span><input id="vol" type="range" min="5" max="100" aria-label="Volume">
+    <label class="k" for="sleep" style="min-width:auto">Sleep</label>
+    <select id="sleep"><option value="0">Off</option><option value="15">15 min</option><option value="30">30 min</option><option value="60">1 hour</option><option value="90">90 min</option><option value="120">2 hours</option></select>
+    <span class="spacer"></span>
+    <button id="render" type="button">Render a file</button>
+  </div>
+</section>
+<dialog id="renderDlg" aria-labelledby="rTitle">
+  <h2 id="rTitle">Render a file</h2>
+  <p id="rWhat"></p>
+  <label for="rLen">Length</label>
+  <select id="rLen"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60" selected>1 hour</option><option value="120">2 hours</option><option value="240">4 hours</option></select>
+  <label for="rLevel">Level</label>
+  <select id="rLevel"><option value="-20" selected>Spa and sleep (−20 LUFS)</option><option value="-14">Video and streaming (−14 LUFS)</option></select>
+  <p id="rNote" hidden>Files over an hour need Chrome or Edge, which can write straight to disk.</p>
+  <p>A 24-bit, 48 kHz WAV, made faster than real time.</p>
+  <progress id="rBar" max="1" value="0"></progress>
+  <p id="rStatus" role="status" aria-live="polite"></p>
+  <div class="actions"><button id="rStop" type="button" hidden>Stop</button><button id="rClose" type="button">Close</button><button id="rGo" type="button">Render</button></div>
+</dialog>
+<script type="module" src="/room/room.js"></script>
+</body>
+</html>
