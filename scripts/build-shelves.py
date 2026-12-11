@@ -121,11 +121,14 @@ DOOR_NEEDS = {'morning', 'sleep', 'smoking', 'eating'}  # already a door, so not
 
 free_count = sum(1 for s in sessions if s['free'])
 # 2026-11-25 (Josh): the join page had no door from the site. One quiet band on home and library.
+# 2026-12-11 (Josh): holiday price through January 31, no member counts; the script swaps in the $99 text after the date.
 MEMBER_BAND = f"""    <section class="th-section th-member" aria-labelledby="member-title"><div class="th-wrap">
       <p class="th-label">Membership</p>
       <h2 id="member-title">The whole library, whenever you need it.</h2>
-      <p class="intro">{len(_members)} member sessions, each with its own music, and new ones most weeks. The free sessions stay free for everyone.</p>
-      <p class="intro">The first 100 members pay $69 a year, and that price holds for as long as you stay. Founding members can also ask for a session they need.</p>
+      <p class="intro">Put on headphones and let the day slow. A few quiet words, long pauses, and music made for each session, so your breath can lengthen and your body can settle. New sessions arrive most weeks.</p>
+      <p class="intro" data-holiday>Join by January 31 for our holiday price: $69 a year, held for as long as you stay, and you can ask us for a session you need. From February, membership is $99 a year. The free sessions stay free for everyone.</p>
+      <p class="intro" data-after-holiday hidden>Membership is $99 a year, or $12.99 a month. The free sessions stay free for everyone.</p>
+      <script>/* Holiday price ends January 31, 2027, end of day Central. Remove after February 1 and keep the data-after-holiday text. */if(Date.now()>=Date.parse('2027-02-01T06:00:00Z')){{document.querySelectorAll('[data-holiday]').forEach(function(e){{e.hidden=true}});document.querySelectorAll('[data-after-holiday]').forEach(function(e){{e.hidden=false}})}}</script>
       <div class="th-actions"><a class="th-button" href="{JOIN}">See membership</a><a class="th-link" href="https://members.superthoughts.com/login">Already a member? Sign in</a></div>
     </div></section>"""
 # 2026-11-24: one per shelf, and a series shows its first session, so a new series can't fill "New here" with its last parts.
