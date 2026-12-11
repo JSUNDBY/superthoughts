@@ -71,6 +71,21 @@
  ],
  "sessions": [
   {
+   "key": "before-surgery",
+   "href": "/sessions/before-surgery/",
+   "num": 70,
+   "title": "Before Surgery",
+   "line": "For the days or hours before an operation.",
+   "starts": "Starts with a welcome, then a slow settling into a deep, comfortable rest.",
+   "length": "17 min",
+   "moment": "still",
+   "free": true,
+   "needs": [
+    "body",
+    "stress"
+   ]
+  },
+  {
    "key": "your-own-way-forward",
    "href": "/sessions/your-own-way-forward/",
    "num": 69,

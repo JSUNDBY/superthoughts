@@ -951,6 +951,20 @@
     "flip": true,
     "glow": 0.5807703780010343
    }
+  },
+  {
+   "slug": "before-surgery",
+   "title": "Before Surgery",
+   "recipe": {
+    "room": "#0f1a2a",
+    "pair": 1,
+    "horizontal": true,
+    "pos": 0.622480522301048,
+    "width": 0.18780496472958474,
+    "tilt": 0.1409403163846582,
+    "flip": true,
+    "glow": 0.5709120568353683
+   }
   }
  ]
 }

@@ -132,7 +132,8 @@ const LIGHT_PALETTES = {
   cEatiSens: {shadow:'#141c24', base:'#2f3c4c', fold:'#50657c', lit:'#dacd77', light:'#f3eece', edge:'#a6894e', air:'#95a7bb', reflection:'#e3e38c', undertone:'#7088a4'},
   cStorTell: {shadow:'#161424', base:'#322f4c', fold:'#56507c', lit:'#87da77', light:'#d4f3ce', edge:'#6fa64e', air:'#9a95bb', reflection:'#8fe38c', undertone:'#7770a4'},
   cEmotWeat: {shadow:'#201424', base:'#442f4c', fold:'#70507c', lit:'#daa577', light:'#f3dfce', edge:'#a6664e', air:'#b195bb', reflection:'#e3c08c', undertone:'#9670a4'},
-  cYourForw: {shadow:'#24141f', base:'#4c2f42', fold:'#7c506d', lit:'#b2da77', light:'#e4f3ce', edge:'#95a64e', air:'#bb95af', reflection:'#b5e38c', undertone:'#a47092'}
+  cYourForw: {shadow:'#24141f', base:'#4c2f42', fold:'#7c506d', lit:'#b2da77', light:'#e4f3ce', edge:'#95a64e', air:'#bb95af', reflection:'#b5e38c', undertone:'#a47092'},
+  cBefoSurg: {shadow:'#0d1416', base:'#1b2a2e', fold:'#2f4a50', lit:'#9fcfd2', light:'#e6f4f3', edge:'#6fa9ae', air:'#20343a', reflection:'#e6f4f3', undertone:'#2a4146'}
 };
 function rgba(hex, opacity) {
   return `rgba(${parseInt(hex.slice(1,3),16)},${parseInt(hex.slice(3,5),16)},${parseInt(hex.slice(5,7),16)},${opacity})`;
