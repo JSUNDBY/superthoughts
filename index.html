@@ -1,100 +1,249 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0b1512">
-  <title>Superthoughts: guided meditation and original music</title>
-  <meta name="description" content="Guided meditation sessions and original music. Put on headphones, close your eyes, and let the space open up.">
-  <script>(function(){try{var t=localStorage.getItem('st-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
-  <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="threshold.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://superthoughts.com/#organization", "name": "Superthoughts", "alternateName": ["Super Thoughts", "superthoughts."], "url": "https://superthoughts.com/", "logo": {"@type": "ImageObject", "url": "https://superthoughts.com/images/app-icon-512.png", "width": 512, "height": 512}, "description": "Guided meditation sessions and original music, made to be listened to slowly.", "founder": {"@type": "Person", "name": "Josh Sundby", "url": "https://superthoughts.com/about.html"}}, {"@type": "WebSite", "@id": "https://superthoughts.com/#website", "name": "Superthoughts", "alternateName": "Super Thoughts", "url": "https://superthoughts.com/", "inLanguage": "en", "publisher": {"@id": "https://superthoughts.com/#organization"}}]}</script>
-  <link rel="canonical" href="https://superthoughts.com/"><link rel="icon" href="images/favicon.svg"><link rel="manifest" href="pilot.webmanifest"><meta property="og:type" content="website"><meta property="og:url" content="https://superthoughts.com/"><meta property="og:title" content="Superthoughts. Make space for bigger thoughts."><meta property="og:description" content="Guided sessions and original music. Put on headphones, close your eyes, and let the space open up."><meta property="og:image" content="https://superthoughts.com/images/og-listening.png"><meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://superthoughts.com/"><link rel="manifest" href="pilot.webmanifest"><meta property="og:type" content="website"><meta property="og:url" content="https://superthoughts.com/"><meta property="og:title" content="Superthoughts. Make space for bigger thoughts."><meta property="og:description" content="Guided sessions and original music. Put on headphones, close your eyes, and let the space open up."><meta property="og:image" content="https://superthoughts.com/images/og-listening.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0d1e20">
+<title>Superthoughts · Guided meditation and original music</title>
+<meta name="description" content="Listen to guided meditations and original music for the first minutes of the morning, the hours between and the edge of sleep.">
+<link rel="icon" href="data:,">
+<link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/listening/reading/morning.webp" type="image/webp" media="(max-aspect-ratio: 3/4)" as="image">
+<link rel="stylesheet" href="/listening/site.css">
+<script defer src="/listening/tracks.js"></script>
+<script defer src="/listening/studio.js"></script>
+<script defer src="/listening/listening.js"></script>
+<script defer src="/pilot-catalog.js"></script>
+<script type="module" src="/listening/home.js"></script>
+<script type="module" src="/pilot-analytics.js"></script>
+<script defer src="/newsletter.js"></script>
 </head>
-<body class="threshold home-page page-home">
-  <a class="th-skip" href="#main">Skip to content</a>
-  <header class="th-header"><div class="th-wrap">
-    <a class="th-brand" href="index.html">Superthoughts</a>
-    <nav class="th-nav" aria-label="Main navigation">
-      <a href="library.html">Library</a>
-      <a class="hide-sm" href="about.html">About</a>
-      <a href="https://members.superthoughts.com/join"><span class="hide-sm">Membership</span><span class="sm-only">Join</span></a>
-      <button class="th-theme" type="button">Light</button>
-    </nav>
-  </div></header>
-  <main id="main">
-    <section class="th-arrival" aria-labelledby="welcome-title">
-      <div class="th-light" aria-hidden="true"><span class="teal"></span><span class="glow"></span><span class="seam"></span><span class="shade"></span><span class="grain"></span></div>
-      <div class="th-wrap">
-        <p class="th-label">Deep listening</p>
-        <h1 id="welcome-title">Make space for bigger thoughts.</h1>
-        <p class="lede">Guided sessions and original music. Put on headphones, close your eyes, and let the space open up.</p>
-        <div class="th-actions">
-          <a class="th-button" href="still-enough.html"><i class="th-play" aria-hidden="true"></i>Begin with Still Enough to Listen <span>9 min</span></a>
-          <a class="th-link" href="#find">Find a session <span aria-hidden="true">→</span></a>
-        </div>
-        <p class="th-free">Ten sessions are always free.</p>
+<body class="listening-home">
+<a class="skip" href="#collection">Skip to the collection</a>
+<header>
+  <a href="#hero" class="brand" aria-label="Superthoughts home">Superthoughts</a>
+  <nav aria-label="Main">
+    <button data-action="library" aria-label="Library"><i data-icon="search"></i><span>Library</span></button>
+    <button data-jump="music">Music</button>
+    <button data-panel="about">About</button>
+    <button class="join" data-jump="membership">Membership</button>
+  </nav>
+  <button class="menu" data-panel="menu" aria-label="Open navigation"><i data-icon="menu"></i></button>
+</header>
+<main>
+  <noscript><p class="static-links"><a href="/sessions/before-you-pick-up-the-phone/">Listen to Before You Check Anything</a> · <a href="/library.html">Library</a> · <a href="https://members.superthoughts.com/join">Membership</a></p></noscript>
+  <section id="hero" aria-labelledby="welcome">
+    <picture class="landscape"><source id="mobileForest" srcset="/listening/reading/morning.webp" type="image/webp" media="(max-aspect-ratio: 3/4)"><img id="forest" fetchpriority="high" src="/images/session-covers/before-you-pick-up-the-phone.jpg" alt="" width="1200" height="707"></picture>
+    <div class="nature arrival">
+      <div class="intro">
+        <h1 id="welcome">Make space for<br>bigger thoughts.</h1>
+        <p>Guided meditation and original music.<br>A few words, and room to breathe.</p>
+        <button class="entry" id="begin" data-id="before-you-pick-up-the-phone">
+          <span class="disc"><i data-icon="play"></i></span>
+          <span>Begin listening<small aria-live="polite" id="firstTitle">Before You Check Anything · 7 min</small></span>
+        </button>
       </div>
-    </section>
-
-    <section class="th-section" id="find" aria-labelledby="find-title"><div class="th-wrap">
-      <div class="th-head"><div><h2 id="find-title">Find a session</h2><p class="intro">Choose what you need. Each session is a few spoken words, room to breathe, and music made for it.</p></div><a class="th-link" href="library.html">All 68 sessions <span aria-hidden="true">→</span></a></div>
-      <nav class="th-jump th-needs" aria-label="Sessions by need"><a href="library.html?need=sleep">Sleep</a><a href="library.html?need=anxiety">Anxiety</a><a href="library.html?need=stress">Stress</a><a href="library.html?need=overthinking">Overthinking</a><a href="library.html?need=body">Tension in the body</a><a href="library.html?need=beginners">New to meditation</a><a href="library.html?need=morning">Morning</a><a href="library.html?need=love">Love and self-worth</a><a href="library.html?need=confidence">Confidence</a><a href="library.html?need=abundance">Abundance</a><a href="library.html?need=smoking">Quitting smoking</a><a href="library.html?need=eating">Eating</a></nav>
-      <p class="th-label th-or">Or by moment</p>
-      <ul class="th-rows"><li><a class="th-row" href="library.html#morning"><strong>Start the day</strong><span class="len">Five sessions</span><span class="line">For the first minutes of the morning</span></a></li><li><a class="th-row" href="library.html#believe"><strong>Believe in yourself</strong><span class="len">Seven sessions</span><span class="line">Confidence, courage and your own strength</span></a></li><li><a class="th-row" href="library.html#before"><strong>Before something hard</strong><span class="len">Three sessions</span><span class="line">A conversation, a decision, a week ahead</span></a></li><li><a class="th-row" href="library.html#right-now"><strong>A short reset</strong><span class="len">Seven sessions</span><span class="line">A few minutes in the middle of the day</span></a></li><li><a class="th-row" href="library.html#after"><strong>After something hard</strong><span class="len">Five sessions</span><span class="line">When it happened and you are still carrying it</span></a></li><li><a class="th-row" href="library.html#heart"><strong>Love and connection</strong><span class="len">Five sessions</span><span class="line">Warmth for someone, and for yourself</span></a></li><li><a class="th-row" href="library.html#open"><strong>Possibility and abundance</strong><span class="len">Seven sessions</span><span class="line">Creativity, abundance, what could open up</span></a></li><li><a class="th-row" href="library.html#still"><strong>Rest and stillness</strong><span class="len">12 sessions</span><span class="line">Stop for a while</span></a></li><li><a class="th-row" href="library.html#night"><strong>Sleep</strong><span class="len">Six sessions</span><span class="line">For bedtime and the hours before it</span></a></li><li><a class="th-row" href="library.html#clear-air"><strong>Letting go of smoking</strong><span class="len">Four sessions</span><span class="line">A series for the moments a cigarette used to fill</span></a></li><li><a class="th-row" href="library.html#mindful-eating"><strong>Body intelligence: eating</strong><span class="len">Seven sessions</span><span class="line">A series for listening to hunger, fullness and habit</span></a></li><li><a class="th-row" href="library.html#listen"><strong>Just listen</strong><span class="len">12 pieces</span><span class="line">Music with no words. Nothing to follow.</span></a></li></ul>
-    </div></section>
-
-    <section class="th-section" aria-labelledby="new-title"><div class="th-wrap">
-      <div class="th-head"><h2 id="new-title">New here</h2></div>
-      <ul class="th-rows">
-        <li data-needs="eating body" data-min="13" data-free><a class="th-row" href="/sessions/arriving-at-the-table/"><strong>Arriving at the Table<span class="free">Free</span></strong><span class="len">13 min</span><span class="line">Arrive at the table before you start to eat. · Body intelligence: eating</span><span class="starts">Starts with a short welcome to the series, then a slow breath and the weight of your body.</span></a></li><li data-needs="stress beginners" data-min="8"><a class="th-row" href="/sessions/eight-minutes-of-peace/"><strong>8 Minutes of Peace</strong><span class="len">8 min</span><span class="line">Let everything be as it is for eight minutes. · A short reset</span><span class="starts">Starts with a short welcome, then finding a position where you can let go a little.</span></a></li><li data-needs="sleep body" data-min="15"><a class="th-row" href="/sessions/suspended-in-light/"><strong>Suspended in Light</strong><span class="len">15 min</span><span class="line">A slow wave of light through a resting body. · Rest and stillness</span><span class="starts">Starts with getting comfortable and letting the body rest.</span></a></li>
-      </ul>
-    </div></section>
-
-    <section class="th-section th-voices" aria-labelledby="voices-title"><div class="th-wrap">
-      <p class="th-label">From listeners</p>
-      <h2 id="voices-title">In their words.</h2>
-      <ul class="th-quotes">
-        <li><blockquote><p>“The music perfect, gorgeous pacing, a very nice voice.”</p></blockquote><p class="th-quote-name">Amrita</p></li>
-        <li><blockquote><p>“Been a while since I have felt so calm in a meditation.”</p></blockquote><p class="th-quote-name">Francesca</p></li>
-        <li><blockquote><p>“My new favorite night meditation.”</p></blockquote><p class="th-quote-name">Denice</p></li>
-      </ul>
-    </div></section>
-    <section class="th-section th-ethos" aria-labelledby="space-title"><div class="th-wrap">
-      <p class="th-label" id="space-title">Why there is so much space</p>
-      <p>These sessions are spacious.</p>
-      <p>A few words, and then room. Long pauses between the lines, so there is time to arrive, to notice what is here, and to let something settle or open on its own. You are not missing anything in the quiet. The quiet is the practice, and the music is there to hold you in it.</p>
-      <p>Go at your own pace. Listen once or a hundred times, for the whole session or for a few minutes, eyes closed or open. Nothing here needs to be done right.</p>
-      <div class="th-byline"><img src="images/josh-sundby.jpg" width="72" height="72" alt="" loading="lazy"><p>Made by Josh Sundby, a mindfulness guide, sound bath host and music producer in Minneapolis.</p></div>
-      <a class="th-link" href="about.html">About Superthoughts <span aria-hidden="true">→</span></a>
-    </div></section>
-
-    <section class="th-section th-member" aria-labelledby="member-title"><div class="th-wrap">
-      <p class="th-label">Membership</p>
-      <h2 id="member-title">The whole library, whenever you need it.</h2>
-      <p class="intro">Put on headphones and let the day slow. A few quiet words, long pauses, and music made for each session, so your breath can lengthen and your body can settle. New sessions arrive most weeks.</p>
-      <p class="intro" data-holiday>Join by January 31 for our holiday price: $69 a year, held for as long as you stay, and you can ask us for a session you need. From February, membership is $99 a year. The free sessions stay free for everyone.</p>
-      <p class="intro" data-after-holiday hidden>Membership is $99 a year, or $12.99 a month. The free sessions stay free for everyone.</p>
-      <script>/* Holiday price ends January 31, 2027, end of day Central. Remove after February 1 and keep the data-after-holiday text. */if(Date.now()>=Date.parse('2027-02-01T06:00:00Z')){document.querySelectorAll('[data-holiday]').forEach(function(e){e.hidden=true});document.querySelectorAll('[data-after-holiday]').forEach(function(e){e.hidden=false})}</script>
-      <div class="th-actions"><a class="th-button" href="https://members.superthoughts.com/join">See membership</a><a class="th-link" href="https://members.superthoughts.com/login">Already a member? Sign in</a></div>
-    </div></section>
-
-    <section class="th-section" id="newsletter" aria-labelledby="newsletter-title"><div class="th-wrap th-email">
-      <div><p class="th-label">An occasional note</p><h2 id="newsletter-title">Only when there is something new to hear.</h2><p class="intro">New sessions arrive most weeks. You'll hear from us only when something new is ready or something matters, so you can stay close to what is happening here without a crowded inbox. The library stays open either way.</p></div>
-      <div id="newsletter-signup"><form action="https://app.kit.com/forms/10010941/subscriptions" method="post" style="display:flex;flex-direction:column;gap:14px">
-        <div class="fields"><label class="sr-only" for="newsletter-email">Email address</label><input id="newsletter-email" type="email" name="email_address" placeholder="Email address" autocomplete="email" required maxlength="254"><button type="submit">Join the email list</button></div>
+      <div class="scenes" role="group" aria-label="Choose a free session">
+        <button data-scene="before-you-pick-up-the-phone" aria-label="Morning, Before You Check Anything" aria-pressed="true"></button>
+        <button data-scene="three-minute-reset" aria-label="Midday, Three Minute Reset" aria-pressed="false"></button>
+        <button data-scene="still-enough-to-sleep" aria-label="Night, Still Enough to Sleep" aria-pressed="false"></button>
+      </div>
+      <button class="heroExplore" data-jump="collection">Explore the library</button>
+      <p class="reassure">Free to listen. <span>No account needed.</span></p>
+    </div>
+  </section>
+  <section id="collection" tabindex="-1" class="paper">
+    <div class="section-top"><p class="eyebrow">From the library</p><button class="underline" data-action="library">Browse all</button></div>
+    <div id="topics" role="group" aria-label="Choose a collection">
+      <button data-topic="after" aria-pressed="true">After a hard day</button>
+      <button data-topic="before" aria-pressed="false">Before a decision</button>
+      <button data-topic="love" aria-pressed="false">Love and gratitude</button>
+      <button data-topic="rest" aria-pressed="false">Falling asleep</button>
+    </div>
+    <div class="selection">
+      <div class="selection-body" aria-live="polite"><h2 id="storyTitle"></h2><p id="storyLine"></p><div id="picks"></div></div>
+      <button id="picture"><img loading="lazy" id="curated" alt=""><span id="imageLabel"></span></button>
+    </div>
+  </section>
+  <section id="music" tabindex="-1">
+    <div id="world" aria-hidden="true"><div id="photo"></div><canvas id="artwork"></canvas></div>
+    <div class="music-head"><p class="eyebrow">Living Light</p><h2>Just the music.</h2></div>
+    <button id="beam" data-id="warmth" aria-label="Play Warmth"><i data-icon="play"></i></button>
+    <div class="sounds">
+      <p id="soundName" aria-live="polite"></p>
+      <div id="tones" role="group" aria-label="Choose music">
+        <button data-tone="warmth" aria-pressed="true">Warmth</button>
+        <button data-tone="drift" aria-pressed="false">Drift</button>
+        <button data-tone="afterglow" aria-pressed="false">Afterglow</button>
+      </div>
+      <button data-action="allMusic" class="underline">All music</button>
+    </div>
+    <button class="p-motion" data-action="motion"></button>
+  </section>
+  <section class="note paper">
+    <figure><img loading="lazy" src="/listening/reading/listen.webp" width="960" height="640" alt="A ridge of sand in late light"></figure>
+    <div><button class="maker" data-panel="about"><img loading="lazy" src="/listening/reading/josh.webp" width="46" height="46" alt=""><span>Josh Sundby<small>Guide and composer</small></span></button>
+      <h2>Listen to the space between words.</h2>
+      <p>In <em>Still Enough to Listen</em>, nearly twenty seconds pass before the first word. Settle into the music. Later, see if you can hear your own heartbeat.</p>
+      <button class="entry" data-id="still-enough-to-listen"><span class="disc"><i data-icon="play"></i></span><span>Still Enough to Listen<small>9 min · Free</small></span></button>
+    </div>
+  </section>
+  <aside class="paper" id="morningNote" aria-labelledby="seriesTitle">
+    <div><h2 id="seriesTitle">Three Mornings</h2><p>Three free recordings to start your day, followed by a letter from Josh. Listen here or get the series by email.</p></div>
+    <button class="underline" data-panel="mornings">Get the free series</button>
+  </aside>
+  <section id="membership" tabindex="-1">
+    <div class="invite">
+      <p class="eyebrow">Membership</p><h2>A place to come back to.</h2>
+      <p>For the mornings you wake up carrying too much. For the nights you want the music to keep playing long after the last word.</p>
+      <p>Every guided meditation and every piece of original music, with new recordings most weeks.</p>
+      <div data-seasonal>
+        <h3>What would you like to hear?</h3>
+        <p>Join at the $69 annual rate and tell me about a moment you’d like a session for. Just reply to your welcome email. I read every request. When I record one, I share it with all members.</p>
+      </div>
+    </div>
+    <div class="offer">
+      <p class="eyebrow">Annual membership</p><div class="amount"><span data-price>$69</span> a year</div>
+      <p class="equivalent"><span data-equivalent>$5.75</span> a month, billed annually.</p>
+      <p class="fine" data-seasonal>Join by January 31, 2027 and keep this rate as long as you stay.</p>
+      <button data-plan="year" class="pill"><span>Become a member · <span data-price>$69</span> a year</span></button>
+      <button data-plan="month" class="underline">Prefer monthly? $12.99 a month</button>
+      <p class="details">Renews automatically. Cancel anytime. Request a full refund within 14 days of your first payment. <a href="https://superthoughts.com/terms.html#membership" target="_blank" rel="noopener noreferrer">Terms</a></p>
+      <button data-action="allFree" class="underline">Keep listening for free</button>
+    </div>
+  </section>
+  <footer>
+    <a class="brand" href="#hero">Superthoughts</a>
+    <div><a href="/library.html">Library</a><a href="https://members.superthoughts.com/login">Sign in</a><a href="about.html">About</a><a href="guides/">Guides</a><a href="explore.html#practice">Your practice</a><button data-panel="notes">Email notes</button><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><button type="button" data-analytics-settings>Privacy choices</button><a href="contact.html">Contact</a><a href="https://www.google.com/preferences/source?q=superthoughts.com">Add us on Google</a></div>
+    <p>Superthoughts recordings are for relaxation and entertainment, made as art. They are not medical or mental health care.</p>
+  </footer>
+</main>
+<dialog id="sheet" aria-labelledby="sheetTitle"><div class="sheets">
+  <div class="sheethead"><h2 id="sheetTitle"></h2><button data-action="close" aria-label="Close panel" class="circle"><i data-icon="close"></i></button></div>
+  <section id="menu"><button data-action="library">Library</button><button data-jump="music">Music</button><button data-panel="mornings">Three Mornings</button><button data-jump="membership">Membership</button><button data-panel="about">About</button><a class="underline" href="https://members.superthoughts.com/login" target="_blank" rel="noopener noreferrer">Member sign in</a></section>
+  <section id="library">
+    <label class="search"><i data-icon="search"></i><input id="search" type="search" aria-label="Search by title, moment or duration" autocomplete="off" placeholder="Try “5 minutes after an argument”"></label>
+    <div class="sorts"><button data-sort="all" aria-pressed="true">All</button><button data-sort="free" aria-pressed="false">Free</button><button data-sort="short" aria-pressed="false">Up to 5 min</button><button data-sort="music" aria-pressed="false">Music</button></div>
+    <a class="underline fullLibrary" href="/library.html">Browse by topic and save for offline</a>
+    <p id="resultCount" aria-live="polite"></p>
+    <div id="results"></div>
+  </section>
+  <section id="about">
+    <img alt="Josh Sundby" src="/listening/reading/josh.webp" width="116" height="116" loading="lazy">
+    <h3>Made in Minneapolis.</h3>
+    <p>Superthoughts is the work of Josh Sundby, a mindfulness guide, sound bath host and music producer.</p>
+    <p>Josh has taught and practiced mindfulness for more than 25 years. He makes original music for each guided session, leaving long pauses so you have time to listen.</p>
+    <button class="pill" data-id="still-enough-to-listen"><i data-icon="play"></i> Still Enough to Listen · 9 min</button>
+    <button data-jump="membership" class="underline">Explore membership</button>
+  </section>
+  <section id="notes">
+    <h3>From time to time.</h3>
+    <p>A note when there’s something new to hear. If you’d like the four emails in Three Mornings, <button class="inlineChoice" data-panel="mornings">choose that series here</button>.</p>
+    <div id="newsletter-signup"><form action="https://app.kit.com/forms/10010941/subscriptions" method="post" style="display:flex;flex-direction:column;gap:14px">
+        <div class="fields"><label class="sr-only" for="newsletter-email">Email address</label><input id="newsletter-email" type="email" name="email_address" placeholder="Email address" autocomplete="email" required maxlength="254"></div>
         <label class="choice"><input type="checkbox" name="newsletter_consent" value="yes" required> I want to receive occasional Superthoughts emails.</label>
         <label class="honeypot" aria-hidden="true">Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        <button type="submit" class="pill">Join the email list</button>
         <p class="small">Kit will send a confirmation email. You can unsubscribe whenever you like. <a href="privacy.html">How we use your email</a>.</p>
       </form></div>
-    </div></section>
-  </main>
-  <div class="th-wrap"><p class="th-disclaimer">Superthoughts recordings are for relaxation and entertainment, made as art. They are not medical or mental health care. <a href="/terms.html">Terms</a></p></div>
-  <footer class="th-footer"><div class="th-wrap"><span>© 2026 Superthoughts</span><a href="https://members.superthoughts.com/join">Membership</a><a href="about.html">About</a><a href="guides/">Guides</a><a href="explore.html#practice">Your practice</a><a href="index.html#newsletter">Email notes</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><button type="button" data-analytics-settings>Privacy choices</button><a href="contact.html">Contact</a><a href="https://www.google.com/preferences/source?q=superthoughts.com">Add us on Google</a></div></footer>
-  <script>(function(){var b=document.querySelector('.th-theme');if(!b)return;var r=document.documentElement;
-function label(){var light=r.dataset.theme==='light';b.textContent=light?'Dark':'Light';b.setAttribute('aria-label',light?'Switch to dark':'Switch to light');}
-label();b.addEventListener('click',function(){r.dataset.theme=r.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('st-theme',r.dataset.theme);}catch(e){}label();});})();</script>
-  <script src="newsletter.js" defer></script><script src="pilot-catalog.js"></script><script type="module" src="pilot-analytics.js"></script>
+  </section>
+  <section id="mornings">
+    <img class="series-photo" src="/images/session-covers/three-minute-reset.jpg" loading="lazy" width="1200" height="707" alt="">
+    <h3>Before the day gets busy.</h3>
+    <p id="morningIntro">I’ve picked three recordings to start your morning. The first arrives when you confirm, the next two on the mornings that follow. I’ll write once more a week later.</p>
+    <form id="morningForm" method="post" action="https://app.kit.com/forms/10326005/subscriptions">
+      <label for="mailbox">Email address</label>
+      <input id="mailbox" type="email" inputmode="email" required name="email_address" placeholder="you@example.com" aria-describedby="mailNotice" autocomplete="email" maxlength="254">
+      <label class="choice"><input type="checkbox" required name="newsletter_consent" value="yes"> I’d like the four Three Mornings emails, including an invitation to join Superthoughts.</label>
+      <label class="honeypot" aria-hidden="true">Leave empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      <button type="submit" class="pill">Start Three Mornings</button>
+    </form>
+    <p class="details" id="mailNotice">Check your inbox to confirm. Unsubscribe anytime. <a href="/privacy.html">Privacy</a></p>
+    <button class="underline" data-letter="0">Read and listen here instead</button>
+  </section>
+  <section id="letters">
+    <div class="days" role="group" aria-label="Choose a morning or letter">
+      <button data-letter="0">Day 1</button><button data-letter="1">Day 2</button><button data-letter="2">Day 3</button><button data-letter="3">Letter</button>
+    </div>
+    <p class="details" id="emailStatus" role="status"></p>
+    <article id="letterBody" aria-labelledby="subject">
+      <img id="letterImage" alt="" width="900" height="284">
+      <div class="letterCopy">
+        <p class="eyebrow">Josh Sundby · Superthoughts</p>
+        <h3 id="subject" tabindex="-1"></h3>
+        <div id="letterText"></div>
+        <button class="entry" id="letterListen"></button>
+        <p id="letterClosing"></p>
+        <button class="underline" id="letterInvite" data-panel="plans"></button>
+        <p class="signature">Josh</p>
+        <button class="underline" data-panel="mornings">Get Three Mornings by email</button>
+      </div>
+    </article>
+    <div class="letterNav"><button class="underline" data-panel="mornings">Three Mornings</button><button class="underline" id="nextLetter"></button></div>
+  </section>
+  <section id="locked">
+    <p id="lockedMeta" class="eyebrow"></p>
+    <h3 id="lockedTitle"></h3><p id="lockedDescription"></p>
+    <button class="pill" data-panel="plans">Explore membership</button>
+    <a id="listenLive" class="underline" target="_blank" rel="noopener noreferrer">Already a member? Open this session</a>
+    <div class="taste"><p>Listen free</p><button class="entry" id="similar"></button></div>
+    <button data-action="return" class="underline">Back to the library</button>
+  </section>
+  <section id="plans">
+    <h3>A place to come back to.</h3>
+    <p id="personalPlan" hidden></p>
+    <p>Every guided meditation and every piece of original music, with new recordings most weeks.</p>
+    <p data-seasonal>Join the annual plan by January 31, 2027 and keep your rate as long as you stay. You can also reply to your welcome email to suggest a session. I read every request.</p>
+    <p class="equivalent"><span data-equivalent>$5.75</span> a month, billed annually.</p>
+    <button class="pill" data-plan="year"><span>Become a member · <span data-price>$69</span> a year</span></button>
+    <button data-plan="month" class="underline">Prefer monthly? $12.99 a month</button>
+    <p class="details">Renews automatically. Cancel anytime. Request a full refund within 14 days of your first payment. <a href="https://superthoughts.com/terms.html#membership" target="_blank" rel="noopener noreferrer">Terms</a></p>
+    <button data-action="return" class="underline">Back to the library</button>
+  </section>
+  <section id="handoff">
+    <h3 id="planTitle"></h3><p id="planSummary"></p>
+    <p id="renewal"></p>
+    <p class="details">Sign in with your email. If you’re asked to choose a plan again, select the same one and review the total before paying. Prices are in US dollars.</p>
+    <a id="proceed" class="pill">Continue to membership</a>
+    <button data-panel="plans" class="underline">Review membership options</button>
+  </section>
+</div></dialog>
+  <dialog id="player" aria-labelledby="now">
+    <div class="player-bar">
+      <button class="exit" data-action="exit"><i data-icon="close"></i> Close</button>
+      <a id="sessionPage">Session page</a>
+      <button data-action="motion" class="p-motion"></button>
+    </div>
+    <div id="lyrics" hidden></div>
+    <div class="controls">
+      <div class="nowline"><h2 id="now"></h2><button data-action="words" aria-pressed="false" id="words">Show words</button></div>
+      <p id="error" role="status" hidden></p>
+      <div class="timeline"><span id="elapsed">0:00</span><input type="range" value="0" min="0" step="0.1" id="position" aria-label="Playback position"><span id="length"></span></div>
+      <div class="transport">
+        <button data-action="back" aria-label="Go back 15 seconds"><i data-icon="back"></i></button>
+        <button class="disc" data-action="toggle" aria-label="Play" id="toggle"></button>
+        <button data-action="forward" aria-label="Go forward 15 seconds"><i data-icon="forward"></i></button>
+      </div>
+    </div>
+    <div id="finish" hidden>
+      <div class="closing">
+        <h2 id="endingTitle" tabindex="-1"></h2>
+        <p id="endingNote"></p>
+        <button id="replay" class="entry" data-action="replay"><span class="disc"><i data-icon="play"></i></span><span>Listen again<small id="replayName"></small></span></button>
+      </div>
+      <div class="continuation">
+        <div id="recommendations"></div>
+        <div class="finishLinks">
+          <button class="pill" data-action="fromEnd">Explore membership</button>
+          <button class="underline" data-panel="mornings" id="moreMornings">Three Mornings · Free by email</button>
+          <button class="underline" id="backToLetter" data-action="exit" hidden>Back to the letter</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <audio id="pilot-audio" preload="none"></audio>
 </body>
 </html>

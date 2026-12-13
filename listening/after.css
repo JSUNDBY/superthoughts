@@ -1,0 +1,117 @@
+.after-session h2 {
+  margin: 0;
+  font-size: clamp(23px, 4vw, 32px);
+  line-height: 1.2;
+}
+
+.after-session .after-note {
+  max-width: 55ch;
+  margin: 8px 0 0;
+  color: var(--st-muted, #d6d1c7);
+}
+
+.after-tracks {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.after-track {
+  display: grid;
+  gap: 2px;
+  padding: 9px 0;
+  border-top: 1px solid var(--st-edge, #eeeece36);
+}
+
+.after-track small {
+  color: var(--st-muted, #d6d1c7);
+  font-size: 12px;
+}
+
+.after-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 24px;
+  margin-top: 10px;
+  border-top: 1px solid var(--st-edge, #eeeece36);
+}
+
+.after-links a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  font-size: 13px;
+}
+
+.after-session .after-email {
+  border-top: 1px solid var(--st-edge, #eeeece36);
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+#player-shell .after-session {
+  position: relative;
+  margin: 16px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--st-edge);
+  color: var(--st-ink);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+#player-shell .after-session a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+#player-shell .after-email {
+  display: grid;
+  gap: 12px;
+  padding-top: 16px;
+}
+
+#player-shell .after-email p {
+  margin: 0;
+}
+
+#player-shell .after-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#player-shell .after-fields input,
+#player-shell .after-fields button {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--st-edge);
+  font: inherit;
+}
+
+#player-shell .after-fields input {
+  flex: 1 1 180px;
+  min-width: 0;
+  background: var(--st-night);
+  color: var(--st-ink);
+}
+
+#player-shell .after-fields button {
+  background: var(--st-ink);
+  color: var(--st-night);
+  cursor: pointer;
+}
+
+#player-shell .after-choice,
+#player-shell .after-small {
+  color: var(--st-muted);
+  font-size: 12px;
+}
+
+#player-shell .after-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

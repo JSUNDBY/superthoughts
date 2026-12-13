@@ -8,7 +8,9 @@ export default {
     if (media) return media;
     const url = new URL(request.url);
     const get = (path) => env.ASSETS.fetch(new URL(path, url.origin + '/'), request);
-    const ok = async (path) => { const r = await get(path); return r.ok ? r : null; };
+    // A returning listener can revalidate a cached home or session page from an email.
+    // 304 is a successful lookup with no body, even though Response.ok excludes it.
+    const ok = async (path) => { const r = await get(path); return (r.ok || r.status === 304) ? r : null; };
     const p = url.pathname;
     if (p.endsWith('/')) {
       const r = await ok(p + 'index.html'); if (r) return r;

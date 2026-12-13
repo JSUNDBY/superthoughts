@@ -11,6 +11,15 @@ files=['threshold.css','threshold-session.css','calm-room.css','calm-room.js','f
 files += ['library-covers.css', 'library-return.js']
 files += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'images/session-covers').glob('*.jpg'))]
 files += ['email-check-inbox.html', 'email-confirmed.html', 'email-confirmation.css']
+# Listening shell assets. tracks.js is generated from the release catalog below.
+files += [
+ 'listening/home.js', 'listening/studio.js', 'listening/listening.js', 'listening/site.css',
+ 'listening/after.js', 'listening/after.css', 'listening/garamond.woff2', 'listening/garamond-OFL.txt',
+ 'listening/reading/conversation.webp', 'listening/reading/josh.webp',
+ 'listening/reading/listen.webp', 'listening/reading/morning.webp',
+ 'listening/small/before-you-pick-up-the-phone.webp',
+ 'listening/small/three-minute-reset.webp', 'listening/small/still-enough-to-sleep.webp',
+]
 # Partner doorway: superthoughts.com/watershed for Watershed spa guests (table-card QR). Josh approved 2026-12-07. noindex.
 files += ['watershed/index.html']
 # Room: all-day sound and light for a spa or quiet room, played or left alone. Josh asked to publish it 2026-12-08. noindex.
@@ -55,11 +64,12 @@ for filename in files:
  assert src.is_file(),f'Missing public asset: {filename}'
  assert src.resolve().is_relative_to(ROOT)
  target=OUT/filename;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(src,target)
+subprocess.run(['node', 'scripts/build-listening.cjs', str(OUT/'listening/tracks.js')], cwd=ROOT, check=True)
 # Retire former main-site pages without publishing their old funnels or recordings.
 old_pages=subprocess.check_output(['git','ls-files','*.html'],cwd=ROOT,text=True).splitlines()
 redirect='''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=/#library"><title>Superthoughts</title><p><a href="/#library">Explore the new listening library</a></p></html>'''
 for filename in old_pages:
- if filename in files:continue
+ if filename in files or filename.startswith('listening/'):continue
  target=OUT/filename;target.parent.mkdir(parents=True,exist_ok=True);target.write_text(redirect)
 # Gate on: no public URL for a member session may ship (red-team review 2026-11-24). Session pages, the catalog and
 # their <noscript> links still name the old Bunny or audio.superthoughts.com/free copies; point them at the members app,

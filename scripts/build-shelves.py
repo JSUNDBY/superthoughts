@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
-"""Build index.html and library.html from library-moments.json (threshold design 2026-10-23, calm refresh 2026-11-05).
+"""Build library.html and about.html from library-moments.json.
 
-2026-11-05 (Josh): one soft light for the whole site, no per-shelf art doors, no "What is this moment?". Shelves are
-plain words for what each session is for; the session page is where each light stands out. The home page shows the
-arrival, the plain list of needs, the three newest sessions, why there is so much space, and the email list.
-Edit library-moments.json (publish_session.py adds new sessions there), then run:  python3 scripts/build-shelves.py
+Edit library-moments.json (publish_session.py adds new sessions there), then run
+python3 scripts/build-shelves.py. The homepage is maintained in index.html.
 """
 import html, json, pathlib, re
 
@@ -82,11 +80,6 @@ def minutes(length):
         m, sec = length.split(':'); return int(m) + (1 if int(sec) >= 30 else 0)
     return int(length.split()[0])
 
-def row(s, show_moment=False):
-    free = '<span class="free">Free</span>' if s['free'] else ''
-    where = f" · {e(next(m['name'] for m in moments + series if m['id'] == s['moment']))}" if show_moment else ''
-    return f"""<li data-needs="{' '.join(s.get('needs', []))}" data-min="{minutes(s['length'])}"{' data-free' if s['free'] else ''}><a class="th-row" href="{e(s['href'])}"><strong>{e(s['title'])}{free}</strong><span class="len">{minutes(s['length'])} min</span><span class="line">{e(s['line'])}{where}</span>{f'<span class="starts">{e(s["starts"])}</span>' if s.get('starts') else ''}</a></li>"""
-
 def library_row(s, *, guided=True):
     photo = ''
     slug = s.get('libraryCover', {}).get('cover', s.get('key', ''))
@@ -119,7 +112,6 @@ GLOW = {'morning': '232,178,122', 'before': '201,166,214', 'right-now': '168,205
 glow = lambda mid: GLOW.get(mid, '168,205,191')
 DOOR_NEEDS = {'morning', 'sleep', 'smoking', 'eating'}  # already a door, so not repeated as a feeling
 
-free_count = sum(1 for s in sessions if s['free'])
 # 2026-11-25 (Josh): the join page had no door from the site. One quiet band on home and library.
 # 2026-12-11 (Josh): holiday price through January 31, no member counts; the script swaps in the $99 text after the date.
 MEMBER_BAND = f"""    <section class="th-section th-member" aria-labelledby="member-title"><div class="th-wrap">
@@ -131,81 +123,6 @@ MEMBER_BAND = f"""    <section class="th-section th-member" aria-labelledby="mem
       <script>/* Holiday price ends January 31, 2027, end of day Central. Remove after February 1 and keep the data-after-holiday text. */if(Date.now()>=Date.parse('2027-02-01T06:00:00Z')){{document.querySelectorAll('[data-holiday]').forEach(function(e){{e.hidden=true}});document.querySelectorAll('[data-after-holiday]').forEach(function(e){{e.hidden=false}})}}</script>
       <div class="th-actions"><a class="th-button" href="{JOIN}">See membership</a><a class="th-link" href="https://members.superthoughts.com/login">Already a member? Sign in</a></div>
     </div></section>"""
-# 2026-11-24: one per shelf, and a series shows its first session, so a new series can't fill "New here" with its last parts.
-_series_ids = {x['id'] for x in series}
-newest, _seen = [], set()
-for s in sorted(sessions, key=lambda s: -s['num']):
-    if s['moment'] in _seen: continue
-    _seen.add(s['moment'])
-    newest.append(min(on(s['moment']), key=lambda x: x['num']) if s['moment'] in _series_ids else s)
-    if len(newest) == 3: break
-needs = ''.join(f"""<li><a class="th-row" href="library.html#{m['id']}"><strong>{e(m['name'])}</strong><span class="len">{count_text(len(on(m['id'])))}</span><span class="line">{e(m['line'])}</span></a></li>""" for m in moments + series if on(m['id']))
-if sound:
-    needs += f"""<li><a class="th-row" href="library.html#{SOUND_SHELF['id']}"><strong>{SOUND_SHELF['name']}</strong><span class="len">{(words[len(sound)] if len(sound) < len(words) else str(len(sound))).capitalize()} pieces</span><span class="line">{e(SOUND_SHELF['line'])}</span></a></li>"""
-
-need_links = ''.join(f'<a href="library.html?need={n["id"]}">{e(n["name"])}</a>' for n in need_list if any(n['id'] in s.get('needs', []) for s in sessions))
-
-home = f"""{head('Superthoughts. Make space for bigger thoughts.', "Guided sessions and original music. Put on headphones, close your eyes, and let the space open up.", 'https://superthoughts.com/', 'Superthoughts. Make space for bigger thoughts.')}
-<body class="threshold home-page page-home">
-  <a class="th-skip" href="#main">Skip to content</a>
-{header('home')}
-  <main id="main">
-    <section class="th-arrival" aria-labelledby="welcome-title">
-      <div class="th-light" aria-hidden="true"><span class="teal"></span><span class="glow"></span><span class="seam"></span><span class="shade"></span><span class="grain"></span></div>
-      <div class="th-wrap">
-        <p class="th-label">Deep listening</p>
-        <h1 id="welcome-title">Make space for bigger thoughts.</h1>
-        <p class="lede">Guided sessions and original music. Put on headphones, close your eyes, and let the space open up.</p>
-        <div class="th-actions">
-          <a class="th-button" href="still-enough.html"><i class="th-play" aria-hidden="true"></i>Begin with Still Enough to Listen <span>9 min</span></a>
-          <a class="th-link" href="#find">Find a session <span aria-hidden="true">→</span></a>
-        </div>
-        <p class="th-free">{words[free_count].capitalize() if free_count < len(words) else free_count} sessions are always free.</p>
-      </div>
-    </section>
-
-    <section class="th-section" id="find" aria-labelledby="find-title"><div class="th-wrap">
-      <div class="th-head"><div><h2 id="find-title">Find a session</h2><p class="intro">Choose what you need. Each session is a few spoken words, room to breathe, and music made for it.</p></div><a class="th-link" href="library.html">All {len(sessions)} sessions <span aria-hidden="true">→</span></a></div>
-      <nav class="th-jump th-needs" aria-label="Sessions by need">{need_links}</nav>
-      <p class="th-label th-or">Or by moment</p>
-      <ul class="th-rows">{needs}</ul>
-    </div></section>
-
-    <section class="th-section" aria-labelledby="new-title"><div class="th-wrap">
-      <div class="th-head"><h2 id="new-title">New here</h2></div>
-      <ul class="th-rows">
-        {''.join(row(s, True) for s in newest)}
-      </ul>
-    </div></section>
-
-    <section class="th-section th-ethos" aria-labelledby="space-title"><div class="th-wrap">
-      <p class="th-label" id="space-title">Why there is so much space</p>
-      <p>These sessions are spacious.</p>
-      <p>A few words, and then room. Long pauses between the lines, so there is time to arrive, to notice what is here, and to let something settle or open on its own. You are not missing anything in the quiet. The quiet is the practice, and the music is there to hold you in it.</p>
-      <p>Go at your own pace. Listen once or a hundred times, for the whole session or for a few minutes, eyes closed or open. Nothing here needs to be done right.</p>
-      <div class="th-byline"><img src="images/josh-sundby.jpg" width="72" height="72" alt="" loading="lazy"><p>Made by Josh Sundby, a mindfulness guide, sound bath host and music producer in Minneapolis.</p></div>
-      <a class="th-link" href="about.html">About Superthoughts <span aria-hidden="true">→</span></a>
-    </div></section>
-
-{MEMBER_BAND}
-
-    <section class="th-section" id="newsletter" aria-labelledby="newsletter-title"><div class="th-wrap th-email">
-      <div><p class="th-label">An occasional note</p><h2 id="newsletter-title">Only when there is something new to hear.</h2><p class="intro">New sessions arrive most weeks. You'll hear from us only when something new is ready or something matters, so you can stay close to what is happening here without a crowded inbox. The library stays open either way.</p></div>
-      <div id="newsletter-signup"><form action="https://app.kit.com/forms/10010941/subscriptions" method="post" style="display:flex;flex-direction:column;gap:14px">
-        <div class="fields"><label class="sr-only" for="newsletter-email">Email address</label><input id="newsletter-email" type="email" name="email_address" placeholder="Email address" autocomplete="email" required maxlength="254"><button type="submit">Join the email list</button></div>
-        <label class="choice"><input type="checkbox" name="newsletter_consent" value="yes" required> I want to receive occasional Superthoughts emails.</label>
-        <label class="honeypot" aria-hidden="true">Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-        <p class="small">Kit will send a confirmation email. You can unsubscribe whenever you like. <a href="privacy.html">How we use your email</a>.</p>
-      </form></div>
-    </div></section>
-  </main>
-{FOOT}
-  {TOGGLE}
-  <script src="newsletter.js" defer></script><script src="pilot-catalog.js"></script><script type="module" src="pilot-analytics.js"></script>
-</body>
-</html>
-"""
-
 door_count = lambda m: (words[len(sound)] if len(sound) < len(words) else str(len(sound))).capitalize() + ' pieces' if m is SOUND_SHELF else count_text(len(on(m['id'])))
 shelves = []
 def sound_shelf():
@@ -303,7 +220,6 @@ about = f"""{head('About · Superthoughts', 'Superthoughts is guided sessions an
 </html>
 """
 
-(ROOT / 'index.html').write_text(home)
 (ROOT / 'about.html').write_text(about)
 (ROOT / 'library.html').write_text(library)
-print(f'built index.html, library.html and about.html: {len(sessions)} sessions on {len(moments)} shelves')
+print(f'built library.html and about.html: {len(sessions)} sessions on {len(moments)} shelves')

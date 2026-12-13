@@ -167,7 +167,9 @@ export function createAnalyticsController({ win = window, doc = document, storag
     if (!toolbar) settings.className += ' analytics-settings-inline';
     destination.append(settings);
   }
-  doc.body.append(panel);
+  const homeHero = doc.body.classList?.contains('listening-home') && doc.getElementById('hero');
+  if (homeHero) homeHero.after(panel);
+  else doc.body.append(panel);
   // The strip is offered once per browser; with no choice it stays out of the way on later pages (analytics stay off).
   let seen = false; try { seen = storage?.getItem(SEEN_KEY) === 'yes'; } catch {}
   let forcedOpen = false;
@@ -177,7 +179,8 @@ export function createAnalyticsController({ win = window, doc = document, storag
   for (const button of panel.querySelectorAll('[data-choice]')) button.addEventListener('click', () => {
     setPreference(button.dataset.choice);
     const returnTo = doc.body.classList?.contains('page-session') ? doc.getElementById('session-back') : settings;
-    returnTo?.focus();
+    if (homeHero && !forcedOpen) doc.getElementById('collection')?.focus({ preventScroll: true });
+    else returnTo?.focus();
   });
   render();
   if (preference === 'granted') { tracker?.enable(); loadTag(); }

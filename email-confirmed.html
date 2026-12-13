@@ -27,6 +27,15 @@
     </div>
   </main>
   <footer class="page-footer frame"><a href="/privacy.html">Privacy</a></footer>
-<script>/* Kit sends new subscribers here: the end-of-session form stops asking on this device. */try{localStorage.setItem('st-email-joined','yes')}catch(e){}</script>
+<script>
+if(new URLSearchParams(location.search).get('series')==='three-mornings'){
+  document.querySelector('.lede').textContent='Your email is confirmed. Welcome to Three Mornings.';
+  const listen=document.querySelector('.action');
+  listen.href='/#letter/1';listen.textContent='Listen to Before You Check Anything';
+}else{
+  // The general newsletter preference is independent of the four-email series.
+  try{localStorage.setItem('st-email-joined','yes')}catch{}
+}
+</script>
 </body>
 </html>

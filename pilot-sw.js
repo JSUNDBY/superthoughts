@@ -1,7 +1,7 @@
 /* Optional offline support for the pilot. This worker ignores the rest of the site. */
 'use strict';
 
-const SHELL_CACHE = 'superthoughts-pilot-shell-v116-before-surgery';
+const SHELL_CACHE = 'superthoughts-pilot-shell-v117-listening';
 const SESSION_CACHE = 'superthoughts-pilot-sessions-v1';
 const ROOT = new URL(self.registration.scope);
 // Free sessions and their cues live on the public audio host (2026-10-23 audio move, phase 3a).
@@ -10,6 +10,12 @@ const AUDIO_HOST = 'https://audio.superthoughts.com';
 const HOSTED_AUDIO = /^https:\/\/audio\.superthoughts\.com\/free\/[a-z0-9][a-z0-9-]*\.mp3$/;
 const HOSTED_CUES = /^https:\/\/audio\.superthoughts\.com\/cues\/[a-z0-9][a-z0-9-]*-cues\.json$/;
 const SHELL_FILES = [
+  'listening/home.js', 'listening/studio.js', 'listening/listening.js', 'listening/site.css',
+  'listening/tracks.js', 'listening/after.js', 'listening/after.css', 'listening/garamond.woff2', 'listening/garamond-OFL.txt',
+  'listening/reading/conversation.webp', 'listening/reading/josh.webp',
+  'listening/reading/listen.webp', 'listening/reading/morning.webp',
+  'listening/small/before-you-pick-up-the-phone.webp',
+  'listening/small/three-minute-reset.webp', 'listening/small/still-enough-to-sleep.webp',
   'images/session-covers/arriving-at-the-table.jpg',
   'images/session-covers/for-someone-you-love-and-miss.jpg',
   'images/session-covers/connecting-to-abundance.jpg',
