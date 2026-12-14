@@ -79,8 +79,10 @@
     const availability = freeTrack(track) ? 'Free' : 'Members';
     const duration = Math.max(1, Math.round(track.seconds / 60));
     const link = el('a', {href: track.url, className: 'after-track'},
-      el('span', {textContent: track.title}),
-      el('small', {textContent: `${duration} min · ${kind} · ${availability}`}));
+      el('img', {src: `/images/tiles/${track.id}.jpg`, alt: '', width: 48, height: 48, loading: 'lazy', decoding: 'async'}),
+      el('span', {className: 'after-track-copy'},
+        el('span', {textContent: track.title}),
+        el('small', {textContent: `${duration} min · ${kind} · ${availability}`})));
     return el('li', {}, link);
   }
 

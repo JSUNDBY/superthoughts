@@ -18,9 +18,23 @@
 
 .after-track {
   display: grid;
-  gap: 2px;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
   padding: 9px 0;
   border-top: 1px solid var(--st-edge, #eeeece36);
+}
+
+.after-track img {
+  display: block;
+  border-radius: 4px;
+  object-fit: cover;
+  background: var(--st-night, #172021);
+}
+
+.after-track-copy {
+  display: grid;
+  gap: 2px;
 }
 
 .after-track small {

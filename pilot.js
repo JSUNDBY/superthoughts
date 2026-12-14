@@ -83,8 +83,7 @@ const tileWatcher = typeof IntersectionObserver === 'function'
   ? new IntersectionObserver(entries => entries.forEach(entry => entry.target.classList.toggle('is-live', entry.isIntersecting)), { rootMargin: '150px 0px' })
   : null;
 
-// One light per session, grown from its id: the library tile and the session page share it,
-// so what you tap is what you arrive in.
+// Keep photographic thumbnails still. Music light appears during playback.
 function buildLight(item, host, lazy = false) {
   const tint = TILE_COLORS[item.id] || TILE_COLORS[item.visual] || [item.accent || '#ffb870', '#ff7aa2', '#52d8e0'];
   tint.forEach((color, i) => host.style.setProperty(`--tile-${i + 1}`, color));
@@ -97,16 +96,8 @@ function buildLight(item, host, lazy = false) {
   host.style.setProperty('--g-shape-a', shape()); host.style.setProperty('--g-shape-b', shape());
   const light = document.createElement('div'); light.className = 'tile-light'; light.setAttribute('aria-hidden', 'true');
   const motif = TILE_MOTIFS[item.id] || 'bloom'; host.dataset.motif = motif;
-  if (item.id === 'remembering-your-reason' || item.id === 'when-the-urge-arrives' || item.id === 'a-new-small-ritual' || item.id === 'stress-without-the-cigarette' || item.id === 'the-pause-before-asking' || item.id === 'after-a-tense-conversation' || item.id === 'the-abundance-practice' || item.id === 'the-empowerment-practice' || item.id === 'before-the-week-starts' || item.id === 'three-minute-reset' || item.id === 'five-minute-calm' || item.id === 'five-minute-morning-clarity' || item.id === 'a-practice-for-inner-peace' || item.id === 'calm-confidence-reset' || item.id === 'clear-your-mind-for-the-day' || item.id === 'stress-release' || item.id === 'creativity-reset' || item.id === 'set-down-guilt' || item.id === 'abundance-mindset' || item.id === 'clear-boundaries' || item.id === 'emotional-clarity' || item.id === 'evening-settle' || item.id === 'ground-your-mind' || item.id === 'let-the-day-close' || item.id === 'quiet-the-mind' || item.id === 'reignite-inner-vitality' || item.id === 'emotional-regulation' || item.id === 'emotional-softening' || item.id === 'evening-release' || item.id === 'evening-unwind' || item.id === 'gratitude-reset' || item.id === 'ground-into-your-body' || item.id === 'morning-calm-activation' || item.id === 'presence-recharge' || item.id === 'nervous-system-reset' || item.id === 'release-anxiety' || item.id === 'shifting-timelines' || item.id === 'grounded-in-gratitude' || item.id === 'quantum-abundance-tuning' || item.id === 'the-quantum-field' || item.id === 'pure-connection' || item.id === 'resonance-of-mind-and-heart' || item.id === 'universal-creative-energy' || item.id === 'awakening-to-the-fifth-dimension' || item.id === 'flow-state-activation' || item.id === 'vitality-and-balance' || item.id === 'before-you-say-yes' || item.id === 'before-you-pick-up-the-phone' || item.id === 'the-frequency-of-enough' || item.id === 'connecting-to-abundance' || item.id === 'still-enough-to-sleep' || item.id === 'when-you-wake-up-already-tense' || item.id === 'when-your-mind-wont-stop-at-bedtime' || item.id === 'open-to-receive' || item.id === 'the-quantum-reset' || item.id === 'for-someone-you-love-and-miss' || item.id === 'tapping-into-your-creative-energy' || item.id === 'letting-stress-leave-your-body' || item.id === 'letting-love-in' || item.id === 'a-five-minute-reset' || item.id === 'drift-into-sleep' || item.id === 'frequency-of-abundance' || item.id === 'morning-clarity-deep-start' || item.id === 'quiet-confidence' || item.id === 'opening-into-abundance' || item.id === 'steady-calm' || item.id === 'sleep-ritual-light-within' || item.id === 'sleep-ritual-grounded-and-safe' || item.id === 'weightless' || item.id === 'deep-nervous-system-reset' || item.id === 'grounded-in-light' || item.id === 'the-whole-being' || item.id === 'resting-in-shared-awareness' || item.id === 'settling-back-into-the-body' || item.id === 'steady-and-alive' || item.id === 'deep-confidence-activation' || item.id === 'emotional-renewal' || item.id === 'quantum-identity' || item.id === 'empathic-journey-steady-presence' || item.id === 'empathic-journey-what-is-yours' || item.id === 'suspended-in-light' || item.id === 'eight-minutes-of-peace' || item.id === 'arriving-at-the-table' || item.id === 'hunger-vs-habit' || item.id === 'the-pause-before-eating' || item.id === 'eating-with-your-senses' || item.id === 'the-stories-we-tell' || item.id === 'emotional-weather' || item.id === 'your-own-way-forward' || item.id === 'before-surgery') {
+  if (lazy || item.type !== 'sound') {
     light.innerHTML = `<img class="tl-still" src="images/art/${item.id}.jpg" alt="" ${lazy ? 'loading="lazy" ' : ''}decoding="async">`;
-    return light;
-  }
-  if (['still-enough-to-listen', 'soft-place-to-land', 'let-them-think', 'precious-life'].includes(item.id)) {
-    light.innerHTML = `<img class="tl-still" src="images/art/${item.id}.jpg" alt="" ${lazy ? 'loading="lazy" ' : ''}decoding="async">`;
-    if (!lazy) {
-      const film = document.createElement('video'); film.className = 'tl-session-film'; film.muted = true; film.loop = true; film.playsInline = true; film.preload = 'none'; film.poster = `images/art/${item.id}.jpg`; film.src = item.id === 'still-enough-to-listen' ? 'images/art/still-enough-motion-loop.mp4' : `images/art/${item.id}-motion.mp4`;
-      light.append(film);
-    }
     return light;
   }
   light.innerHTML = `<img class="tl-still" src="images/art/${item.id}.jpg" alt="" ${lazy ? 'loading="lazy" ' : ''}decoding="async">` + '<div class="tl-live"><i class="tl-back"></i><i class="tl-a"></i><i class="tl-b"></i><i class="tl-c"></i><i class="tl-d"></i>' + (motif === 'bloom' ? '<span class="tl-petals">' + Array.from({length: 7}, (_, k) => `<i style="--k:${k - 3}"></i>`).join('') + '</span>' : '') + '</div>';
@@ -253,7 +244,7 @@ async function loadCues(item) {
 
 function updateMediaSession(item) {
   if (!('mediaSession' in navigator) || !('MediaMetadata' in window)) return;
-  try { navigator.mediaSession.metadata = new MediaMetadata({ title: item.title, artist: 'Superthoughts', album: 'A little space to listen', artwork: [{ src: new URL(`images/art/${item.id}.jpg`, location.href).href, sizes: '512x512', type: 'image/jpeg' }] }); } catch {}
+  try { navigator.mediaSession.metadata = new MediaMetadata({ title: item.title, artist: 'Superthoughts', album: 'A little space to listen', artwork: [{ src: new URL(`images/art/${item.id}.jpg`, location.href).href, sizes: '768x768', type: 'image/jpeg' }] }); } catch {}
 }
 
 function select(id, options = {}) {
@@ -280,8 +271,8 @@ function select(id, options = {}) {
   audio.src = item.src;
   audio.setAttribute('aria-label', item.title);
   audio.load();
-  { const field = $('player-field'); field.querySelector('.tile-light')?.remove(); field.prepend(buildLight(item, field)); field.classList.add('is-live'); }
-  syncSessionFilm();
+  { const field = $('player-field'); field.querySelector('.tile-light')?.remove(); field.prepend(buildLight(item, field)); }
+  syncSessionMotion();
   (TILE_COLORS[item.id] || TILE_COLORS[item.visual] || []).forEach((color, i) => document.body.style.setProperty(`--tile-${i + 1}`, color));
   updateMediaSession(item);
   updateFavoriteButton(); if (!isSessionPage) renderLibrary(); updateTime(); updateTransport();
@@ -351,14 +342,14 @@ transcriptDialog.addEventListener('close', () => {
   $('transcript-toggle').setAttribute('aria-expanded', 'false');
   $('transcript-toggle').focus({ preventScroll: true });
 });
-$('dim-toggle').addEventListener('click', () => { dimmed = !dimmed; $('dim-toggle').setAttribute('aria-pressed', String(dimmed)); $('player-field').dataset.dim = String(dimmed); updateTime(); syncSessionFilm(); });
+$('dim-toggle').addEventListener('click', () => { dimmed = !dimmed; $('dim-toggle').setAttribute('aria-pressed', String(dimmed)); $('player-field').dataset.dim = String(dimmed); updateTime(); syncSessionMotion(); });
 $('words-toggle')?.addEventListener('click', () => {
   captionsEnabled = !captionsEnabled;
   $('words-toggle').setAttribute('aria-pressed', String(captionsEnabled));
   $('words-toggle').textContent = captionsEnabled ? 'Hide words' : 'Show words';
   animateCaptions();
 });
-$('motion-toggle').addEventListener('click', () => { motionPaused = !motionPaused; $('motion-toggle').setAttribute('aria-pressed', String(motionPaused)); $('motion-toggle').textContent = motionPaused ? 'Resume motion' : 'Pause motion'; $('player-field').classList.toggle('motion-paused', motionPaused); syncSessionFilm(); });
+$('motion-toggle').addEventListener('click', () => { motionPaused = !motionPaused; $('motion-toggle').setAttribute('aria-pressed', String(motionPaused)); $('motion-toggle').textContent = motionPaused ? 'Resume motion' : 'Pause motion'; $('player-field').classList.toggle('motion-paused', motionPaused); syncSessionMotion(); });
 $('share-button').addEventListener('click', async () => { if (!active) return; const url = new URL(sessionUrl(active.id), location.href); try { if (navigator.share) await navigator.share({ title: active.title, url: url.href }); else { await navigator.clipboard.writeText(url.href); setStatus('Session link copied.'); } } catch (error) { if (error?.name !== 'AbortError') setStatus('The link could not be shared here.'); } });
 $('goal-select').addEventListener('change', event => { store.setGoal(Number(event.target.value)); renderPractice(); });
 $('clear-history').addEventListener('click', () => { $('clear-confirm').hidden = false; $('clear-cancel').focus(); });
@@ -373,18 +364,14 @@ audio.addEventListener('loadstart', () => { if (active) setStatus('Loading audio
 audio.addEventListener('waiting', () => { if (active && !audio.paused) setStatus('Audio interrupted. Reconnecting…'); });
 audio.addEventListener('stalled', () => { if (active && !audio.paused) setStatus('Audio interrupted. Check your connection.'); });
 audio.addEventListener('playing', () => { setStatus('Playing'); updateTransport(); animateCaptions(); });
-function syncSessionFilm() {
-  // The earlier animated fields share the same rest policy as the newer films.
+function syncSessionMotion() {
+  $('player-field').classList.toggle('is-live', !audio.paused && !audio.ended);
   $('player-field').classList.toggle('motion-resting', audio.paused || audio.ended || document.hidden || motionPaused || dimmed || reducedMotion.matches);
-  const film = $('player-field').querySelector('.tl-session-film');
-  if (!film) return;
-  if (audio.paused || audio.ended || document.hidden || motionPaused || dimmed || reducedMotion.matches) film.pause();
-  else film.play().catch(() => {});
 }
-audio.addEventListener('playing', syncSessionFilm);
-audio.addEventListener('pause', syncSessionFilm);
-audio.addEventListener('ended', syncSessionFilm);
-document.addEventListener('visibilitychange', syncSessionFilm);
+audio.addEventListener('playing', syncSessionMotion);
+audio.addEventListener('pause', syncSessionMotion);
+audio.addEventListener('ended', syncSessionMotion);
+document.addEventListener('visibilitychange', syncSessionMotion);
 audio.addEventListener('pause', animateCaptions);
 audio.addEventListener('seeked', animateCaptions);
 document.addEventListener('visibilitychange', animateCaptions);

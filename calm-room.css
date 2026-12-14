@@ -51,10 +51,13 @@
 .room-photographic[data-design="tense"] { --photo-focus: 54% 51%; }
 .room-photographic[data-design="phone"] { --photo-focus: 55% 52%; }
 .room-photographic[data-design="yesmouth"] { --photo-focus: 35% 55%; }
-.room-photographic[data-design="cArriTabl"] { --photo-focus: 53% 88%; }
-.room-photographic[data-design="lovemiss"] { --photo-focus: 84% 28%; }
+.room-photographic[data-design="cArriTabl"] { --photo-focus: 62% 50%; }
+.room-photographic[data-design="lovemiss"] { --photo-focus: 42% 50%; }
 .room-photographic[data-design="connect"] { --photo-focus: 47% 53%; }
 .room-photographic[data-design="empower"] { --photo-focus: 51% 62%; }
+
+.room-photographic[data-design="cDrifSlee"] { --photo-focus: 12% 48%; }
+.room-photographic[data-design="cQuieTheMind"] { --photo-focus: 50% 24%; }
 
 .room-photo {
   position: absolute;
@@ -69,15 +72,15 @@
 
 .session-page .room-photographic .room-shade {
   background:
-    linear-gradient(0deg, #0a0d0df5 0%, #0a0d0db3 27%, #0a0d0d12 68%, #0a0d0d99 100%),
-    linear-gradient(90deg, #0a0d0dbd 0%, #0a0d0d75 36%, #0a0d0d12 75%);
+    linear-gradient(0deg, #0a0d0df5 0%, #0a0d0db3 27%, #0a0d0d12 68%, #0a0d0dc4 100%),
+    linear-gradient(90deg, #0a0d0dd9 0%, #0a0d0da3 36%, #0a0d0d12 75%);
 }
 
 @media (min-width: 641px) {
   .session-page .room-photographic[data-design="cArriTabl"] .room-shade {
     background:
       linear-gradient(90deg, #0a0d0ddb 0%, #0a0d0da6 36%, #0a0d0d12 75%),
-      linear-gradient(0deg, #0a0d0ded 0%, #0a0d0d59 29%, #0a0d0d12 68%, #0a0d0d99 100%);
+      linear-gradient(0deg, #0a0d0ded 0%, #0a0d0d59 29%, #0a0d0d12 68%, #0a0d0dc4 100%);
   }
 }
 
@@ -186,7 +189,9 @@
   .room-photographic.immersed .room-shade { height: 100%; }
 
   .session-page .room-photographic .room-shade {
-    background: linear-gradient(180deg, #0a0d0dc9 0%, transparent 28% 65%, var(--photo-ground, #172021) 100%);
+    background: linear-gradient(180deg,
+      #0a0d0ddd 0%, #0a0d0db3 calc(64px + env(safe-area-inset-top)),
+      transparent max(38%, 96px) 65%, var(--photo-ground, #172021) 100%);
   }
 
   .session-page .room-photographic .session-intro {

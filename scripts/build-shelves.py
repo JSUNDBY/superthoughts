@@ -19,7 +19,7 @@ _field = lambda line, k: (re.search(k + r":'((?:[^'\\]|\\.)*)'", line) or re.sea
 _sound_lines = [l for l in _cat.splitlines() if re.search(r"type:\s*'sound'", l)]
 # Members-only sound pieces (Insight Timer premium, Josh 2026-11-24) are not free: free means "not in STAccess.members".
 _members = set(re.findall(r"'([a-z0-9-]+)'", (re.search(r" members: \[([^\]]*)\]", _cat) or re.search('()', '')).group(1)))
-sound = [{'title': _field(l, 'title').replace("\\'", "'"), 'href': f"session.html?session={_field(l, 'id')}", 'free': _field(l, 'id') not in _members,
+sound = [{'key': _field(l, 'id'), 'title': _field(l, 'title').replace("\\'", "'"), 'href': f"session.html?session={_field(l, 'id')}", 'free': _field(l, 'id') not in _members,
           'length': f"{int(_field(l, 'duration')) // 60}:{int(_field(l, 'duration')) % 60:02d}",
           'line': _field(l, 'description').replace("\\'", "'"), 'needs': ['sound']}
          for l in _sound_lines if not re.search(r"unlisted\s*:\s*true", l)]
@@ -29,7 +29,7 @@ _gate_on = bool(re.search(r"^ gate: true,", _cat, re.M))
 _held = set(re.findall(r"'([a-z0-9-]+)'", re.search(r" held: \[([^\]]*)\]", _cat).group(1)))
 if not _gate_on:
     sessions = [s for s in sessions if s['key'] not in _held]
-    sound = [x for x in sound if x['href'].split('=')[1] not in _held]
+    sound = [s for s in sound if s['key'] not in _held]
 SOUND_SHELF = {'id': 'listen', 'name': 'Just listen', 'line': 'Music with no words. Nothing to follow.'}
 # A series marked "order": "program" lists its sessions first to last (session 1 first), not newest first.
 _program = {m['id'] for m in series if m.get('order') == 'program'}
@@ -81,14 +81,11 @@ def minutes(length):
     return int(length.split()[0])
 
 def library_row(s, *, guided=True):
-    photo = ''
-    slug = s.get('libraryCover', {}).get('cover', s.get('key', ''))
-    if guided and s['free'] and (ROOT / 'images' / 'session-covers' / f'{slug}.jpg').is_file():
-        position = f' style="object-position:{e(s["thumbnailPosition"])}"' if s.get('thumbnailPosition') else ''
-        photo = f'<img class="row-photo"{position} src="/images/session-covers/{e(slug)}.jpg" alt="" width="128" height="128" loading="lazy" decoding="async">'
+    slug = 'still-enough-to-listen' if s['key'] == 'still-enough' else s['key']
+    photo = f'<img class="row-photo" src="/images/tiles/{e(slug)}.jpg" alt="" width="80" height="80" loading="lazy" decoding="async">'
     access = 'Free' if s['free'] else 'Member'
     starts = f'<span class="starts">{e(s["starts"])}</span>' if guided and s.get('starts') else ''
-    return f"""<li data-needs="{' '.join(s.get('needs', []))}" data-min="{minutes(s['length'])}"{' data-free' if s['free'] else ''}><a class="th-row{' th-row-photo' if photo else ''}" href="{e(s['href'])}">{photo}<strong>{e(s['title'])}</strong><span class="len">{minutes(s['length'])} min · {access}</span><span class="line">{e(s['line'])}</span>{starts}</a></li>"""
+    return f"""<li data-needs="{' '.join(s.get('needs', []))}" data-min="{minutes(s['length'])}"{' data-free' if s['free'] else ''}><a class="th-row th-row-photo" href="{e(s['href'])}">{photo}<strong>{e(s['title'])}</strong><span class="len">{minutes(s['length'])} min · {access}</span><span class="line">{e(s['line'])}</span>{starts}</a></li>"""
 
 def cover_card(session, *, lead=False):
     cover = session['libraryCover']

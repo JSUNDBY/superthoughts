@@ -1,7 +1,7 @@
 /* Optional offline support for the pilot. This worker ignores the rest of the site. */
 'use strict';
 
-const SHELL_CACHE = 'superthoughts-pilot-shell-v117-listening';
+const SHELL_CACHE = 'superthoughts-pilot-shell-v118-landscapes';
 const SESSION_CACHE = 'superthoughts-pilot-sessions-v1';
 const ROOT = new URL(self.registration.scope);
 // Free sessions and their cues live on the public audio host (2026-10-23 audio move, phase 3a).
@@ -12,11 +12,22 @@ const HOSTED_CUES = /^https:\/\/audio\.superthoughts\.com\/cues\/[a-z0-9][a-z0-9
 const SHELL_FILES = [
   'listening/home.js', 'listening/studio.js', 'listening/listening.js', 'listening/site.css',
   'listening/tracks.js', 'listening/after.js', 'listening/after.css', 'listening/garamond.woff2', 'listening/garamond-OFL.txt',
-  'listening/reading/conversation.webp', 'listening/reading/josh.webp',
-  'listening/reading/listen.webp', 'listening/reading/morning.webp',
-  'listening/small/before-you-pick-up-the-phone.webp',
-  'listening/small/three-minute-reset.webp', 'listening/small/still-enough-to-sleep.webp',
+  'listening/reading/josh.webp',
+  'listening/reading/morning.webp',
   'images/session-covers/arriving-at-the-table.jpg',
+  'images/session-covers/before-surgery.jpg',
+  'images/art/warmth.jpg',
+  'images/art/open-space.jpg',
+  'images/art/drift.jpg',
+  'images/art/sink-in.jpg',
+  'images/art/hover.jpg',
+  'images/art/deep-tonal-rest.jpg',
+  'images/art/extended-stillness.jpg',
+  'images/art/drift-beyond-thought.jpg',
+  'images/art/breath-of-stillness.jpg',
+  'images/art/spacious-rest.jpg',
+  'images/art/afterglow.jpg',
+  'images/art/first-light.jpg',
   'images/session-covers/for-someone-you-love-and-miss.jpg',
   'images/session-covers/connecting-to-abundance.jpg',
   'images/session-covers/the-empowerment-practice.jpg',
@@ -40,6 +51,13 @@ const SHELL_FILES = [
 // silently broke offline saving each time an audio master changed.
 self.window = self;
 importScripts('pilot-catalog.js');
+// The public library uses small photos. Reuse the offline artwork list to
+// include the matching thumbnails without requesting full-size backdrops.
+for (const item of self.STCatalog) {
+  if (!item.unlisted && SHELL_FILES.includes('images/art/' + item.id + '.jpg')) {
+    SHELL_FILES.push('images/tiles/' + item.id + '.jpg');
+  }
+}
 const SESSION_FILES = (() => {
   const catalog = self.STCatalog;
   if (!Array.isArray(catalog) || !catalog.length) throw new Error('Missing session catalog.');

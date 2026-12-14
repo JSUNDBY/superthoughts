@@ -55,3 +55,12 @@ body.page-home,body.page-practice,body.page-session,body:has(.room){
 @media(prefers-reduced-motion:reduce){.page-session .player-field::before{transition:none}}
 
 .page-session .player-field.motion-resting .tl-live *{animation-play-state:paused}
+
+/* Give music the same name-only header as the guided recordings. */
+.page-session .session-toolbar .brand span{font:500 clamp(10px,3vw,14px)/1.3 Manrope,Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase}
+.page-session .player-field:not(.is-live)::before{background:linear-gradient(#041418a8,transparent 30%,#061619b5 82%)}
+.page-session .player-field[data-dim="true"]::before{background:#04070ceb}
+@media(max-width:640px){
+ .page-session .player-field .tl-still{height:56%;object-fit:cover;mask-image:linear-gradient(black 52%,transparent 100%)}
+ .page-session .player-field .tile-light{background:#09161a}
+}

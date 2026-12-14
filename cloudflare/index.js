@@ -1,4 +1,4 @@
-// Runs only when no asset matches the path exactly (html_handling "none"), so files are served as they are named.
+// Assets are served directly except media ranges, music cards and unmatched paths.
 // Mirrors GitHub Pages: /dir/ -> /dir/index.html, /page -> /page.html, /dir -> 301 /dir/, else the 404 page.
 import { serveMedia } from './range.js';
 
@@ -12,6 +12,16 @@ export default {
     // 304 is a successful lookup with no body, even though Response.ok excludes it.
     const ok = async (path) => { const r = await get(path); return (r.ok || r.status === 304) ? r : null; };
     const p = url.pathname;
+    // Keep the existing listening URL. Crawlers and listeners receive the same
+    // static page, with metadata for the requested music track included in the head.
+    if (p === '/session.html' || p === '/session') {
+      const id = url.searchParams.get('session');
+      if (id && /^[a-z0-9-]{1,90}$/.test(id)) {
+        const card = await ok('/music-cards/' + id + '.html');
+        if (card) return card;
+      }
+      return get('/session.html');
+    }
     if (p.endsWith('/')) {
       const r = await ok(p + 'index.html'); if (r) return r;
     } else if (!/\.[a-z0-9]+$/i.test(p)) {

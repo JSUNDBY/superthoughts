@@ -9,16 +9,15 @@ files=['threshold.css','threshold-session.css','calm-room.css','calm-room.js','f
  'pilot.css','pilot.js','pilot-visuals.js','ambient-light.js','pilot-catalog.js','pilot-progress.mjs','pilot-offline.js','pilot-feedback.js','pilot-analytics.js','pilot-analytics-core.mjs','pilot-sw.js','pilot.webmanifest',
  'CNAME','images/favicon.svg','images/josh-sundby.jpg','images/superthoughts-symbol.svg','appify.js','images/hero-lake.jpg','images/hero-lake-960.jpg','images/app-icon.svg','images/app-icon-180.png','images/app-icon-192.png','images/app-icon-512.png','images/app-icon-maskable-512.png','robots.txt','sitemap.xml']
 files += ['library-covers.css', 'library-return.js']
+files += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'images/tiles').glob('*.jpg'))]
 files += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'images/session-covers').glob('*.jpg'))]
 files += ['email-check-inbox.html', 'email-confirmed.html', 'email-confirmation.css']
 # Listening shell assets. tracks.js is generated from the release catalog below.
 files += [
  'listening/home.js', 'listening/studio.js', 'listening/listening.js', 'listening/site.css',
  'listening/after.js', 'listening/after.css', 'listening/garamond.woff2', 'listening/garamond-OFL.txt',
- 'listening/reading/conversation.webp', 'listening/reading/josh.webp',
- 'listening/reading/listen.webp', 'listening/reading/morning.webp',
- 'listening/small/before-you-pick-up-the-phone.webp',
- 'listening/small/three-minute-reset.webp', 'listening/small/still-enough-to-sleep.webp',
+ 'listening/reading/josh.webp',
+ 'listening/reading/morning.webp',
 ]
 # Partner doorway: superthoughts.com/watershed for Watershed spa guests (table-card QR). Josh approved 2026-12-07. noindex.
 files += ['watershed/index.html']
@@ -56,7 +55,7 @@ for item in catalog:
  art=f"images/art/{item['id']}.jpg"
  if (ROOT/art).is_file():files.append(art)
  else:print(f'WARNING: no track art for {item["id"]}; render it before publishing')
- # A session with a light (sessions/light.js) also has its 1200x630 link share image.
+ # The same photograph supplies the listening screen, square tile and wide share card.
  share=f"images/share/{item['id']}.jpg"
  if (ROOT/share).is_file():files.append(share)
  if item['cues']:
@@ -68,6 +67,9 @@ for filename in files:
  assert src.resolve().is_relative_to(ROOT)
  target=OUT/filename;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(src,target)
 subprocess.run(['node', 'scripts/build-listening.cjs', str(OUT/'listening/tracks.js')], cwd=ROOT, check=True)
+# Build the music page variants before checking the release for gated content.
+from track_cards import build_track_cards
+build_track_cards(OUT)
 # Retire former main-site pages without publishing their old funnels or recordings.
 old_pages=subprocess.check_output(['git','ls-files','*.html'],cwd=ROOT,text=True).splitlines()
 redirect='''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=/#library"><title>Superthoughts</title><p><a href="/#library">Explore the new listening library</a></p></html>'''

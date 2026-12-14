@@ -127,7 +127,7 @@ window.LISTENING = {
       when:'The third morning', subject:'Before the first word',
       track:'still-enough-to-listen',
       paragraphs:[
-        'Almost twenty seconds go by before I say anything in this one. That’s on purpose.',
+        'This morning, find a spot where you can sit comfortably for a few minutes.',
         'Later, I’ll ask if you can hear your heartbeat. Sometimes it’s right there, close to your ear. If you can’t find it, just stay with your breath.'
       ],
       closing:'All three of these recordings are yours to revisit for free. If you’d like to keep going, there are more morning practices in the members’ collection.',

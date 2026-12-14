@@ -274,7 +274,7 @@
 }
 
 .library-page .th-shelf .th-row-photo {
-  grid-template-columns: 96px minmax(0, 1fr) auto;
+  grid-template-columns: 80px minmax(0, 1fr) auto;
 }
 
 .library-page .th-shelf .th-row-photo::before {
@@ -288,6 +288,7 @@
   aspect-ratio: 1;
   object-fit: cover;
   border-radius: 7px;
+  background: var(--surface);
 }
 
 .library-page .th-shelf .th-row .len {
@@ -336,7 +337,7 @@
   }
 
   .library-page .th-shelf .th-row-photo {
-    grid-template-columns: clamp(55px, 17vw, 80px) minmax(0, 1fr);
+    grid-template-columns: clamp(52px, 16vw, 70px) minmax(0, 1fr);
   }
 
   .row-photo {

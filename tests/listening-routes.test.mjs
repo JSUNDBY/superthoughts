@@ -17,3 +17,18 @@ test('returning from a letter preserves revalidated pages and genuine misses sta
     }
   }
 });
+
+test('music links serve track-specific cards and preserve the shared player fallback', async () => {
+  const env = {ASSETS:{async fetch(url, req) {
+    if (url.pathname === '/session.html') return new Response('player');
+    if (url.pathname !== '/music-cards/warmth.html') return new Response('unknown', {status:404});
+    if (req.headers.get('if-none-match') === '"same"') return new Response(null, {status:304});
+    return new Response('Warmth');
+  }}};
+  for (const path of ['/session.html', '/session']) {
+    const play = (id, headers) => site.fetch(new Request('https://superthoughts.com'+path+'?session='+encodeURIComponent(id), {headers}), env);
+    assert.equal(await (await play('warmth')).text(), 'Warmth');
+    assert.equal((await play('warmth', {'if-none-match':'"same"'})).status, 304);
+    for (const id of ['', '../index', 'unknown']) assert.equal(await (await play(id)).text(), 'player');
+  }
+});

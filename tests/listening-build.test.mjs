@@ -10,7 +10,7 @@ import vm from 'node:vm';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const site = 'https://superthoughts.com';
 
-test('listening catalog emits only free playback data and uses production paths', t => {
+test('listening catalog pairs every recording with its own photo and emits only free playback data', t => {
   const scratch = mkdtempSync(join(tmpdir(), 'st-listening-build-'));
   t.after(() => rmSync(scratch, { recursive: true, force: true }));
   const output = join(scratch, 'listening', 'tracks.js');
@@ -31,16 +31,18 @@ test('listening catalog emits only free playback data and uses production paths'
     assert.match(track.url, /^\/(?!\/)/);
     assert.equal(track.free, !members.has(track.id) && original.access !== 'member', track.id);
     if (track.music) assert.equal(track.url, `/session.html?session=${track.id}`);
+    assert.equal(track.art, track.id);
+    for (const directory of ['session-covers', 'art']) {
+      const photo = join('images', directory, `${track.art}.jpg`);
+      assert.ok(existsSync(join(root, photo)), photo);
+    }
     if (!track.free) {
-      for (const field of ['src', 'cues', 'art']) assert.equal(Object.hasOwn(track, field), false, track.id);
+      for (const field of ['src', 'cues']) assert.equal(Object.hasOwn(track, field), false, track.id);
       continue;
     }
     const audio = new URL(original.src, site);
     assert.equal(track.src, audio.origin === site ? audio.pathname + audio.search + audio.hash : audio.href);
     if (original.cues) assert(Array.isArray(track.cues) && track.cues.length, track.id);
-    const art = track.id === 'before-surgery' ? 'before-you-say-yes' : track.id;
-    const cover = join(root, 'images', 'session-covers', art + '.jpg');
-    assert.equal(track.art, existsSync(cover) ? art : undefined, track.id);
   }
 });
 

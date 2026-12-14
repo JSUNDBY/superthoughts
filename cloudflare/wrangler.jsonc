@@ -1,5 +1,5 @@
 // superthoughts.com on Workers static assets (D81, 2026-11-23). Files match first and never run the script;
-// index.js only resolves folder and extensionless addresses the way GitHub Pages did.
+// index.js also serves music-specific metadata at the existing session.html links.
 // Launched 2026-11-24 (Josh): superthoughts.com is a custom domain here; GitHub Pages is off.
 // www moved to the superthoughts-www-redirect Worker (www-redirect/) on 2026-11-29, a 301 to the apex.
 {
@@ -14,5 +14,5 @@
   ],
   "assets": { "directory": "../_site", "binding": "ASSETS", "html_handling": "none", "not_found_handling": "none",
     // Audio and motion loops go through range.js so Range requests get 206 (iPhone Safari needs it). 2026-11-29.
-    "run_worker_first": ["/audio/*", "/images/art/*"] }
+    "run_worker_first": ["/audio/*", "/images/art/*", "/session.html"] }
 }

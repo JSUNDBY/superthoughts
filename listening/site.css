@@ -71,7 +71,7 @@ dialog::backdrop{background:#070b0d66;backdrop-filter:blur(10px)}
 #resultCount{font-size:.9rem;margin:27px 0 8px}
 #results{margin-bottom:30px}
 .result{width:100%;justify-content:start;border-bottom:1px solid color-mix(in srgb,currentColor 20%,transparent);gap:17px;padding:17px 0}
-.result img{width:66px;height:75px;object-fit:cover}
+.result-photo{flex:none;width:64px;height:64px;object-fit:cover;border-radius:6px;background:var(--alt)}
 .result small{display:block;opacity:.8;margin-top:5px;line-height:1.5}
 .result i{margin-left:auto;font-size:.8rem}
 #about img{object-fit:cover;border-radius:50%;margin-bottom:40px}
@@ -131,7 +131,7 @@ dialog::backdrop{background:#070b0d66;backdrop-filter:blur(10px)}
   .text-link{margin-top:32px;font-size:.97rem}
   footer{flex-direction:column;gap:15px;padding-bottom:110px}
   .result{gap:11px;font-size:.96rem}
-  .result img{width:55px;height:68px}
+  .result-photo{width:52px;height:52px}
   .sorts button{padding:0 12px;font-size:.85rem}
   .search input{font-size:1rem}
   .sorts{gap:6px}

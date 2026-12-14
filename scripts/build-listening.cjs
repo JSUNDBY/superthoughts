@@ -54,7 +54,8 @@ function entry(track, shelf) {
     music,
     free,
     seconds: track.duration,
-    url: rootRelative(page)
+    url: rootRelative(page),
+    art: id
   };
   assert(item.title && item.note && item.topic && item.seconds > 0, `Incomplete listening entry for ${id}`);
 
@@ -63,9 +64,6 @@ function entry(track, shelf) {
     const audio = new URL(track.src, site);
     assert(audio.protocol === 'https:' && audio.origin !== memberOrigin, `Unexpected free audio source for ${id}`);
     item.src = audio.origin === site.origin ? rootRelative(audio) : audio.href;
-
-    const art = id === 'before-surgery' ? 'before-you-say-yes' : id;
-    if (fs.existsSync(path.join(root, 'images', 'session-covers', `${art}.jpg`))) item.art = art;
 
     if (track.cues) {
       // Hosted cue files have a matching copy in audio/, used to build the player transcript.

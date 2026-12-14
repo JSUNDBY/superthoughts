@@ -18,7 +18,8 @@ const tracks=window.TRACKS, byId=new Map(tracks.map(t=>[t.id,t]));
 const track=id=>byId.get(id);
 const escapeText=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const duration=t=>Math.round(t.seconds/60)+' min';
-const cover=t=>'/images/session-covers/'+(t.art||'before-you-pick-up-the-phone')+'.jpg';
+const cover=t=>'/images/session-covers/'+t.art+'.jpg';
+const thumbnail=t=>'/images/tiles/'+t.art+'.jpg';
 const pressed=(key,id)=>$$('[data-'+key+']').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset[key]===id)));
 const stage=$('#world'), player=$('#player'), music=$('#music'), audio=$('#pilot-audio'), sheet=$('#sheet');
 let storage=null;
@@ -39,13 +40,15 @@ function selectScene(id){
   const t=track(id);
   pressed('scene',id);
   $('#hero').dataset.cover=id;
-  $('#mobileForest').srcset=id==='before-you-pick-up-the-phone'?'/listening/reading/morning.webp':cover(t);
+  const mobile=$('#mobileForest'), morning=id==='before-you-pick-up-the-phone';
+  mobile.type=morning?'image/webp':'image/jpeg';
+  mobile.srcset=morning?'/listening/reading/morning.webp':cover(t);
   $('#forest').src=cover(t);
   $('#begin').dataset.id=id;
   $('#firstTitle').textContent=t.title+' · '+duration(t);
 }
 for(const btn of $$('[data-scene]')){
-  btn.style.backgroundImage='url(/listening/small/'+track(btn.dataset.scene).art+'.webp)';
+  btn.style.backgroundImage='url('+thumbnail(track(btn.dataset.scene))+')';
 }
 const collections={
   after:['Still replaying it?', 'The conversation ended hours ago. Your jaw is still holding on.', 'after-a-tense-conversation','let-them-think','soft-place-to-land'],
@@ -54,7 +57,8 @@ const collections={
   rest:['One last thought.', 'The room is dark. Your mind is already making plans for tomorrow.', 'still-enough-to-sleep','when-your-mind-wont-stop-at-bedtime','drift-into-sleep']
 };
 function row(t){
-  return '<button class="result '+(t.free?'free':'member')+'" data-id="'+escapeText(t.id)+'"><span>'+escapeText(t.title)+'<small>'+duration(t)+' · '+(t.music?'Music':'Guided')+' · '+(t.free?'Free':member?'Included':'Members')+'</small></span><i>'+icon(t.free||member?'play':'lock')+'</i></button>';
+  const image='<img class="result-photo" src="'+escapeText(thumbnail(t))+'" alt="" width="64" height="64" loading="lazy" decoding="async">';
+  return '<button class="result '+(t.free?'free':'member')+'" data-id="'+escapeText(t.id)+'">'+image+'<span>'+escapeText(t.title)+'<small>'+duration(t)+' · '+(t.music?'Music':'Guided')+' · '+(t.free?'Free':member?'Included':'Members')+'</small></span><i>'+icon(t.free||member?'play':'lock')+'</i></button>';
 }
 function selectCollection(key){
   pressed('topic',key);
@@ -63,7 +67,7 @@ function selectCollection(key){
   $('#picks').innerHTML=ids.map(id=>row(track(id))).join('');
   $('#picture').dataset.id=t.id;
   $('#picture').setAttribute('aria-label','Play '+t.title);
-  $('#curated').src=key==='after'?'/listening/reading/conversation.webp':cover(t);
+  $('#curated').src=cover(t);
   $('#imageLabel').innerHTML=icon('play')+escapeText(t.title);
 }
 let filter='all', libraryScroll=0, lastResult=null, panelId='', lastFocus;
@@ -137,7 +141,7 @@ function showLetter(index){
   letterIndex=index;
   const t=track(letter.track), play=$('#letterListen'), invite=$('#letterInvite'), next=$('#nextLetter');
   $('#emailStatus').textContent=t?['First morning','Second morning','Third morning'][index]+' · '+duration(t):'A letter from Josh';
-  $('#letterImage').src=t?cover(t):'/listening/reading/conversation.webp';
+  $('#letterImage').src=cover(t||track('after-a-tense-conversation'));
   $('#subject').textContent=letter.subject;
   $('#letterText').innerHTML=letter.paragraphs.map(p=>'<p>'+escapeText(p)+'</p>').join('');
   play.hidden=!t;
@@ -282,7 +286,7 @@ function playTrack(t){
   else studio.show('photo',cover(t));
   playState();toggle.focus({preventScroll:true});
   if('mediaSession' in navigator&&window.MediaMetadata){
-    navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:'Superthoughts',artwork:t.art?[{src:new URL(cover(t),location.href).href}]:[]});
+    navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:'Superthoughts',artwork:[{src:new URL('/images/art/'+t.id+'.jpg',location.href).href,sizes:'768x768',type:'image/jpeg'}]});
   }
 }
 function leave(restore=true){
