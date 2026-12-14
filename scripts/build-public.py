@@ -9,6 +9,7 @@ files=['threshold.css','threshold-session.css','calm-room.css','calm-room.js','f
  'pilot.css','pilot.js','pilot-visuals.js','ambient-light.js','pilot-catalog.js','pilot-progress.mjs','pilot-offline.js','pilot-feedback.js','pilot-analytics.js','pilot-analytics-core.mjs','pilot-sw.js','pilot.webmanifest',
  'CNAME','images/favicon.svg','images/josh-sundby.jpg','images/superthoughts-symbol.svg','appify.js','images/hero-lake.jpg','images/hero-lake-960.jpg','images/app-icon.svg','images/app-icon-180.png','images/app-icon-192.png','images/app-icon-512.png','images/app-icon-maskable-512.png','robots.txt','sitemap.xml']
 files += ['library-covers.css', 'library-return.js']
+files += ['recovery/index.html', 'recovery/recovery.css']
 files += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'images/tiles').glob('*.jpg'))]
 files += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'images/session-covers').glob('*.jpg'))]
 files += ['email-check-inbox.html', 'email-confirmed.html', 'email-confirmation.css']
@@ -171,6 +172,7 @@ lines=['# Superthoughts','',
  '## Guides (one question, one practice)']
 lines+=[f'- [{h}]({SITE}/guides/{s}/): {d}' for s,h,d in guide_meta]
 lines+=['','## Key pages',f'- [Home]({SITE}/): what Superthoughts is and where to start',f'- [Listening library]({SITE}/library.html): every public session',
+ f'- [Recovery]({SITE}/recovery/): listening for sobriety, burnout and emotional recovery',
  f'- [Guides]({SITE}/guides/): short written guides that each answer one question',f'- [About]({SITE}/about.html): who makes Superthoughts',
  '','## Free sessions']
 lines+=[f"- [{i['title']}]({SITE}/sessions/{i['id']}/): {i['description']}" for i in free_sessions]

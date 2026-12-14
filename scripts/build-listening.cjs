@@ -28,11 +28,16 @@ const featured = [
 const rank = new Map(featured.map((id, index) => [id, index]));
 const searchTerms = {
   'before-you-pick-up-the-phone': 'wake waking early phone today screen',
-  'after-a-tense-conversation': 'fight argument hard difficult talk tension disagreement replay',
-  'still-enough-to-sleep': 'bed bedtime insomnia drift unwind',
+  'after-a-tense-conversation': 'fight argument hard difficult talk tension disagreement replay emotional recovery',
+  'still-enough-to-sleep': 'bed bedtime insomnia drift unwind burnout recovery',
   'before-you-say-yes': 'boundaries people pleasing decision say no',
-  'for-someone-you-love-and-miss': 'lost love grief miss missing lonely loss',
-  'three-minute-reset': 'busy overwhelmed quick break calm',
+  'for-someone-you-love-and-miss': 'lost love grief miss missing lonely loss emotional recovery',
+  'three-minute-reset': 'busy overwhelmed quick break calm sober sobriety cravings recovery',
+  'open-space': 'sobriety recovery',
+  'when-the-urge-arrives': 'sobriety cravings recovery',
+  'emotional-renewal': 'emotional recovery',
+  'still-enough-to-listen': 'burnout exhausted recovery',
+  'let-the-day-close': 'burnout exhaustion recovery',
   'let-them-think': 'other people opinions judgment judgement'
 };
 
@@ -50,7 +55,7 @@ function entry(track, shelf) {
     title: music ? track.title.replace('First light', 'First Light').replace('Open space', 'Open Space') : shelf.title,
     note: music ? track.description : shelf.line,
     topic: music ? 'Music' : topics.get(shelf.moment),
-    tags: music ? 'music instrumental wordless without words sound only bath' : [...shelf.needs, searchTerms[id]].filter(Boolean).join(' '),
+    tags: [music ? 'music instrumental wordless without words sound only bath' : shelf.needs.join(' '), searchTerms[id]].filter(Boolean).join(' '),
     music,
     free,
     seconds: track.duration,

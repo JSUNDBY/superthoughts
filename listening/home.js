@@ -81,6 +81,7 @@ function renderLibrary(){
   const tokens=q.replace(time?.[0]||'','').split(' ').filter(w=>w&&!/^(i|have|want|need|for|a|to|me|let|the|in|im|some|can|my|ive|free|an|please|something|with|and|after|before|only|just|of|at|most|or|under|than|listen|help|is|feel|take|time|got)$/.test(w));
   const ranked=[];
   for(const t of tracks){
+    if(query==='emotional recovery'&&!t.tags.includes(query))continue;
     const mins=Math.round(t.seconds/60);
     if((filter==='free'||/\bfree\b/.test(q))&&!t.free||filter==='short'&&t.seconds>300||filter==='music'&&!t.music)continue;
     const title=norm(t.title);

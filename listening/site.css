@@ -61,7 +61,7 @@ dialog::backdrop{background:#070b0d66;backdrop-filter:blur(10px)}
 .sheethead{margin-bottom:38px}
 .sheethead h2{font-size:2.6rem}
 .circle{border:1px solid color-mix(in srgb,currentColor 35%,transparent);width:44px;height:44px}
-#menu button{font-size:1.7rem;display:flex;margin-bottom:15px}
+#menu button,#menu a[href="/recovery/"]{font-size:1.7rem;display:flex;align-items:center;min-height:44px;margin-bottom:15px}
 .search{gap:13px;border-bottom:1px solid currentColor}
 .search input{height:52px;font-size:1rem;width:100%;min-width:0}
 .search input::placeholder{color:inherit;opacity:.7}
@@ -106,7 +106,7 @@ dialog::backdrop{background:#070b0d66;backdrop-filter:blur(10px)}
 @media(max-width:760px){
   :root{--edge:6vw;--bar:78px}
   .brand{font-size:clamp(.805rem,3.8vw,1rem);letter-spacing:.235em}
-  header nav button:not(:first-child),header nav button span{display:none}
+  header nav a,header nav button:not(:first-child),header nav button span{display:none}
   header nav{margin-left:auto}
   header nav button,.menu{width:42px;display:grid}
   header nav button i,.menu i{font-size:1.16rem}
@@ -355,6 +355,12 @@ footer div{flex-wrap:wrap;justify-content:center;row-gap:4px}
 .note{position:relative;padding-bottom:calc(.73 * var(--space));margin-bottom:0}
 .note:after{content:"";position:absolute;bottom:0;inset-inline:max(var(--gutter),calc((100% - 1520px)/2));height:1px;background:#20303144}
 #morningNote{padding-top:calc(.57 * var(--space))}
+#listenerQuotes{padding:0 max(var(--gutter),calc((100% - 1520px)/2)) calc(.68 * var(--space))}
+#listenerQuotes h2{border-top:1px solid #20303144;padding-top:calc(.57 * var(--space));font-size:clamp(2.4rem,3.3vw,4.2rem)}
+#listenerQuotes ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,64px);list-style:none;margin:clamp(22px,2.7vw,42px) 0 0;padding:0}
+#listenerQuotes blockquote{margin:0}
+#listenerQuotes blockquote p{font:400 clamp(1.27rem,2.05vw,1.9rem)/1.25 EB,Georgia,serif;letter-spacing:0;max-width:27ch}
+#listenerQuotes figcaption{margin-top:12px;font-size:.87rem;font-weight:500}
 .equivalent,.sheets p.equivalent{font-size:1rem;margin:14px 0 0}
 #plans .pill{margin-top:18px}
 #plans .equivalent+.pill{width:100%}
@@ -364,6 +370,10 @@ footer div{flex-wrap:wrap;justify-content:center;row-gap:4px}
 @media(max-width:760px){
   #morningNote{display:block}
   #morningNote button{margin-top:16px}
+  #listenerQuotes ul{grid-template-columns:1fr;gap:18px}
+  #listenerQuotes li+li{border-top:1px solid #20303131;padding-top:18px}
+  #listenerQuotes blockquote p{max-width:34ch}
+  #listenerQuotes figcaption{margin-top:7px}
 }
 @media(min-width:761px) and (max-width:874px){
   .offer .pill{font-size:.92rem}
@@ -447,7 +457,7 @@ footer div{flex-wrap:wrap;justify-content:center;row-gap:4px}
 #notes .small{font-size:.91rem;margin-top:4px}
 #notes .pill{width:100%}
 #notes a,.inlineChoice,#sessionPage,.static-links a,body.listening-home .analytics-choice a{text-decoration:underline;text-underline-offset:4px}
-.fullLibrary{margin-top:20px}
+.fullLibrary{margin-top:20px;margin-right:20px}
 #sessionPage{display:inline-flex;min-height:44px;align-items:center;margin-left:auto;font-size:.88rem}
 .player-bar{gap:20px}
 footer{flex-direction:column;gap:24px}

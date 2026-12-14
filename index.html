@@ -44,6 +44,7 @@
   <nav aria-label="Main">
     <button data-action="library" aria-label="Library"><i data-icon="search"></i><span>Library</span></button>
     <button data-jump="music">Music</button>
+    <a href="/recovery/">Recovery</a>
     <button data-panel="about">About</button>
     <button class="join" data-jump="membership">Membership</button>
   </nav>
@@ -111,6 +112,14 @@
     <div><h2 id="seriesTitle">Three Mornings</h2><p>Three free recordings to start your day, followed by a letter from Josh. Listen here or get the series by email.</p></div>
     <button class="underline" data-panel="mornings">Get the free series</button>
   </aside>
+  <section class="paper" id="listenerQuotes" aria-labelledby="listenerQuotesTitle">
+    <h2 id="listenerQuotesTitle">From listeners</h2>
+    <ul role="list">
+      <li><figure><blockquote><p>“The music perfect, gorgeous pacing, a very nice voice.”</p></blockquote><figcaption>Amrita</figcaption></figure></li>
+      <li><figure><blockquote><p>“Been a while since I have felt so calm in a meditation.”</p></blockquote><figcaption>Francesca</figcaption></figure></li>
+      <li><figure><blockquote><p>“My new favorite night meditation.”</p></blockquote><figcaption>Denice</figcaption></figure></li>
+    </ul>
+  </section>
   <section id="membership" tabindex="-1">
     <div class="invite">
       <p class="eyebrow">Membership</p><h2>A place to come back to.</h2>
@@ -133,17 +142,18 @@
   </section>
   <footer>
     <a class="brand" href="#hero">Superthoughts</a>
-    <div><a href="/library.html">Library</a><a href="https://members.superthoughts.com/login">Sign in</a><a href="about.html">About</a><a href="guides/">Guides</a><a href="explore.html#practice">Your practice</a><button data-panel="notes">Email notes</button><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><button type="button" data-analytics-settings>Privacy choices</button><a href="contact.html">Contact</a><a href="https://www.google.com/preferences/source?q=superthoughts.com">Add us on Google</a></div>
+    <div><a href="/library.html">Library</a><a href="/recovery/">Recovery</a><a href="https://members.superthoughts.com/login">Sign in</a><a href="about.html">About</a><a href="guides/">Guides</a><a href="explore.html#practice">Your practice</a><button data-panel="notes">Email notes</button><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><button type="button" data-analytics-settings>Privacy choices</button><a href="contact.html">Contact</a><a href="https://www.google.com/preferences/source?q=superthoughts.com">Add us on Google</a></div>
     <p>Superthoughts recordings are for relaxation and entertainment, made as art. They are not medical or mental health care.</p>
   </footer>
 </main>
 <dialog id="sheet" aria-labelledby="sheetTitle"><div class="sheets">
   <div class="sheethead"><h2 id="sheetTitle"></h2><button data-action="close" aria-label="Close panel" class="circle"><i data-icon="close"></i></button></div>
-  <section id="menu"><button data-action="library">Library</button><button data-jump="music">Music</button><button data-panel="mornings">Three Mornings</button><button data-jump="membership">Membership</button><button data-panel="about">About</button><a class="underline" href="https://members.superthoughts.com/login" target="_blank" rel="noopener noreferrer">Member sign in</a></section>
+  <section id="menu"><button data-action="library">Library</button><button data-jump="music">Music</button><a href="/recovery/">Recovery</a><button data-panel="mornings">Three Mornings</button><button data-jump="membership">Membership</button><button data-panel="about">About</button><a class="underline" href="https://members.superthoughts.com/login" target="_blank" rel="noopener noreferrer">Member sign in</a></section>
   <section id="library">
     <label class="search"><i data-icon="search"></i><input id="search" type="search" aria-label="Search by title, moment or duration" autocomplete="off" placeholder="Try “5 minutes after an argument”"></label>
     <div class="sorts"><button data-sort="all" aria-pressed="true">All</button><button data-sort="free" aria-pressed="false">Free</button><button data-sort="short" aria-pressed="false">Up to 5 min</button><button data-sort="music" aria-pressed="false">Music</button></div>
     <a class="underline fullLibrary" href="/library.html">Browse by topic and save for offline</a>
+    <a class="underline fullLibrary" href="/recovery/">Recovery collections</a>
     <p id="resultCount" aria-live="polite"></p>
     <div id="results"></div>
   </section>
@@ -222,7 +232,7 @@
   <section id="handoff">
     <h3 id="planTitle"></h3><p id="planSummary"></p>
     <p id="renewal"></p>
-    <p class="details">Sign in with your email. If you’re asked to choose a plan again, select the same one and review the total before paying. Prices are in US dollars.</p>
+    <p class="details">Sign in with your email to continue with the plan you chose. You’ll see the total in US dollars before you pay.</p>
     <a id="proceed" class="pill">Continue to membership</a>
     <button data-panel="plans" class="underline">Review membership options</button>
   </section>
