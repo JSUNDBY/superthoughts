@@ -1,3 +1,4 @@
+import { advertising } from './consent.js';
 import { createListeningAnalytics } from './pilot-analytics-core.mjs';
 
 const MEASUREMENT_ID = 'G-93YX918L19';
@@ -68,6 +69,7 @@ export function createAnalyticsController({ win = window, doc = document, storag
     gtag('event', ...event);
   };
   const audio = doc.getElementById('pilot-audio');
+  const ads = advertising({ win, doc, audio, catalog });
   if (audio) tracker = createListeningAnalytics({ audio, catalog, baseUrl: doc.baseURI, now: () => win.performance.now(), emit: sendEvent });
   const clearGaCookies = () => {
     try {
@@ -136,24 +138,54 @@ export function createAnalyticsController({ win = window, doc = document, storag
   const style = doc.createElement('style');
   style.textContent = `
     .analytics-choice[hidden]{display:none!important}
-    .analytics-choice{position:fixed;left:0;right:0;bottom:0;z-index:100;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px 16px;background:#222a26f2;color:#f6f0e6;border-top:1px solid #738173;font:13px/1.4 system-ui,sans-serif;backdrop-filter:blur(6px)}
+    .analytics-choice{position:fixed;left:0;right:0;bottom:0;z-index:100;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px 16px;background:#102725fa;color:#f6f0e6;border-top:1px solid #79949057;font:14px/1.45 Manrope,system-ui,sans-serif;backdrop-filter:blur(6px)}
     .analytics-choice p{margin:0;flex:1 1 260px;color:#d7ddd3}
     .analytics-choice a{color:#f6f0e6}
-    .analytics-choice-actions{display:flex;gap:8px;flex:0 0 auto}
-    .analytics-choice button,.analytics-settings-button{min-height:36px;padding:6px 14px;border:1px solid #b8c9b6;border-radius:4px;background:#dce8d8;color:#172019;font:600 13px system-ui,sans-serif;cursor:pointer}
+    .analytics-choice-actions,.privacy-fields{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .analytics-choice .privacy-fields{gap:8px 22px}
+    .analytics-choice .privacy-fields label{display:flex;align-items:center;gap:8px;min-height:40px;color:#fffaf1;font:inherit;letter-spacing:normal;cursor:pointer}
+    .analytics-choice .privacy-fields input{appearance:auto;width:17px;height:17px;accent-color:#9ac6ba;margin:0;padding:0}
+    .analytics-choice .privacy-fields label:has(input:disabled){opacity:.75}
+    .analytics-choice input:focus-visible{outline:2px solid #f6d09e;outline-offset:3px}
+    .analytics-choice button,.analytics-settings-button{min-height:44px;padding:7px 17px;border:1px solid #b8c9b6;border-radius:30px;background:#dce8d8;color:#172019;font:600 13px system-ui,sans-serif;cursor:pointer}
     .analytics-choice button[data-choice="denied"]{background:transparent;color:#f6f0e6}
     .analytics-choice button:focus-visible,.analytics-settings-button:focus-visible{outline:2px solid #f6d09e;outline-offset:3px}
     .analytics-settings-button{position:fixed;bottom:12px;left:12px;z-index:80;min-height:36px;padding:6px 10px;background:#222a26;color:#f6f0e6;font-weight:400;font-size:11px}
     .analytics-settings-button.analytics-settings-inline{position:static;display:inline-block;margin:12px 0;min-height:44px}
     .session-toolbar .analytics-settings-button{position:static;min-height:0;background:#101916aa;color:#f6f0e6}
-    @media(max-width:520px){.analytics-choice{padding:9px 12px}.analytics-choice-actions{width:100%;justify-content:flex-end}}
+    .session-page > .analytics-choice{position:static;padding-inline:clamp(24px,7vw,110px)}
+    @media(min-width:641px){.session-page:has(.analytics-choice:not([hidden])) .room-photographic:not(.expanded,:fullscreen){min-height:calc(100svh - 86px)}}
+    @media(max-width:640px){.analytics-choice{padding:11px 24px calc(12px + env(safe-area-inset-bottom));gap:4px;font-size:13px}.analytics-choice-actions{width:100%}.analytics-choice-actions button{flex:1}
+    .analytics-choice .privacy-fields{width:100%;justify-content:flex-start;gap:4px 18px}
+    .analytics-choice .privacy-fields label{font-size:13px}
+    @media(max-width:354px){.analytics-choice .privacy-fields{gap:0 12px}.analytics-choice .privacy-fields label{font-size:12px;gap:5px}}
+    .session-page:has(.analytics-choice:not([hidden])) .room-photographic:not(.expanded,:fullscreen){min-height:calc(100svh - 168px);--photo-height:clamp(210px,38svh,400px)}}
   `;
   doc.head.append(style);
   const panel = doc.createElement('section');
   panel.className = 'analytics-choice';
-  panel.setAttribute('aria-label', 'Analytics preference');
-  const privacyHref = '/privacy.html';
-  panel.innerHTML = '<p>Optional analytics measure visits and how much of each session is heard. <a href="' + privacyHref + '">Privacy</a></p><div class="analytics-choice-actions"><button type="button" data-choice="granted">Accept</button><button type="button" data-choice="denied">No thanks</button></div>';
+  panel.setAttribute('aria-label', 'Privacy choices');
+  panel.innerHTML = `
+    <p>Choose which cookies to allow. You can listen either way. <a href="/privacy.html">Privacy</a></p>
+    <div class="privacy-fields">
+      <label><input type="checkbox" name="listening">Google Analytics</label>
+      <label><input type="checkbox" name="advertising">Meta ad tracking</label>
+    </div>
+    <div class="analytics-choice-actions">
+      <button type="button" data-choice="denied">Decline all</button>
+      <button type="button" data-choice="save">Save choices</button>
+    </div>`;
+  const google = panel.querySelector('[name="listening"]');
+  const meta = panel.querySelector('[name="advertising"]');
+  function reflect() {
+    if (google) google.checked = preference === 'granted';
+    if (meta) {
+      meta.disabled = ads.blocked();
+      meta.title = meta.disabled ? 'Global Privacy Control keeps ad tracking off.' : '';
+      meta.checked = ads.choice() === 'yes';
+    }
+  }
+  reflect();
   const existingSettings = [...doc.querySelectorAll('[data-analytics-settings]')];
   const settings = existingSettings[0] || doc.createElement('button');
   const generatedSettings = existingSettings.length === 0;
@@ -161,26 +193,43 @@ export function createAnalyticsController({ win = window, doc = document, storag
     settings.type = 'button';
     settings.className = 'analytics-settings-button';
     settings.textContent = 'Privacy choices';
-    settings.setAttribute('aria-label', 'Change analytics preference');
+    settings.setAttribute('aria-label', 'Change privacy choices');
     const toolbar = doc.querySelector('.session-toolbar');
     const destination = toolbar || doc.querySelector('footer') || doc.querySelector('main') || doc.body;
     if (!toolbar) settings.className += ' analytics-settings-inline';
     destination.append(settings);
   }
   const homeHero = doc.body.classList?.contains('listening-home') && doc.getElementById('hero');
+  const sessionRoom = doc.body.classList?.contains('page-session') && doc.getElementById('room');
   if (homeHero) homeHero.after(panel);
+  else if (sessionRoom) sessionRoom.after(panel);
   else doc.body.append(panel);
-  // The strip is offered once per browser; with no choice it stays out of the way on later pages (analytics stay off).
-  let seen = false; try { seen = storage?.getItem(SEEN_KEY) === 'yes'; } catch {}
-  let forcedOpen = false;
-  const render = () => { panel.hidden = preference !== null || (seen && !forcedOpen); if (!panel.hidden && !seen) { seen = true; try { storage?.setItem(SEEN_KEY, 'yes'); } catch {} } };
-  const open = () => { forcedOpen = true; panel.hidden = false; panel.querySelector('button')?.focus(); };
+  // Keep prior Google decisions. A prior Google opt-in never enables Meta.
+  // Show returning listeners the new choice once on an eligible session.
+  const adSeen = 'st_ads_offered_v1';
+  let forcedOpen = false, seen = false, offered = false;
+  try { seen = storage?.getItem(SEEN_KEY) === 'yes'; offered = storage?.getItem(adSeen) === 'yes'; } catch {}
+  const render = () => {
+    const offer = ads.eligible && !offered && ads.choice() === null;
+    panel.hidden = !offer && (preference !== null || seen);
+    if (panel.hidden) return;
+    seen = offered = true;
+    try { storage?.setItem(SEEN_KEY, 'yes'); storage?.setItem(adSeen, 'yes'); } catch {}
+  };
+  const open = () => {
+    forcedOpen = true; reflect(); panel.hidden = false;
+    panel.scrollIntoView?.({block:'nearest'});
+    (google || panel.querySelector('button'))?.focus();
+  };
   for (const button of existingSettings.length ? existingSettings : [settings]) button.addEventListener('click', open);
   for (const button of panel.querySelectorAll('[data-choice]')) button.addEventListener('click', () => {
-    setPreference(button.dataset.choice);
+    const save = button.dataset.choice === 'save';
+    ads.save(save && meta?.checked);
+    setPreference(save && google?.checked ? 'granted' : 'denied');
+    panel.hidden = true;
     const returnTo = doc.body.classList?.contains('page-session') ? doc.getElementById('session-back') : settings;
     if (homeHero && !forcedOpen) doc.getElementById('collection')?.focus({ preventScroll: true });
-    else returnTo?.focus();
+    else returnTo?.focus({preventScroll:true});
   });
   render();
   if (preference === 'granted') { tracker?.enable(); loadTag(); }
@@ -190,7 +239,7 @@ export function createAnalyticsController({ win = window, doc = document, storag
     get preference() { return preference; },
     setPreference,
     open,
-    destroy() { if (destroyed) return; tracker?.destroy(); destroyed = true; win.removeEventListener('pagehide', pagehide); panel.remove(); if (generatedSettings) settings.remove(); style.remove(); },
+    destroy() { if (destroyed) return; ads.destroy(); tracker?.destroy(); destroyed = true; win.removeEventListener('pagehide', pagehide); panel.remove(); if (generatedSettings) settings.remove(); style.remove(); },
     tracker
   };
 }
