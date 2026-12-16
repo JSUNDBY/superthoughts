@@ -1,0 +1,9 @@
+{
+  "name": "superthoughts-measure",
+  "main": "index.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "measure.superthoughts.com", "custom_domain": true }],
+  "rules": [{ "type": "Text", "globs": ["**/*.browser.js"], "fallthrough": true }]
+}

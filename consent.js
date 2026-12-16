@@ -2,7 +2,8 @@
 // The first-party choice is shared with members.superthoughts.com. No identity is stored.
 const KEY = '__Secure-st_meta_v1';
 const SITE = 'https://superthoughts.com';
-const MEMBERS = 'https://members.superthoughts.com';
+const MEASURE = 'https://measure.superthoughts.com';
+const GRANT = '__Secure-st_grant_v1';
 const COOKIE = '; Path=/; Domain=superthoughts.com; SameSite=Lax; Secure';
 const sessions = new Map([
   ['still-enough-to-sleep', '01'],
@@ -26,6 +27,17 @@ export function selectedSession(location) {
   return sessions.has(id) ? { id, code: sessions.get(id) } : null;
 }
 
+// Accept a single Meta click identifier, never another field or the URL.
+export function rememberClick(doc, location, nav) {
+  if (!selectedSession(location) || adChoice(doc, nav) !== 'yes') return;
+  const ids = new URLSearchParams(location.search).getAll('fbclid');
+  if (ids.length !== 1 || !/^(?:Iw|PA)[a-zA-Z0-9_-]{18,498}$/.test(ids[0])) return;
+  try {
+    if (doc.cookie.split(/;\s*/).some(s => s.startsWith('_fbc=') && s.endsWith('.' + ids[0]))) return;
+    doc.cookie = '_fbc=fb.1.' + Date.now() + '.' + ids[0] + '; Max-Age=7776000' + COOKIE;
+  } catch { /* A blocked cookie must not affect playback. */ }
+}
+
 export function advertising({win, doc, audio, catalog}) {
   const choice = () => adChoice(doc, win.navigator);
   const session = selectedSession(win.location);
@@ -37,7 +49,7 @@ export function advertising({win, doc, audio, catalog}) {
   }
   function send(event) {
     if (!allowed()) { stop(); return; }
-    frame.contentWindow.postMessage({ event, code: session.code }, MEMBERS);
+    frame.contentWindow.postMessage({ event, code: session.code }, MEASURE);
   }
   function flush() {
     if (!ready || !allowed()) return;
@@ -45,7 +57,7 @@ export function advertising({win, doc, audio, catalog}) {
     if (pendingPlay && !played) { send('ViewContent'); played = true; pendingPlay = false; }
   }
   function onMessage(e) {
-    if (frame && e.origin === MEMBERS && e.source === frame.contentWindow && e.data === 'st:ready') {
+    if (frame && e.origin === MEASURE && e.source === frame.contentWindow && e.data === 'st:ready') {
       ready = true; flush();
     }
   }
@@ -59,20 +71,25 @@ export function advertising({win, doc, audio, catalog}) {
   function sync() {
     if (!allowed()) { stop(); return; }
     if (frame || (visited && played)) return;
+    rememberClick(doc, win.location, win.navigator);
     frame = doc.createElement('iframe');
     frame.hidden = true;
     frame.title = 'Optional ad measurement';
     frame.referrerPolicy = 'no-referrer';
-    frame.src = MEMBERS + '/measure/';
+    frame.src = MEASURE + '/measure/';
     doc.body.append(frame);
   }
   function save(yes) {
     const grant = yes && !blocked();
     try {
+      if (grant && (choice() !== 'yes' || !doc.cookie.split(/;\s*/).some(s => /^__Secure-st_grant_v1=[0-9a-f]{32}$/.test(s)))) {
+        const id = win.crypto.randomUUID().replaceAll('-', '');
+        doc.cookie = GRANT + '=' + id + '; Max-Age=15552000' + COOKIE;
+      }
       doc.cookie = KEY + '=' + (grant ? 'yes' : 'no') + '; Max-Age=15552000' + COOKIE;
       if (!grant) {
         stop();
-        for (const key of ['_fbp', '_fbc']) {
+        for (const key of [GRANT, '_fbp', '_fbc']) {
           doc.cookie = key + '=; Max-Age=0' + COOKIE;
           doc.cookie = key + '=; Max-Age=0; Path=/; Secure; SameSite=Lax';
         }
