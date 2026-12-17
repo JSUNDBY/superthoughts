@@ -146,7 +146,7 @@ cover_sessions = {s['libraryCover']['cover']: s for s in sessions if 'libraryCov
 featured_cards = '\n'.join(cover_card(cover_sessions[slug], lead=index == 0)
                            for index, slug in enumerate(cover_order) if slug in cover_sessions)
 
-library = f"""{head('Library · Superthoughts', 'Guided meditations for sleep, anxiety, stress, overthinking, tension in the body, morning, love, confidence and abundance. Filter by need and length. Some are free.', 'https://superthoughts.com/library.html', 'The Superthoughts library', extra_stylesheet='library-covers.css')}
+library = f"""{head('Library · Superthoughts', 'Guided meditations for sleep, anxiety, stress, overthinking, tension in the body, morning, love, confidence, abundance and quantum sessions. Filter by need and length. Some are free.', 'https://superthoughts.com/library.html', 'The Superthoughts library', extra_stylesheet='library-covers.css')}
 <body class="threshold library-page">
   <a class="th-skip" href="#main">Skip to content</a>
 {header('library')}
@@ -204,7 +204,7 @@ about = f"""{head('About · Superthoughts', 'Superthoughts is guided sessions an
       <p>These sessions are spacious. A few words, then long, open pauses. That space is where the real work happens: room to arrive, to notice what is here, and to let something settle or open on its own. You are not missing anything in the quiet. The music is there to hold you in it.</p>
       <p>Go at your own pace. There is nothing to learn and nothing to perform. Listen once or a hundred times, for a few minutes or all the way through, eyes closed or open.</p>
       <p>Each session is made for a real moment in a day: the morning before you pick up the phone, the breath before you say yes, the night when your mind will not stop.</p>
-      <p>The name is the idea. When the noise quiets down, there is room for bigger thoughts: about yourself, your life, and what is possible.</p>
+      <p>The name is the idea. When the noise quiets down, you can hear the patterns you have been running, and choose a new frequency. Many sessions are a place to let go of old habits that no longer serve you in a positive way, and to practice a new way of being, one quiet session at a time.</p>
       <div class="th-actions">
         <a class="th-button" href="still-enough.html"><i class="th-play" aria-hidden="true"></i>Begin with Still Enough to Listen <span>9 min</span></a>
         <a class="th-link" href="library.html">The whole library <span aria-hidden="true">→</span></a>
