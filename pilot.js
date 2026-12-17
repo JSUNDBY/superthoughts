@@ -1,4 +1,5 @@
 import { createPracticeStore, createPlaybackTracker } from './pilot-progress.mjs';
+import { watchListeningStarts } from './listening-insights.mjs';
 
 const catalog = Array.isArray(window.STCatalog) ? window.STCatalog : [];
 const byId = new Map(catalog.map(item => [item.id, item]));
@@ -17,6 +18,7 @@ if (heroScene) heroScene.unfurl = true;
 heroScene?.setScene('first-light');
 if (heroScene) { heroScene.elapsed = 0; heroScene.render(); heroScene.setPlaying(true); }
 let active = null;
+watchListeningStarts(audio, () => active);
 let filter = 'all';
 let cues = [];
 let pendingResume = 0;

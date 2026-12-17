@@ -1,4 +1,5 @@
 import './library-return.js';
+import {watchListeningStarts} from './listening-insights.mjs';
 import {createPracticeStore,createPlaybackTracker} from './pilot-progress.mjs';
 import {createArtwork} from './diffusion-artwork.js';
 import {sessions,clock} from './diffusion-catalog.js';
@@ -18,6 +19,7 @@ document.title=`${session.title} · Superthoughts`;
 const item=(window.STCatalog||[]).find(s=>s.id===session.id);
 if(!item)throw Error('Missing session metadata');
 audio.src=item.src;seek.max=session.duration;$('#duration').textContent=clock(session.duration);
+watchListeningStarts(audio, () => item);
 play.setAttribute('aria-label',`Play ${session.title}`);
 let store;try{store=createPracticeStore(localStorage)}catch{store=createPracticeStore(null)}
 const playback=createPlaybackTracker(audio,store,{onComplete:()=>setStatus('Welcome back')});

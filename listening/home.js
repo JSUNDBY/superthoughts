@@ -1,4 +1,5 @@
 import {createPracticeStore, createPlaybackTracker} from '/pilot-progress.mjs';
+import {watchListeningStarts} from '/listening-insights.mjs';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const icons={
   lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
@@ -226,6 +227,7 @@ function updateTime(){
   }
 }
 let current=null, attempt=0, returnTo=null;
+watchListeningStarts(audio, () => current?.free ? current : null);
 function showEnding(){
   const ending=endings[current.id];
   if(!ending||!player.open)return;
