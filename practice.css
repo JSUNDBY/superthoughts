@@ -8,7 +8,7 @@
   --line: rgba(237, 237, 220, .16);
   background: var(--bg);
   color: var(--ink);
-  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-family: Manrope, Arial, sans-serif;
 }
 .page-practice .ambient-light { display: none; }
 .page-practice .shell { width: min(100% - 96px, 1440px); }
@@ -21,7 +21,7 @@
 .page-practice .footer-brand>span,
 .page-practice h1,
 .page-practice h2,
-.page-practice h3 { font-family: "Helvetica Neue", Arial, sans-serif; }
+.page-practice h3 { font-family: Manrope, Arial, sans-serif; }
 .page-practice .brand>span,
 .page-practice .footer-brand>span { font-weight: 500; letter-spacing: -.065em; }
 .page-practice .site-header nav a { color: var(--muted); }
@@ -67,8 +67,8 @@
   max-width: 13ch;
   margin: 0 0 19px;
   font-size: clamp(56px, 6.7vw, 96px);
-  font-weight: 300;
-  line-height: 1.02;
+  font-weight: 340;
+  line-height: 1.12;
   letter-spacing: -.065em;
   text-wrap: balance;
 }
@@ -89,7 +89,7 @@
 }
 .page-practice .section-intro { margin-bottom: 26px; }
 .page-practice .section-intro .eyebrow { color: #a8b7b8; font-size: 11px; }
-.page-practice .section-intro h2 { font-size: clamp(32px, 3.5vw, 48px); font-weight: 300; letter-spacing: -.05em; }
+.page-practice .section-intro h2 { font-size: clamp(32px, 3.5vw, 48px); font-weight: 340; letter-spacing: -.05em; }
 .page-practice .section-intro>p { max-width: 380px; font-size: 15px; }
 .page-practice .library-toolbar { margin-bottom: 27px; padding-bottom: 15px; }
 .page-practice .filters { gap: 5px; }
@@ -188,7 +188,7 @@
   margin: 0 0 11px;
   color: var(--ink);
   font-size: clamp(19px, 1.6vw, 23px);
-  font-weight: 300;
+  font-weight: 340;
   line-height: 1.2;
   letter-spacing: -.035em;
   text-shadow: none;

@@ -1,8 +1,8 @@
 /* Guides: text pages that answer one real question and point to one practice. */
 .guide-main{padding:96px 3.6vw 120px;max-width:760px}
 .guide-main .kicker{margin:0 0 22px}
-.guide-main h1{font-weight:300;font-size:clamp(36px,4.6vw,60px);letter-spacing:-.045em;line-height:1.08;margin:0 0 30px}
-.guide-main h2{font-weight:300;font-size:clamp(24px,2.6vw,32px);letter-spacing:-.03em;line-height:1.2;margin:52px 0 16px}
+.guide-main h1{font-weight:340;font-size:clamp(36px,4.6vw,60px);letter-spacing:-.036em;line-height:1.12;margin:0 0 30px}
+.guide-main h2{font-weight:340;font-size:clamp(24px,2.6vw,32px);letter-spacing:-.03em;line-height:1.2;margin:52px 0 16px}
 .guide-main p,.guide-main li{font-size:clamp(17px,1.5vw,20px);line-height:1.6;color:#e4e6dc}
 .guide-main p{margin:0 0 20px}
 .guide-main .lead{font-size:clamp(19px,1.8vw,23px);color:#f1eee6}
@@ -31,4 +31,8 @@
 
 /* 2026-11-25: the header Membership link stays off phones; the footer carries it there. */
 @media (max-width:640px){.site-nav .nav-join{display:none}}
+@media (max-width:365px){
+  .site-header{grid-template-columns:1fr;row-gap:4px;padding-bottom:0}
+  .site-nav{grid-area:2/1;gap:22px}
+}
 .guide-audio{display:block;width:100%;margin:8px 0 30px;color-scheme:dark}

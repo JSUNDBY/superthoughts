@@ -1,5 +1,4 @@
 @font-face{font-family:Manrope;src:url(/fonts/manrope-latin.woff2) format("woff2");font-weight:300 500;font-display:swap}
-@font-face{font-family:EB;src:url(garamond.woff2) format("woff2");font-weight:400;font-display:swap}
 :root{--paper:#0e2123;--ink:#fff9ef;--alt:#162d2f;--edge:5vw;--reading:Manrope,Arial,sans-serif;--display:var(--reading);--weight:340;--gap:clamp(25px,4vw,80px);--bar:clamp(80px,11vh,125px);color-scheme:dark;font-family:var(--reading);background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
 *{box-sizing:border-box}
 [hidden],a.skip:not(:focus){display:none!important}
@@ -198,7 +197,7 @@ h1,h2,h3{letter-spacing:-.043em;word-spacing:.035em}
 .underline{text-decoration-color:color-mix(in srgb,currentColor 44%,transparent)}
 .underline:hover{text-decoration-color:currentColor}
 .paper{--ink:#1c322f;--paper:#f7f3ea;--alt:#e8e4db;color:var(--ink);background:var(--paper)}
-.paper h2,.invite h2,.sheets h3{font-family:EB,Georgia,serif;word-spacing:0;letter-spacing:-.038em;line-height:1;font-weight:400;font-size:clamp(3.2rem,5.1vw,6.6rem)}
+.paper h2,.invite h2,.sheets h3{letter-spacing:-.036em;line-height:1.12;font-size:clamp(2.5rem,4.05vw,5rem)}
 #collection,.note,#membership{padding:var(--space) max(var(--gutter),calc((100% - 1520px)/2))}
 #collection{padding-top:calc(var(--space)*.67)}
 .section-top,#topics,#tones,.selection,.note,#membership{display:flex;align-items:center}
@@ -233,7 +232,6 @@ h1,h2,h3{letter-spacing:-.043em;word-spacing:.035em}
 #tones{gap:clamp(22px,3vw,62px);margin:15px auto 25px}
 #music>.p-motion{position:absolute;right:var(--edge);bottom:5%}
 .note>div{width:48%}
-.note.paper h2{line-height:1.12}
 .note figure{width:44%;aspect-ratio:1.13;overflow:hidden}
 .note figure img{width:100%;height:100%;object-fit:cover}
 .note p:not(.eyebrow),.invite p:not(.eyebrow){margin:27px 0;max-width:43ch}
@@ -259,7 +257,7 @@ h1,h2,h3{letter-spacing:-.043em;word-spacing:.035em}
 .offer [data-action=allFree]{margin-top:25px;padding-top:25px;width:100%;border-top:1px solid #efe4d240;font-size:.93rem}
 footer{padding:54px var(--edge)}
 footer div{flex-wrap:wrap;justify-content:center;row-gap:4px}
-.sheets h3{font-size:clamp(2.4rem,4vw,3.25rem)}
+.sheets h3{font-size:clamp(1.95rem,3.4vw,2.75rem)}
 #about .pill i{font-size:.83rem;margin-right:9px}
 .sheets .underline{display:flex;width:fit-content;line-height:1.65}
 .taste{margin:36px 0 25px;border-top:1px solid #fff3}
@@ -271,7 +269,7 @@ footer div{flex-wrap:wrap;justify-content:center;row-gap:4px}
   .selection-body,.invite{width:50%}
   .offer{width:45%;padding-left:5%}
   #picture,.note figure{width:45%;aspect-ratio:.74}
-  .paper h2,.invite h2{font-size:2.86rem}
+  .paper h2,.invite h2{font-size:2.22rem}
   .reassure{font-size:.8rem}
   .heroExplore{gap:10px;font-size:.9rem}
   header nav{gap:17px;font-size:.91rem}
@@ -288,7 +286,7 @@ footer div{flex-wrap:wrap;justify-content:center;row-gap:4px}
   #topics button{margin:0;padding:15px 0;font-size:clamp(.9rem,3.78vw,1rem);justify-content:flex-start;border-bottom:1px solid #23383147}
   .selection,.note,#membership{flex-direction:column;gap:36px}
   .selection-body,.note>div,.note figure,#picture,.invite,.offer{width:100%}
-  .paper h2,.invite h2{font-size:clamp(2.55rem,11vw,3.65rem)}
+  .paper h2,.invite h2{font-size:clamp(1.9rem,9.45vw,3.3rem)}
   #storyLine{margin:18px 0 24px;max-width:100%}
   #picture{order:-1;aspect-ratio:1.6}
   #imageLabel{left:6%;bottom:9%;font-size:.81rem}
@@ -351,16 +349,16 @@ footer div{flex-wrap:wrap;justify-content:center;row-gap:4px}
 /* A quiet invitation below the listening note. */
 #morningNote{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:0 max(var(--gutter),calc((100% - 1520px)/2)) calc(.68 * var(--space))}
 #morningNote>div{max-width:55ch}
-#morningNote h2{font-size:clamp(2.4rem,3.3vw,4.2rem);margin-bottom:12px}
+#morningNote h2{font-size:clamp(1.9rem,2.95vw,3.55rem);margin-bottom:12px}
 #morningNote button{white-space:nowrap;font-weight:500}
 .note{position:relative;padding-bottom:calc(.73 * var(--space));margin-bottom:0}
 .note:after{content:"";position:absolute;bottom:0;inset-inline:max(var(--gutter),calc((100% - 1520px)/2));height:1px;background:#20303144}
 #morningNote{padding-top:calc(.57 * var(--space))}
 #listenerQuotes{padding:0 max(var(--gutter),calc((100% - 1520px)/2)) calc(.68 * var(--space))}
-#listenerQuotes h2{border-top:1px solid #20303144;padding-top:calc(.57 * var(--space));font-size:clamp(2.4rem,3.3vw,4.2rem)}
+#listenerQuotes h2{border-top:1px solid #20303144;padding-top:calc(.57 * var(--space));font-size:clamp(1.9rem,2.95vw,3.55rem)}
 #listenerQuotes ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,64px);list-style:none;margin:clamp(22px,2.7vw,42px) 0 0;padding:0}
 #listenerQuotes blockquote{margin:0}
-#listenerQuotes blockquote p{font:400 clamp(1.27rem,2.05vw,1.9rem)/1.25 EB,Georgia,serif;letter-spacing:0;max-width:27ch}
+#listenerQuotes blockquote p{font:380 clamp(1.12rem,1.6vw,1.55rem)/1.45 var(--reading);letter-spacing:-.015em;max-width:27ch}
 #listenerQuotes figcaption{margin-top:12px;font-size:.87rem;font-weight:500}
 .equivalent,.sheets p.equivalent{font-size:1rem;margin:14px 0 0}
 #plans .pill{margin-top:18px}
@@ -387,7 +385,7 @@ footer div{flex-wrap:wrap;justify-content:center;row-gap:4px}
 #player:has(#finish:not([hidden])) .player-bar{z-index:1;inset-inline:max(var(--gutter),calc((100% - 1380px)/2))}
 #finish{margin:auto;width:min(calc(100% - 2 * var(--gutter)),1380px);min-height:100dvh;padding:max(104px,calc(66px + env(safe-area-inset-top))) 0 max(48px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1.13fr;gap:clamp(45px,8vw,148px);align-items:center}
 #endingTitle,#subject{outline:0}
-#endingTitle{font:400 clamp(3.35rem,6.1vw,6.9rem)/.96 EB,Georgia,serif;letter-spacing:-.04em;word-spacing:normal;text-wrap:balance}
+#endingTitle{font-size:clamp(2.65rem,4.8vw,5.5rem);line-height:1.12;letter-spacing:-.036em}
 #endingNote{max-width:37ch;margin:24px 0 36px;color:#fff9f3f5;line-height:1.58}
 #replay{font-size:1rem;gap:15px}
 #replay .disc{width:45px;height:45px;background:#06191c3d;border:1px solid #fff8;color:var(--ink)}
@@ -405,7 +403,7 @@ footer div{flex-wrap:wrap;justify-content:center;row-gap:4px}
 @media(max-width:900px){
   #player:has(#finish:not([hidden])) #world:after{background:linear-gradient(180deg,#06141970, #05121755 15%,#051317c7 42%,#061419f5 80%)}
   #finish{width:min(550px,calc(100% - 2 * var(--gutter)));display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:clamp(22px,3.3dvh,34px);padding-top:max(94px,calc(64px + env(safe-area-inset-top)));padding-bottom:max(30px,calc(16px + env(safe-area-inset-bottom)))}
-  #endingTitle{font-size:clamp(2.72rem,11.7vw,4.35rem);max-width:16ch}
+  #endingTitle{font-size:clamp(2rem,9.35vw,3.5rem);max-width:16ch}
   #endingNote{margin:14px 0 19px;font-size:1rem;line-height:1.48}
   #replay{font-size:.96rem}
   #replay small{margin-top:2px}
@@ -440,13 +438,13 @@ footer div{flex-wrap:wrap;justify-content:center;row-gap:4px}
 #letterImage{aspect-ratio:2.86}
 .letterCopy{padding:clamp(24px,3.2vw,40px)}
 #letterBody .eyebrow{font-size:.74rem;letter-spacing:.13em;margin:0 0 19px}
-#letterBody h3{font-size:clamp(2.27rem,5.7vw,3.05rem);line-height:1.01}
+#letterBody h3{font-size:clamp(1.8rem,5vw,2.65rem)}
 #letterBody p:not(.eyebrow,.signature){font-size:1rem;margin:18px 0}
 #letterListen{font-size:1rem;gap:14px;border-block:1px solid #192a2538;width:100%;justify-content:start;padding:17px 0;margin:23px 0}
 #letterListen .disc{width:45px;height:45px}
 #letterListen svg{width:17px}
 #letterListen small{font-size:.87rem;margin-top:4px}
-#letterBody .signature{font:400 2rem/1 EB,Georgia,serif;margin:26px 0 15px}
+#letterBody .signature{font:var(--weight) 1.58rem/1.2 var(--reading);letter-spacing:-.025em;margin:26px 0 15px}
 #letterBody [data-action=unsubscribe]{opacity:.83;font-size:.875rem}
 .letterNav{margin-top:20px;font-size:.93rem}
 @media(max-width:360px){.letterCopy{padding:21px 17px}.letterNav{font-size:.87rem}.days{gap:8px}}

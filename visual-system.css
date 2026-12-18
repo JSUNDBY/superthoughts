@@ -6,7 +6,7 @@
   --st-muted:#bdc5c5;
   --st-edge:rgba(237,237,220,.20);
   --st-glass:linear-gradient(135deg,rgba(25,35,43,.70),rgba(8,15,22,.62));
-  --st-type:"Helvetica Neue",Arial,sans-serif;
+  --st-type:Manrope,Arial,sans-serif;
   --st-small-radius:3px;
 }
 body.page-home,body.page-practice,body.page-session,body:has(.room){
@@ -14,7 +14,7 @@ body.page-home,body.page-practice,body.page-session,body:has(.room){
   background:var(--st-night);color:var(--st-ink);font-family:var(--st-type);font-synthesis:none;
 }
 .page-home h1,.page-home h2,.page-home h3,.page-practice h1,.page-practice h2,.page-practice h3,
-.page-session h1,.page-session h2,.page-session h3,.room h1{font-family:var(--st-type);font-style:normal;font-weight:300}
+.page-session h1,.page-session h2,.page-session h3,.room h1{font-family:var(--st-type);font-style:normal;font-weight:340}
 .brand,.brand>span,.footer-brand>span{font-family:var(--st-type);font-weight:500;letter-spacing:-.065em}
 .page-home .brand,.page-practice .brand,.page-session .brand,.room .brand{gap:10px;color:var(--st-ink);font-size:28px;line-height:1;text-decoration:none}
 .brand img{filter:brightness(0) invert(1);opacity:.9}

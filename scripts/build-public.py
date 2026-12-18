@@ -17,7 +17,7 @@ files += ['email-check-inbox.html', 'email-confirmed.html', 'email-confirmation.
 # Listening shell assets. tracks.js is generated from the release catalog below.
 files += [
  'listening/home.js', 'listening/studio.js', 'listening/listening.js', 'listening/site.css',
- 'listening/after.js', 'listening/after.css', 'listening/garamond.woff2', 'listening/garamond-OFL.txt',
+ 'listening/after.js', 'listening/after.css',
  'listening/reading/josh.webp',
  'listening/reading/morning.webp',
 ]
@@ -32,7 +32,7 @@ held=set() if access['gate'] else set(access.get('held',[]))
 files += [p.relative_to(ROOT).as_posix() for p in (ROOT/'sessions').rglob('*') if p.is_file() and p.suffix in ['.html','.js'] and p.relative_to(ROOT/'sessions').parts[0] not in held]
 # Guides: text pages that answer one real question each and point to a free practice.
 files += ['guides.css']+[p.relative_to(ROOT).as_posix() for p in (ROOT/'guides').rglob('*.html')]
-files += [p.relative_to(ROOT).as_posix() for p in (ROOT/'fonts').iterdir() if p.is_file()]
+files += ['fonts/fonts.css']
 # Any optional new homepage module must be explicitly approved for publication here.
 if (ROOT/'homepage.js').is_file():files.append('homepage.js')
 if (ROOT/'images/og-listening.png').is_file():files.append('images/og-listening.png')
@@ -74,7 +74,7 @@ from track_cards import build_track_cards
 build_track_cards(OUT)
 # Retire former main-site pages without publishing their old funnels or recordings.
 old_pages=subprocess.check_output(['git','ls-files','*.html'],cwd=ROOT,text=True).splitlines()
-redirect='''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=/#library"><title>Superthoughts</title><p><a href="/#library">Explore the new listening library</a></p></html>'''
+redirect='''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=/#library"><title>Superthoughts</title><link rel="stylesheet" href="/fonts/fonts.css"><p><a href="/#library">Explore the new listening library</a></p></html>'''
 for filename in old_pages:
  if filename in files or filename.startswith('listening/'):continue
  target=OUT/filename;target.parent.mkdir(parents=True,exist_ok=True);target.write_text(redirect)
@@ -206,7 +206,12 @@ media_sizes={'/'+p.relative_to(OUT).as_posix():p.stat().st_size for p in sorted(
 (OUT/'media-sizes.json').write_text(json.dumps(media_sizes,separators=(',',':')))
 print(f'media-sizes.json: {len(media_sizes)} files')
 (OUT/'.nojekyll').touch()
-(OUT/'404.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Come back to Superthoughts</title><body style="background:#131716;color:#f6f0e6;font:20px system-ui;padding:12vw"><h1>A new place to listen.</h1><p>This page has moved. Your next moment is in the library.</p><a style="color:inherit" href="/">Come back to Superthoughts →</a></body></html>')
+(OUT/'404.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Come back to Superthoughts</title><link rel="stylesheet" href="/fonts/fonts.css"><body style="background:#131716;color:#f6f0e6;font-size:20px;padding:12vw"><h1 style="font-weight:340;line-height:1.12">A new place to listen.</h1><p>This page has moved. Your next moment is in the library.</p><a style="color:inherit" href="/">Come back to Superthoughts →</a></body></html>')
+# Match font declarations and cached font files, never the words in a recording or guide.
+old_type = re.compile(r'(?:font(?:-family)?\s*:[^;}]*?(?:(?<![-\w])serif\b|\bGeorgia\b|Times New Roman)|garamond\.woff2)', re.I)
+for asset in OUT.rglob('*'):
+ if asset.suffix in ('.css','.html','.js','.mjs','.svg'):
+  assert not old_type.search(asset.read_text()),f'Unexpected serif in {asset.relative_to(OUT)}'
 # Check the exact release worker and catalog after membership URL rewriting.
 subprocess.run(
  ['node','--test','--test-name-pattern=^built release','tests/pilot-offline.test.mjs'],

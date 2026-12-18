@@ -1,12 +1,12 @@
 /* The homepage uses the session artwork as its visual language. */
-.page-home{--bg:#080e12;--panel:#111b20;--ink:#f4eee3;--muted:#bdc5c5;--quiet:#99a8ab;--line:rgba(237,237,220,.16);background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif}
+.page-home{--bg:#080e12;--panel:#111b20;--ink:#f4eee3;--muted:#bdc5c5;--quiet:#99a8ab;--line:rgba(237,237,220,.16);background:var(--bg);color:var(--ink);font-family:Manrope,Arial,sans-serif}
 .page-home .shell{width:min(100% - 96px,1440px)}
 .page-home .site-header{background:var(--bg);border-color:var(--line)}
 .page-home .header-inner{min-height:88px}
 .page-home .pilot-label{display:none}
 .page-home .brand img{filter:brightness(0) invert(1);opacity:.9}
 .page-home .brand>span,.page-home .footer-brand>span{font-weight:500}
-.page-home .brand>span,.page-home .footer-brand>span,.page-home h1,.page-home h2,.page-home h3,.page-home .practice-number,.page-home .goal-number{font-family:"Helvetica Neue",Arial,sans-serif}
+.page-home .brand>span,.page-home .footer-brand>span,.page-home h1,.page-home h2,.page-home h3,.page-home .practice-number,.page-home .goal-number{font-family:Manrope,Arial,sans-serif}
 .page-home .title-period{display:none}
 
 .home-intro{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(220px,.6fr);align-items:end;gap:30px;position:relative;padding:44px 0 31px}
@@ -193,7 +193,7 @@
 .entrance-art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#080e12c9,transparent 80%),linear-gradient(0deg,#080e12,transparent 24%)}
 .entrance-art::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(4,9,14,var(--art-shade,.4));pointer-events:none}
 .entrance-copy{max-width:700px;position:relative;z-index:2}
-.page-home .home-intro h1{font-size:clamp(64px,7.8vw,116px);line-height:.98;letter-spacing:-.065em;margin:0;max-width:12ch}
+.page-home .home-intro h1{font-size:clamp(64px,7.8vw,116px);line-height:1.12;letter-spacing:-.036em;margin:0;max-width:12ch}
 .page-home .home-intro .eyebrow{color:#c7d0d2;font-size:11px;margin-bottom:27px}
 .entrance-description{font-size:18px;line-height:1.65;color:#c9d2d2;margin:26px 0 32px}
 .entrance-invitation{display:inline-flex;align-items:center;gap:18px;padding:15px 23px 15px 15px;background:var(--st-glass);border:1px solid #e6e7dc4f;border-radius:3px;text-decoration:none;backdrop-filter:blur(14px);color:var(--st-ink);transition:background .25s,border-color .25s}
@@ -211,7 +211,7 @@
 @media(max-width:760px){.page-home .home-intro{margin-inline:-20px;height:calc(100svh - 88px);min-height:610px;padding-inline:30px}.page-home .home-intro h1{font-size:clamp(60px,9.5vw,80px)}}
 @media(max-width:600px){
  .page-home .home-intro{margin:0 -18px 42px;padding:60px 25px 95px;min-height:590px;height:calc(100svh - 72px);max-height:800px;align-items:center}
- .page-home .home-intro h1{font-size:clamp(56px,13.9vw,80px);line-height:1.01;max-width:12ch}
+ .page-home .home-intro h1{font-size:clamp(56px,13.9vw,80px);line-height:1.12;max-width:12ch}
  .page-home .home-intro .eyebrow{font-size:10px;margin-bottom:24px}
  .entrance-description{font-size:15px;margin:23px 0 28px;max-width:27ch;line-height:1.7}
  .entrance-invitation{gap:13px;padding:13px 15px 13px 12px}

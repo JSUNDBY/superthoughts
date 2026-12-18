@@ -118,9 +118,9 @@ main::before {
 h1 {
   margin: 0 0 18px;
   font-size: clamp(2rem, 7vw, 4.5rem);
-  font-weight: 300;
+  font-weight: 340;
   letter-spacing: -0.035em;
-  line-height: 1.07;
+  line-height: 1.12;
 }
 
 p {

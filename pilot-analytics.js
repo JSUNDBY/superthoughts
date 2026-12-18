@@ -147,7 +147,7 @@ export function createAnalyticsController({ win = window, doc = document, storag
     .analytics-choice .privacy-fields input{appearance:auto;width:17px;height:17px;accent-color:#9ac6ba;margin:0;padding:0}
     .analytics-choice .privacy-fields label:has(input:disabled){opacity:.75}
     .analytics-choice input:focus-visible{outline:2px solid #f6d09e;outline-offset:3px}
-    .analytics-choice button,.analytics-settings-button{min-height:44px;padding:7px 17px;border:1px solid #b8c9b6;border-radius:30px;background:#dce8d8;color:#172019;font:600 13px system-ui,sans-serif;cursor:pointer}
+    .analytics-choice button,.analytics-settings-button{min-height:44px;padding:7px 17px;border:1px solid #b8c9b6;border-radius:30px;background:#dce8d8;color:#172019;font:500 13px Manrope,system-ui,sans-serif;cursor:pointer}
     .analytics-choice button[data-choice="denied"]{background:transparent;color:#f6f0e6}
     .analytics-choice button:focus-visible,.analytics-settings-button:focus-visible{outline:2px solid #f6d09e;outline-offset:3px}
     .analytics-settings-button{position:fixed;bottom:12px;left:12px;z-index:80;min-height:36px;padding:6px 10px;background:#222a26;color:#f6f0e6;font-weight:400;font-size:11px}
