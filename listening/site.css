@@ -464,8 +464,10 @@ h2,#music h2,.invite h2 {font-size:clamp(2.25rem,4.05vw,5rem)}
 .heroExplore:hover svg{transform:translateY(3px)}
 header nav button,footer button{font-weight:420}
 header nav button:focus-visible,.circle:focus-visible{outline-offset:3px}
-.as-member .reassure {opacity:.82}
-.as-member .reassure span {display:inline}
+.as-member #hero .reassure {bottom:38px}
+.as-member .reassure a {display:flex;align-items:center;gap:7px;min-height:44px;letter-spacing:.02em}
+.as-member .reassure a:hover {color:#fff}
+.as-member .reassure svg {width:1.45em;height:1.45em}
 #hero .nature .intro p {line-height:1.58}
 #hero h1 {line-height:1.06}
 #hero .scenes button {border-radius:5px}
@@ -557,10 +559,18 @@ header nav button:focus-visible,.circle:focus-visible{outline-offset:3px}
 }
 #membership .offer{border-color:#ece5d947}
 .as-member #membership .invite h2 {max-width:none}
-.as-member #membership .invite p:last-child {margin-bottom:0}
-.as-member #membership .offer {padding:0;width:auto;display:flex;flex-direction:column;align-items:center;border:none;gap:14px}
-.as-member #membership .offer .pill {min-width:222px;margin:0}
-.as-member #membership .offer .underline {margin:0;min-height:44px}
+.as-member #membership .invite a {display:inline-flex;align-items:center;min-height:44px;margin-top:12px;color:var(--mist)}
+.as-member #membership .offer {padding:0;border:0;border-top:1px solid #ece5d947}
+.as-member #membership .offer button {
+  width:100%;min-height:68px;border-bottom:1px solid #ece5d947;gap:16px;
+  font-size:clamp(1.1rem,1.5vw,1.4rem);font-weight:390;letter-spacing:-.015em
+}
+.as-member #membership .offer span {margin-left:auto;font-size:.88em;color:var(--mist);font-variant-numeric:tabular-nums}
+.as-member #membership .offer button:after {
+  content:"";width:8px;height:8px;margin-right:4px;transform:rotate(45deg);
+  border:solid currentColor;border-width:1px 1px 0 0;opacity:.72
+}
+.as-member #membership .offer button:hover:after {opacity:1}
 #membership .invite h3 {font-weight:390}
 footer {padding:calc(var(--space)*.4) var(--inset) calc(var(--space)*.7);gap:20px}
 footer .brand {font-size:.92rem}
@@ -623,7 +633,7 @@ button.circle:focus:not(:focus-visible){outline:none}
 }
 @media(max-width:760px){
   #hero .reassure{font-size:clamp(.68rem,3.1vw,.81rem);line-height:1.5}
-  .as-member #hero .reassure span{display:block}
+  .as-member #hero .reassure{bottom:89px;font-size:.8rem}
   #hero .heroExplore{font-size:.93rem}
   #hero .scenes{left:var(--edge)}
   .eyebrow{font-size:.715rem;letter-spacing:.16em}
@@ -669,9 +679,6 @@ button.circle:focus:not(:focus-visible){outline:none}
   #membership{padding-block:100px 65px;gap:32px}
   #membership .invite h2{max-width:15ch}
   .as-member #membership .invite,.as-member #membership .offer{width:100%}
-  .as-member #membership .offer .pill{width:100%}
-  .as-member #membership .offer{gap:9px}
-  .as-member #membership .invite p:not(.eyebrow){margin-top:15px}
   footer{padding-block:40px;gap:16px}
   footer div{gap:0 20px}
   footer p{font-size:.77rem}

@@ -408,7 +408,7 @@ async function checkMembership(){
   if(member||!await window.STAccess?.isMember?.()||member)return;
   member=true;
   document.body.classList.add('as-member');
-  $('.reassure').innerHTML='Included in your <span>membership.</span>';
+  $('.reassure').innerHTML='<a href="https://members.superthoughts.com/" aria-label="Member account">'+icon('sound')+'Member</a>';
   $$('[data-jump="membership"]').forEach(button=>button.textContent='My account');
   $$('a[href="https://members.superthoughts.com/login"]').forEach(link=>{
     link.href=window.STAccess.app+'/';link.textContent='My account';
@@ -416,8 +416,10 @@ async function checkMembership(){
   $('#menu [data-jump="membership"]').hidden=true;
   $('[data-action="fromEnd"]').hidden=true;
   $('#letterInvite').hidden=true;
-  $('#membership .invite').innerHTML='<p class="eyebrow">Your membership</p><h2>Welcome back.</h2><p>Every recording in the library is yours to return to.</p>';
-  $('#membership .offer').innerHTML='<button class="pill" data-action="library">Open the library</button><a class="underline" href="https://members.superthoughts.com/">My account</a>';
+  $('#membership .invite').innerHTML='<h2>Your library</h2><a class="underline" href="https://members.superthoughts.com/">My account</a>';
+  $('#membership .offer').innerHTML=`
+    <button data-action="library">All recordings <span>${tracks.length}</span></button>
+    <button data-action="allMusic">Music only <span>${tracks.filter(t=>t.music).length}</span></button>`;
   for(const button of $$('.result.member')){
     const trackInfo=track(button.dataset.id);
     button.querySelector('i').innerHTML=icon('play');

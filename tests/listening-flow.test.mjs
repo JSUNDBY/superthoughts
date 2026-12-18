@@ -6,6 +6,15 @@ const read = name => readFileSync(new URL('../' + name, import.meta.url), 'utf8'
 const html = read('index.html');
 const js = read('listening/home.js');
 
+test('members can open recordings or music without a recurring greeting', () => {
+  const signedIn = js.slice(js.indexOf('async function checkMembership'));
+  assert.doesNotMatch(signedIn, /Welcome back/i);
+  assert.ok(signedIn.includes('aria-label="Member account"'));
+  assert.ok(signedIn.includes('data-action="library">All recordings'));
+  assert.ok(signedIn.includes('data-action="allMusic">Music only'));
+  assert.ok(html.includes('Free to listen. <span>No account needed.</span>'));
+});
+
 test('collections and search stay distinct and the offline paths remain reachable', () => {
   assert.ok(html.includes('data-jump="collection">Explore collections'));
   assert.ok(html.includes('data-action="library">Open the library'));
