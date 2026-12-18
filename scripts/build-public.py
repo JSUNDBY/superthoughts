@@ -16,7 +16,7 @@ files += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'images/session-c
 files += ['email-check-inbox.html', 'email-confirmed.html', 'email-confirmation.css']
 # Listening shell assets. tracks.js is generated from the release catalog below.
 files += [
- 'listening/home.js', 'listening/studio.js', 'listening/listening.js', 'listening/site.css',
+ 'listening/home.js', 'listening/binaural.mjs', 'listening/studio.js', 'listening/listening.js', 'listening/site.css',
  'listening/after.js', 'listening/after.css',
  'listening/reading/josh.webp',
  'listening/reading/morning.webp',

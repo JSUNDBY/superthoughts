@@ -716,6 +716,7 @@ button.circle:focus:not(:focus-visible){outline:none}
 @media(max-width:760px){
   #player .player-bar{gap:8px}
   #player .player-bar .p-motion{border-color:#edf2ec63}
+  #player .player-bar .p-motion span{display:none}
   #player .playerMark{font-size:clamp(.73rem,3.6vw,.94rem)}
   #collection .section-top button{font-size:.88rem;gap:9px}
 }
@@ -726,4 +727,81 @@ button.circle:focus:not(:focus-visible){outline:none}
   #collection .section-top .eyebrow{font-size:.65rem;letter-spacing:.12em}
   #collection .section-top button{font-size:.83rem;gap:6px}
   #topics{column-gap:13px}
+}
+
+/* Headphone sessions share the library rows, listening room and transport. */
+#binaural {
+  position:relative;isolation:isolate;display:grid;grid-template-columns:1fr 1.06fr;
+  gap:8%;align-items:center;padding:var(--space) var(--inset);
+}
+#binaural:focus {outline:none}
+.binaural-scene,#binaural:before {position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.binaural-scene {object-fit:cover;object-position:50% 54%}
+#binaural:before {
+  content:"";z-index:-1;background:linear-gradient(180deg,var(--forest),transparent 25%,transparent 68%,var(--forest)),
+    linear-gradient(95deg,#081c1eb0 6%,#091a1c80 38%,#071819cc 70%,#091b1ccc);
+}
+#binaural .eyebrow {margin:0 0 20px}
+.binaural-copy {max-width:35ch;margin:22px 0 32px;color:#f4f3ea}
+.headphone-note {display:flex;gap:10px;align-items:center;font-size:.96rem;font-weight:410;letter-spacing:0}
+.headphone-note svg {width:21px;height:21px}
+.length-options {display:flex;align-items:center;gap:clamp(6px,.78vw,12px);margin:16px 0 10px;max-width:366px}
+.length-options button {
+  min-width:0;flex:1;border-radius:40px;border:1px solid #f5f5e664;background:#0c202040;
+  font-size:clamp(.86rem,1.2vw,.96rem);font-weight:435;white-space:nowrap;letter-spacing:0
+}
+.length-options button:hover {border-color:var(--ivory)}
+.length-options button[aria-pressed=true] {background:var(--ivory);color:var(--forest);border-color:var(--ivory)}
+#binaural .underline {font-size:.93rem;color:#f4f3ea;margin-top:6px}
+#binauralList {border-top:1px solid var(--rule);min-width:0}
+#binauralList .result {font-size:clamp(1.04rem,1.33vw,1.27rem);padding:clamp(13px,1.1vw,20px) 0}
+#binauralList .result small,#binauralList .result.member i {color:#e0e7e0}
+#binauralList .result.free i,.as-member #binauralList .result.member i {background:var(--ivory);color:var(--forest)}
+.result small svg {display:inline-block;vertical-align:-.21em;margin-right:5px}
+#player #beatMeta {margin:0 0 12px;font-size:.88rem;color:#ebece1}
+#playerLengths {margin-bottom:1px}
+#player #error a {display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+#player:has(#playerLengths:not([hidden])) #world:after {background:linear-gradient(transparent 32%,#050d11b8 67%,#060c10eb)}
+#returnBeat p {font-size:.93rem;color:var(--mist);margin:6px 0}
+#returnBeat p:empty {display:none}
+#returnBeat button {min-height:44px}
+#binauralGuide .sheet-art {margin-bottom:26px}
+#binauralGuide h3 {font-size:clamp(1.75rem,4vw,2.5rem)}
+#binauralGuide p,#binauralGuide dl {font-size:1rem;line-height:1.65}
+#binauralGuide .headphone-note {align-items:flex-start;gap:16px;padding:22px 0;border-block:1px solid var(--rule);margin-bottom:36px}
+#binauralGuide .headphone-note i {padding-top:3px}
+#binauralGuide dl div {padding:14px 0;border-top:1px solid var(--rule)}
+#binauralGuide dt {font-weight:500}
+#binauralGuide dd {margin:3px 0 0;color:var(--mist)}
+#binauralGuide .beat-sources {font-size:.9rem}
+@media(min-width:761px) and (max-width:935px){
+  header nav{gap:12px}
+  header nav button,.join{font-size:.835rem}
+  header .join{padding-inline:11px}
+  #binaural{gap:5%}
+  #binauralList .result {gap:10px}
+}
+@media(max-width:760px){
+  #binaural {grid-template-columns:minmax(0,1fr);gap:26px;padding-block:80px 52px}
+  .binaural-scene {height:min(95vh,670px);object-position:43% center}
+  #binaural:before {background:linear-gradient(180deg,var(--forest),#0b1c1e55 15%,#061719a6 31%,var(--forest) min(94vh,655px)),linear-gradient(90deg,#06171970,transparent)}
+  #binaural .eyebrow{margin-bottom:15px}
+  .binaural-copy{margin:15px 0 21px}
+  #binaural .length-options{margin-top:13px;margin-bottom:0}
+  #binaural .underline{margin-top:3px}
+  #binauralList .result{padding-block:14px;font-size:1rem}
+  #player #beatMeta{font-size:.83rem;gap:8px}
+}
+@media(max-width:355px){
+  #binauralList .result {gap:9px}
+  #binauralList .result small {font-size:.75rem}
+  .length-options button {font-size:.8rem}
+}
+@media(max-height:540px) and (orientation:landscape){
+  #player:has(#playerLengths:not([hidden])) .controls {width:min(90vw,680px)}
+  #player:has(#playerLengths:not([hidden])) .nowline {max-width:45%}
+  #playerLengths {position:absolute;right:0;top:0;width:51%;margin:0}
+  #player #beatMeta{margin-bottom:4px;font-size:.76rem}
+  #playerLengths button {font-size:.78rem}
+  #player:has(#playerLengths:not([hidden])) .timeline{margin-top:6px}
 }

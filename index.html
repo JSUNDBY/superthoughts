@@ -44,6 +44,7 @@
   <nav aria-label="Main">
     <button data-action="library" aria-label="Library"><i data-icon="search"></i><span>Library</span></button>
     <button data-jump="music">Music</button>
+    <button data-jump="binaural">Binaural</button>
     <button data-panel="recovery">Recovery</button>
     <button data-panel="about">About</button>
     <button class="join" data-jump="membership">Membership</button>
@@ -100,6 +101,18 @@
     </div>
     <button class="p-motion" data-action="motion"></button>
   </section>
+  <section id="binaural" tabindex="-1" aria-labelledby="binauralTitle">
+    <img class="binaural-scene" src="/images/session-covers/spacious-rest.jpg" loading="lazy" decoding="async" alt="">
+    <div class="binaural-intro">
+      <p class="eyebrow">Binaural</p>
+      <h2 id="binauralTitle">A quieter kind<br>of attention.</h2>
+      <p class="binaural-copy">Six pieces of original music, each with a different pulse underneath. Choose a length, then a piece.</p>
+      <p class="headphone-note"><i data-icon="phones"></i>Stereo headphones</p>
+      <div class="length-options" role="group" aria-label="Session length" id="binauralLengths"></div>
+      <button class="underline" data-panel="binauralGuide">How binaural beats work</button>
+    </div>
+    <div id="binauralList" role="group" aria-label="Binaural recordings"></div>
+  </section>
   <section id="studioNote" class="note">
     <figure><img loading="lazy" src="/images/art/still-enough-to-listen.jpg" width="768" height="768" alt="A quiet stretch of water at daybreak"></figure>
     <div><button class="maker" data-panel="about"><img loading="lazy" src="/listening/reading/josh.webp" width="46" height="46" alt=""><span>Josh Sundby<small>Guide and composer</small></span></button>
@@ -143,7 +156,8 @@
   </section>
   <footer>
     <a class="brand" href="#hero">Superthoughts</a>
-    <div><button data-action="library">Library</button><button data-jump="music">Music</button><a href="/recovery/">Recovery</a><button data-letter="0">Three Mornings</button><a href="https://members.superthoughts.com/login">Sign in</a><button data-panel="about">About</button><a href="guides/">Guides</a><a href="explore.html#practice">Your practice</a><button data-panel="notes">Email notes</button><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><button type="button" data-analytics-settings>Privacy choices</button><a href="contact.html">Contact</a><a href="https://www.google.com/preferences/source?q=superthoughts.com">Add us on Google</a></div>
+    <div><button data-action="library">Library</button><button data-jump="music">Music</button>
+    <button data-jump="binaural">Binaural</button><a href="/recovery/">Recovery</a><button data-letter="0">Three Mornings</button><a href="https://members.superthoughts.com/login">Sign in</a><button data-panel="about">About</button><a href="guides/">Guides</a><a href="explore.html#practice">Your practice</a><button data-panel="notes">Email notes</button><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><button type="button" data-analytics-settings>Privacy choices</button><a href="contact.html">Contact</a><a href="https://www.google.com/preferences/source?q=superthoughts.com">Add us on Google</a></div>
     <p>Superthoughts recordings are for relaxation and entertainment, made as art. They are not medical or mental health care.</p>
   </footer>
 </main>
@@ -153,6 +167,7 @@
   <section id="menu">
     <button data-action="library">Library</button>
     <button data-jump="music">Music</button>
+    <button data-jump="binaural">Binaural</button>
     <button data-panel="recovery">Recovery</button>
     <button data-letter="0">Three Mornings</button>
     <button data-panel="about">About</button>
@@ -194,6 +209,25 @@
     <p class="details">These recordings are for personal reflection and relaxation. They don’t replace professional care or addiction treatment.</p>
     <a class="underline" href="/recovery/">Recovery guide and support</a>
     <button class="underline" data-action="library">All recordings</button>
+  </section>
+  <section id="binauralGuide">
+    <img class="sheet-art" src="/images/session-covers/spacious-rest.jpg" alt="" loading="lazy">
+    <h3>A pulse between your ears.</h3>
+    <p>In <em>Still Water</em>, one ear hears a tone at 178 Hz and the other hears 181 Hz. Together, you may hear a soft pulse three times a second. That’s a binaural beat.</p>
+    <p>The pulse sits low in the music, so you can follow it for a while or let your attention drift back to the instruments.</p>
+    <p class="headphone-note"><i data-icon="phones"></i>Use stereo headphones at a comfortable volume. Keep mono audio off so each ear gets its own tone.</p>
+    <h3>What the names mean</h3>
+    <p>The names come from rhythms measured in brain activity. The numbers here describe the difference between the two tones in each piece.</p>
+    <dl>
+      <div><dt>Delta · 3 Hz</dt><dd>A slow rhythm common in deep sleep.</dd></div>
+      <div><dt>Theta · 5 or 7 Hz</dt><dd>Often present as you drift toward sleep.</dd></div>
+      <div><dt>Alpha · 10 Hz</dt><dd>Often prominent when you’re awake with your eyes closed.</dd></div>
+      <div><dt>Beta · 16 Hz</dt><dd>A faster rhythm often seen during alert, focused activity.</dd></div>
+      <div><dt>Gamma · 40 Hz</dt><dd>Fast activity linked to sensory processing. <em>Light on Water</em> is an experiment with this range.</dd></div>
+    </dl>
+    <p>Research is mixed on whether brain rhythms follow a binaural beat. Choose the music you enjoy. There’s no particular state you need to reach.</p>
+    <p class="beat-sources"><a class="underline" href="https://doi.org/10.1371/journal.pone.0286023" target="_blank" rel="noopener noreferrer">Research review</a> · <a class="underline" href="https://www.ncbi.nlm.nih.gov/books/NBK539805/" target="_blank" rel="noopener noreferrer">EEG rhythms</a></p>
+    <button data-action="close" class="pill">Back to the music</button>
   </section>
   <section id="detail">
     <img class="sheet-art" id="detailPhoto" alt="">
@@ -261,6 +295,10 @@
     <h3 id="lockedTitle"></h3><p id="lockedDescription"></p>
     <button class="pill" data-panel="plans">Explore membership</button>
     <a id="listenLive" class="underline" target="_blank" rel="noopener noreferrer">Already a member? Open this session</a>
+    <div id="returnBeat" hidden>
+      <button class="underline" type="button">I’ve signed in</button>
+      <p role="status"></p>
+    </div>
     <div class="taste"><p>Listen free</p><button class="entry" id="similar"></button></div>
     <button data-action="return" class="underline">Back to the library</button>
   </section>
@@ -294,7 +332,9 @@
     </div>
     <div id="lyrics" hidden></div>
     <div class="controls">
+      <p class="headphone-note" id="beatMeta" hidden><i data-icon="phones"></i><span></span></p>
       <div class="nowline"><h2 id="now"></h2><button data-action="words" aria-pressed="false" id="words">Show words</button></div>
+      <div class="length-options" role="group" aria-label="Session length" id="playerLengths" hidden></div>
       <p id="error" role="status" hidden></p>
       <div class="timeline"><span id="elapsed">0:00</span><input type="range" value="0" min="0" step="0.1" id="position" aria-label="Playback position"><span id="length"></span></div>
       <div class="transport">
