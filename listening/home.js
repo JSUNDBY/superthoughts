@@ -66,14 +66,24 @@ function selectCollection(key){
   const [title,line,...ids]=collections[key], t=track(ids[0]);
   $('#storyTitle').textContent=title;$('#storyLine').textContent=line;
   $('#picks').innerHTML=ids.map(id=>row(track(id))).join('');
-  $('#picture').dataset.id=t.id;
-  $('#picture').setAttribute('aria-label','Play '+t.title);
   $('#curated').src=cover(t);
-  $('#imageLabel').innerHTML=icon('play')+escapeText(t.title);
 }
 let filter='all', libraryScroll=0, lastResult=null, panelId='', lastFocus;
-const titles={mornings:'Three Mornings',letters:'Three Mornings',notes:'Email notes',menu:'Superthoughts',library:'Library',locked:'For members',about:'About',plans:'Membership',handoff:'Your choice'};
-const search=$('#search');
+const titles={recovery:'Recovery',detail:'Session info',mornings:'Three Mornings',letters:'Three Mornings',notes:'Email notes',menu:'Superthoughts',library:'Library',locked:'For members',about:'About',plans:'Membership',handoff:'Your choice'};
+const search=$('#search'), topicPick=$('#topicPick');
+for(const name of new Set(tracks.map(t=>t.topic)))topicPick.add(new Option(name,name));
+topicPick.addEventListener('change',renderLibrary);
+function resetFilters(key='all'){
+  filter=key;topicPick.value='';search.value='';libraryScroll=0;lastResult=null;
+  renderLibrary();
+}
+function showDetail(t){
+  $('#detailPhoto').src=cover(t);
+  $('#detailMeta').textContent=(t.music?'Original music':'Guided meditation')+' · '+duration(t);
+  $('#detailName').textContent=t.title;
+  $('#detailCopy').textContent=t.note;
+}
+
 function norm(text){return text.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
 function renderLibrary(){
   const query=norm(search.value);
@@ -82,6 +92,7 @@ function renderLibrary(){
   const tokens=q.replace(time?.[0]||'','').split(' ').filter(w=>w&&!/^(i|have|want|need|for|a|to|me|let|the|in|im|some|can|my|ive|free|an|please|something|with|and|after|before|only|just|of|at|most|or|under|than|listen|help|is|feel|take|time|got)$/.test(w));
   const ranked=[];
   for(const t of tracks){
+    if(topicPick.value&&t.topic!==topicPick.value)continue;
     if(query==='emotional recovery'&&!t.tags.includes(query))continue;
     const mins=Math.round(t.seconds/60);
     if((filter==='free'||/\bfree\b/.test(q))&&!t.free||filter==='short'&&t.seconds>300||filter==='music'&&!t.music)continue;
@@ -101,6 +112,7 @@ function renderLibrary(){
 search.addEventListener('input',renderLibrary);
 function panel(id,back=false){
   if(!sheet.open&&!player.open)lastFocus=document.activeElement;
+  if(id!=='locked'&&(!sheet.open||!['plans','handoff'].includes(id)))fromRecovery=false;
   if(id==='plans'&&!(sheet.open&&panelId==='handoff')){
     planOrigin=sheet.open?panelId:'';
     const detail=$('#personalPlan');
@@ -108,7 +120,8 @@ function panel(id,back=false){
     detail.textContent=detail.hidden?'':'Includes “'+$('#lockedTitle').textContent+'”.';
   }
   if(id==='locked'||id==='plans'){
-    const backLabel=id==='plans'&&planOrigin==='letters'?'Back to the letter':
+    const backLabel=fromRecovery?'Back to Recovery':
+      id==='plans'&&planOrigin==='letters'?'Back to the letter':
       player.open?'Back to the selections':'Back to the library';
     $('#'+id+' [data-action=return]').textContent=backLabel;
   }
@@ -122,21 +135,27 @@ function panel(id,back=false){
     libraryScroll=sheet.scrollTop;lastResult=document.activeElement.closest('#results button');
   }
   panelId=id;
+  sheet.dataset.view=id;
+  if(id==='detail')showDetail(current);
   $('#sheetTitle').textContent=titles[id];
   $$('.sheets section').forEach(s=>s.hidden=s.id!==id);
-  if(id==='library'&&!back)renderLibrary();
+  if(id==='recovery'&&!back){
+    for(const group of $$('#recovery [data-picks]')){
+      group.innerHTML=group.dataset.picks.split(' ').map(id=>row(track(id))).join('');
+    }
+  }
   if(!sheet.open)sheet.showModal();
   sheet.scrollTop=back?libraryScroll:0;
-  const focus=back&&lastResult?.isConnected?lastResult:$('#sheet [data-action=close]');
+  const focus=back&&id==='library'&&lastResult?.isConnected?lastResult:$('#sheet [data-action=close]');
   focus.focus({preventScroll:true});
 }
 function library(key='all'){
-  filter=key;search.value='';libraryScroll=0;lastResult=null;
+  resetFilters(key);
   panel('library');
 }
 sheet.addEventListener('click',e=>{if(e.target===sheet&&e.clientX<sheet.getBoundingClientRect().left)sheet.close()});
 const seriesIntro=$('#morningIntro').textContent;
-let letterIndex=0, planOrigin='';
+let letterIndex=0, planOrigin='', fromRecovery=false;
 function showLetter(index){
   const letter=letters[index];
   if(!letter)return;
@@ -178,13 +197,15 @@ function fillLocked(t){
   $('#lockedMeta').textContent=(t.music?'Original music':'Guided meditation')+' · '+duration(t);
   $('#lockedTitle').textContent=t.title;
   $('#lockedDescription').textContent=t.note;
+  $('#lockedArt').src=cover(t);
   $('#listenLive').href=t.url;
   $('#similar').dataset.id=free.id;
   $('#similar').innerHTML='<span class="disc">'+icon('play')+'</span><span>'+escapeText(free.title)+'<small>'+duration(free)+'</small></span>';
 }
 function locked(t){
+  fromRecovery=sheet.open&&panelId==='recovery';
   fillLocked(t);
-  if(!sheet.open&&!player.open){lastResult=null;libraryScroll=0;filter='all';search.value='';renderLibrary()}
+  if(!sheet.open&&!player.open)resetFilters();
   panel('locked');
 }
 // Midnight in Minneapolis after the last day of the current annual offer.
@@ -227,7 +248,7 @@ function updateTime(){
   }
 }
 let current=null, attempt=0, returnTo=null;
-watchListeningStarts(audio, () => current?.free ? current : null);
+watchListeningStarts(audio, () => current?.free&&!audio.dataset.privateListening ? current : null);
 function showEnding(){
   const ending=endings[current.id];
   if(!ending||!player.open)return;
@@ -268,14 +289,19 @@ function playTrack(t){
     return;
   }
   if(sheet.open){
-    if(!player.open||panelId==='letters'){
-      returnTo={id:panelId,scroll:sheet.scrollTop,focus:document.activeElement,lockedId:$('#locked').dataset.track};
+    if(!player.open||panelId==='letters'||panelId==='recovery'){
+      returnTo={id:panelId,fromRecovery:panelId==='locked'&&fromRecovery,scroll:sheet.scrollTop,focus:document.activeElement,lockedId:$('#locked').dataset.track};
     }
     sheet.close();
   }else if(!player.open){lastFocus=document.activeElement;returnTo=null}
+  // Keep the whole Recovery listening visit private, including replays and recommendations.
+  if(returnTo?.id==='recovery'||returnTo?.fromRecovery)audio.dataset.privateListening='true';
+  else delete audio.dataset.privateListening;
   current=t;
   $('#finish').hidden=true;
   player.setAttribute('aria-labelledby','now');
+  // The standalone player has its own consent and measurement lifecycle.
+  $('#sessionPage').hidden=!!audio.dataset.privateListening;
   $('#sessionPage').href=t.url;
   playback.select(t.id,t.seconds,{restart:true});
   audio.src=t.src;startAudio();
@@ -304,6 +330,7 @@ function leave(restore=true){
       // An ending may have opened a different member detail while the original sheet was hidden.
       fillLocked(track(returnTo.lockedId));
     }
+    fromRecovery=returnTo.fromRecovery;
     panel(returnTo.id,true);sheet.scrollTop=returnTo.scroll;
     if(returnTo.focus?.isConnected)returnTo.focus.focus({preventScroll:true});
   }
@@ -329,6 +356,7 @@ document.addEventListener('click',e=>{
   if(choice)return selectTone(choice);
   if(jump){
     if(sheet.open)sheet.close();
+    if(player.open)leave(false);
     const dest=$('#'+jump);dest.focus({preventScroll:true});
     dest.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});return;
   }
@@ -341,7 +369,8 @@ document.addEventListener('click',e=>{
     case 'allFree':library('free');break;
     case 'allMusic':library('music');break;
     case 'return':
-      if(panelId==='plans'&&planOrigin==='letters')showLetter(letterIndex);
+      if(fromRecovery&&!player.open)panel('recovery');
+      else if(panelId==='plans'&&planOrigin==='letters')showLetter(letterIndex);
       else if(player.open)sheet.close();
       else if($('#results').children.length)panel('library',true);
       else library();
@@ -352,7 +381,7 @@ document.addEventListener('click',e=>{
     case 'exit':leave();break;
     case 'toggle':pauseOrPlay();break;
     case 'words':lyrics.hidden=!lyrics.hidden;words.textContent=lyrics.hidden?'Show words':'Hide words';words.setAttribute('aria-pressed',!lyrics.hidden);updateTime();break;
-    case 'reset':filter='all';search.value='';renderLibrary();search.focus();break;
+    case 'reset':resetFilters();search.focus();break;
     case 'forward':case 'back':if(audio.readyState>=1)audio.currentTime=Math.max(0,Math.min(+seek.max,audio.currentTime+(action==='back'?-15:15)));break;
     case 'fromEnd':panel('plans');break;
   }
@@ -378,6 +407,8 @@ openSection();
 async function checkMembership(){
   if(member||!await window.STAccess?.isMember?.()||member)return;
   member=true;
+  document.body.classList.add('as-member');
+  $('.reassure').innerHTML='Included in your <span>membership.</span>';
   $$('[data-jump="membership"]').forEach(button=>button.textContent='My account');
   $$('a[href="https://members.superthoughts.com/login"]').forEach(link=>{
     link.href=window.STAccess.app+'/';link.textContent='My account';
@@ -385,8 +416,8 @@ async function checkMembership(){
   $('#menu [data-jump="membership"]').hidden=true;
   $('[data-action="fromEnd"]').hidden=true;
   $('#letterInvite').hidden=true;
-  $('#membership .invite').innerHTML='<h2>Welcome back.</h2><p>Your membership includes every recording in the library.</p>';
-  $('#membership .offer').innerHTML='<button class="pill" data-action="library">Open the library</button><a class="underline" href="https://members.superthoughts.com/">Manage membership</a>';
+  $('#membership .invite').innerHTML='<p class="eyebrow">Your membership</p><h2>Welcome back.</h2><p>Every recording in the library is yours to return to.</p>';
+  $('#membership .offer').innerHTML='<button class="pill" data-action="library">Open the library</button><a class="underline" href="https://members.superthoughts.com/">My account</a>';
   for(const button of $$('.result.member')){
     const trackInfo=track(button.dataset.id);
     button.querySelector('i').innerHTML=icon('play');

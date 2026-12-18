@@ -234,3 +234,16 @@ test('consent choice is a bottom strip without a heading, shown once per browser
   again.controller.open();
   assert.equal(panel2.hidden, false, 'the privacy control can still reopen it');
 });
+
+test('a private listening selection is excluded even with analytics consent, including replay', () => {
+  const h = harness();
+  h.audio.dataset = { privateListening: 'true' };
+  h.tracker.enable();
+  h.play(); h.advance(40); h.pause();
+  h.play(); h.advance(4); h.tracker.flush();
+  assert.deepEqual(h.events, []);
+  assert.equal(h.tracker.snapshot().sessionId, null);
+  delete h.audio.dataset.privateListening;
+  h.play(); h.advance(3); h.pause();
+  assert.equal(h.events.filter(event => event.name === 'listen_start').length, 1);
+});

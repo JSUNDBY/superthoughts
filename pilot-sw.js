@@ -1,7 +1,7 @@
 /* Optional offline support for the pilot. This worker ignores the rest of the site. */
 'use strict';
 
-const SHELL_CACHE = 'superthoughts-pilot-shell-v122-manrope';
+const SHELL_CACHE = 'superthoughts-pilot-shell-v123-listening';
 const SESSION_CACHE = 'superthoughts-pilot-sessions-v1';
 const ROOT = new URL(self.registration.scope);
 // Free sessions and their cues live on the public audio host (2026-10-23 audio move, phase 3a).
@@ -14,6 +14,7 @@ const SHELL_FILES = [
   'listening/tracks.js', 'listening/after.js', 'listening/after.css',
   'listening/reading/josh.webp',
   'listening/reading/morning.webp',
+  'images/hero-lake-960.jpg',
   'images/session-covers/arriving-at-the-table.jpg',
   'images/session-covers/before-surgery.jpg',
   'images/art/warmth.jpg',

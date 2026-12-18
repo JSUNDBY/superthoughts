@@ -39,7 +39,8 @@ export function createListeningAnalytics({ audio, catalog, baseUrl, now = () => 
   let seeking = false;
   let destroyed = false;
 
-  const currentItem = () => sourceMap.get(audio.src || audio.currentSrc) || null;
+  // A private selection must not generate listening events, even with general consent.
+  const currentItem = () => audio.dataset?.privateListening ? null : sourceMap.get(audio.src || audio.currentSrc) || null;
   const position = () => Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
   const clock = () => { const value = Number(now()); return Number.isFinite(value) ? value : 0; };
   const rate = () => { const value = Number(audio.playbackRate); return Number.isFinite(value) && value > 0 ? Math.min(4, Math.max(.25, value)) : 1; };

@@ -22,7 +22,7 @@
 <meta name="twitter:image" content="https://superthoughts.com/images/share/superthoughts-forest-v1.jpg">
 <meta name="twitter:image:alt" content="Sunlight streams through misty trees behind the words “Superthoughts. Make space for bigger thoughts.”">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#0d1e20">
+<meta name="theme-color" content="#0c2020">
 <title>Superthoughts · Guided meditation and original music</title>
 <meta name="description" content="Guided meditation and original music by Josh Sundby. Let go of old patterns, tune in to a new frequency and practice new ways of being, a few quiet minutes at a time.">
 <link rel="icon" href="data:,">
@@ -44,7 +44,7 @@
   <nav aria-label="Main">
     <button data-action="library" aria-label="Library"><i data-icon="search"></i><span>Library</span></button>
     <button data-jump="music">Music</button>
-    <a href="/recovery/">Recovery</a>
+    <button data-panel="recovery">Recovery</button>
     <button data-panel="about">About</button>
     <button class="join" data-jump="membership">Membership</button>
   </nav>
@@ -52,7 +52,7 @@
 </header>
 <main>
   <noscript><p class="static-links"><a href="/sessions/before-you-pick-up-the-phone/">Listen to Before You Check Anything</a> · <a href="/library.html">Library</a> · <a href="https://members.superthoughts.com/join">Membership</a></p></noscript>
-  <section id="hero" aria-labelledby="welcome">
+  <section id="hero" tabindex="-1" aria-labelledby="welcome">
     <picture class="landscape"><source id="mobileForest" srcset="/listening/reading/morning.webp" type="image/webp" media="(max-aspect-ratio: 3/4)"><img id="forest" fetchpriority="high" src="/images/session-covers/before-you-pick-up-the-phone.jpg" alt="" width="1200" height="707"></picture>
     <div class="nature arrival">
       <div class="intro">
@@ -68,12 +68,12 @@
         <button data-scene="three-minute-reset" aria-label="Midday, Three Minute Reset" aria-pressed="false"></button>
         <button data-scene="still-enough-to-sleep" aria-label="Night, Still Enough to Sleep" aria-pressed="false"></button>
       </div>
-      <button class="heroExplore" data-jump="collection">Explore the library</button>
+      <button class="heroExplore" data-jump="collection">Explore collections <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7" stroke="currentColor" stroke-width="1.55" fill="none"/></svg></button>
       <p class="reassure">Free to listen. <span>No account needed.</span></p>
     </div>
   </section>
-  <section id="collection" tabindex="-1" class="paper">
-    <div class="section-top"><p class="eyebrow">From the library</p><button class="underline" data-action="library">Browse all</button></div>
+  <section id="collection" tabindex="-1" aria-label="Featured collections">
+    <div class="section-top"><p class="eyebrow">From the library</p><button class="underline" data-action="library">Open the library</button></div>
     <div id="topics" role="group" aria-label="Choose a collection">
       <button data-topic="after" aria-pressed="true">After a hard day</button>
       <button data-topic="before" aria-pressed="false">Before a decision</button>
@@ -81,8 +81,8 @@
       <button data-topic="rest" aria-pressed="false">Falling asleep</button>
     </div>
     <div class="selection">
+      <div id="picture" aria-hidden="true"><img loading="lazy" decoding="async" id="curated" alt=""></div>
       <div class="selection-body" aria-live="polite"><h2 id="storyTitle"></h2><p id="storyLine"></p><div id="picks"></div></div>
-      <button id="picture"><img loading="lazy" id="curated" alt=""><span id="imageLabel"></span></button>
     </div>
   </section>
   <section id="music" tabindex="-1">
@@ -96,11 +96,11 @@
         <button data-tone="drift" aria-pressed="false">Drift</button>
         <button data-tone="afterglow" aria-pressed="false">Afterglow</button>
       </div>
-      <button data-action="allMusic" class="underline">All music</button>
+      <button data-action="allMusic" class="underline">Browse all music</button>
     </div>
     <button class="p-motion" data-action="motion"></button>
   </section>
-  <section class="note paper">
+  <section id="studioNote" class="note">
     <figure><img loading="lazy" src="/images/art/still-enough-to-listen.jpg" width="768" height="768" alt="A quiet stretch of water at daybreak"></figure>
     <div><button class="maker" data-panel="about"><img loading="lazy" src="/listening/reading/josh.webp" width="46" height="46" alt=""><span>Josh Sundby<small>Guide and composer</small></span></button>
       <h2>Listen to the space between words.</h2>
@@ -108,11 +108,11 @@
       <button class="entry" data-id="still-enough-to-listen"><span class="disc"><i data-icon="play"></i></span><span>Still Enough to Listen<small>9 min · Free</small></span></button>
     </div>
   </section>
-  <aside class="paper" id="morningNote" aria-labelledby="seriesTitle">
-    <div><h2 id="seriesTitle">Three Mornings</h2><p>Three free recordings to start your day, followed by a letter from Josh. Listen here or get the series by email.</p></div>
-    <button class="underline" data-panel="mornings">Get the free series</button>
+  <aside id="morningNote" aria-labelledby="seriesTitle">
+    <div><h2 id="seriesTitle">Three Mornings</h2><p>Three recordings to start your day, followed by a letter from Josh.</p></div>
+    <button class="underline" data-letter="0">Read and listen</button>
   </aside>
-  <section class="paper" id="listenerQuotes" aria-labelledby="listenerQuotesTitle">
+  <section id="listenerQuotes" aria-labelledby="listenerQuotesTitle">
     <h2 id="listenerQuotesTitle">From listeners</h2>
     <ul role="list">
       <li><figure><blockquote><p>“The music perfect, gorgeous pacing, a very nice voice.”</p></blockquote><figcaption>Amrita</figcaption></figure></li>
@@ -121,6 +121,7 @@
     </ul>
   </section>
   <section id="membership" tabindex="-1">
+    <img class="member-scene" src="/images/session-covers/still-enough-to-sleep.jpg" loading="lazy" alt="">
     <div class="invite">
       <p class="eyebrow">Membership</p><h2>A place to come back to.</h2>
       <p>For the mornings you wake up running the old pattern. For the nights you want the music to keep playing long after the last word.</p>
@@ -142,20 +143,64 @@
   </section>
   <footer>
     <a class="brand" href="#hero">Superthoughts</a>
-    <div><a href="/library.html">Library</a><a href="/recovery/">Recovery</a><a href="https://members.superthoughts.com/login">Sign in</a><a href="about.html">About</a><a href="guides/">Guides</a><a href="explore.html#practice">Your practice</a><button data-panel="notes">Email notes</button><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><button type="button" data-analytics-settings>Privacy choices</button><a href="contact.html">Contact</a><a href="https://www.google.com/preferences/source?q=superthoughts.com">Add us on Google</a></div>
+    <div><button data-action="library">Library</button><button data-jump="music">Music</button><a href="/recovery/">Recovery</a><button data-letter="0">Three Mornings</button><a href="https://members.superthoughts.com/login">Sign in</a><button data-panel="about">About</button><a href="guides/">Guides</a><a href="explore.html#practice">Your practice</a><button data-panel="notes">Email notes</button><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><button type="button" data-analytics-settings>Privacy choices</button><a href="contact.html">Contact</a><a href="https://www.google.com/preferences/source?q=superthoughts.com">Add us on Google</a></div>
     <p>Superthoughts recordings are for relaxation and entertainment, made as art. They are not medical or mental health care.</p>
   </footer>
 </main>
 <dialog id="sheet" aria-labelledby="sheetTitle"><div class="sheets">
-  <div class="sheethead"><h2 id="sheetTitle"></h2><button data-action="close" aria-label="Close panel" class="circle"><i data-icon="close"></i></button></div>
-  <section id="menu"><button data-action="library">Library</button><button data-jump="music">Music</button><a href="/recovery/">Recovery</a><button data-panel="mornings">Three Mornings</button><button data-jump="membership">Membership</button><button data-panel="about">About</button><a class="underline" href="https://members.superthoughts.com/login" target="_blank" rel="noopener noreferrer">Member sign in</a></section>
+  <div class="sheethead"><button class="brand" data-jump="hero" aria-label="Superthoughts home">Superthoughts</button><button data-action="close" aria-label="Close panel" class="circle"><i data-icon="close"></i></button></div>
+  <h2 id="sheetTitle"></h2>
+  <section id="menu">
+    <button data-action="library">Library</button>
+    <button data-jump="music">Music</button>
+    <button data-panel="recovery">Recovery</button>
+    <button data-letter="0">Three Mornings</button>
+    <button data-panel="about">About</button>
+    <button data-jump="membership">Membership</button>
+    <a class="myAccount" href="https://members.superthoughts.com/login">Member sign in</a>
+  </section>
   <section id="library">
     <label class="search"><i data-icon="search"></i><input id="search" type="search" aria-label="Search by title, moment or duration" autocomplete="off" placeholder="Try “5 minutes after an argument”"></label>
     <div class="sorts"><button data-sort="all" aria-pressed="true">All</button><button data-sort="free" aria-pressed="false">Free</button><button data-sort="short" aria-pressed="false">Up to 5 min</button><button data-sort="music" aria-pressed="false">Music</button></div>
-    <a class="underline fullLibrary" href="/library.html">Browse by topic and save for offline</a>
-    <a class="underline fullLibrary" href="/recovery/">Recovery collections</a>
-    <p id="resultCount" aria-live="polite"></p>
+    <div class="library-tools">
+      <label class="topic-pick"><select aria-label="Browse by topic" id="topicPick"><option value="">All topics</option></select><span aria-hidden="true">⌄</span></label>
+      <button data-panel="recovery">Recovery</button>
+    </div>
+    <div class="library-summary">
+      <p id="resultCount" aria-live="polite"></p>
+      <a class="underline" href="/library.html" aria-label="Open the full library to save sessions for offline listening">Offline listening</a>
+    </div>
     <div id="results"></div>
+  </section>
+  <section id="recovery">
+    <div class="lake"><img src="/images/hero-lake-960.jpg" alt="" loading="lazy"><p>You don’t have to figure out the whole day. Start with three minutes.</p></div>
+    <div id="recoveryList">
+      <article>
+        <h3>Sobriety</h3>
+        <p>When a craving comes up, give yourself a moment before deciding what to do next.</p>
+        <div data-picks="three-minute-reset open-space when-the-urge-arrives"></div>
+      </article>
+      <article>
+        <h3>Burnout</h3>
+        <p>When you’ve finally stopped for the day and some part of you is still at work.</p>
+        <div data-picks="still-enough-to-listen let-the-day-close still-enough-to-sleep"></div>
+      </article>
+      <article>
+        <h3>Emotional recovery</h3>
+        <p>For the hours after a hard conversation, or the days when you miss someone terribly.</p>
+        <div data-picks="after-a-tense-conversation for-someone-you-love-and-miss emotional-renewal"></div>
+      </article>
+    </div>
+    <p class="details">These recordings are for personal reflection and relaxation. They don’t replace professional care or addiction treatment.</p>
+    <a class="underline" href="/recovery/">Recovery guide and support</a>
+    <button class="underline" data-action="library">All recordings</button>
+  </section>
+  <section id="detail">
+    <img class="sheet-art" id="detailPhoto" alt="">
+    <p id="detailMeta" class="eyebrow"></p>
+    <h3 id="detailName"></h3><p id="detailCopy"></p>
+    <button class="pill" data-action="close">Back to listening</button>
+    <a id="sessionPage" class="underline">Open session page</a>
   </section>
   <section id="about">
     <img alt="Josh Sundby" src="/listening/reading/josh.webp" width="116" height="116" loading="lazy">
@@ -211,6 +256,7 @@
     <div class="letterNav"><button class="underline" data-panel="mornings">Three Mornings</button><button class="underline" id="nextLetter"></button></div>
   </section>
   <section id="locked">
+    <img id="lockedArt" class="sheet-art" alt="">
     <p id="lockedMeta" class="eyebrow"></p>
     <h3 id="lockedTitle"></h3><p id="lockedDescription"></p>
     <button class="pill" data-panel="plans">Explore membership</button>
@@ -239,9 +285,12 @@
 </div></dialog>
   <dialog id="player" aria-labelledby="now">
     <div class="player-bar">
-      <button class="exit" data-action="exit"><i data-icon="close"></i> Close</button>
-      <a id="sessionPage">Session page</a>
+      <span class="brand playerMark">Superthoughts</span>
+      <button id="sessionInfo" aria-label="Session info" title="Session info" data-panel="detail" class="circle">
+        <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"><path d="M12 11v7m0-12v.25"/></svg>
+      </button>
       <button data-action="motion" class="p-motion"></button>
+      <button class="exit circle" data-action="exit" aria-label="Close player"><i data-icon="close"></i></button>
     </div>
     <div id="lyrics" hidden></div>
     <div class="controls">
