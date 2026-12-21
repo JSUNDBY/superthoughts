@@ -37,7 +37,7 @@ files += ['fonts/fonts.css']
 if (ROOT/'homepage.js').is_file():files.append('homepage.js')
 if (ROOT/'images/og-listening.png').is_file():files.append('images/og-listening.png')
 # The homepage has its own versioned card. Existing library and about links retain their artwork.
-home_card='images/share/superthoughts-forest-v1.jpg'
+home_card='images/share/superthoughts-shift-v2.jpg'
 files.append(home_card)
 catalog=json.loads(subprocess.check_output(['node','-e',"global.window={};require('./pilot-catalog.js');console.log(JSON.stringify(window.STCatalog))"],cwd=ROOT))
 # Members gate (pilot-catalog.js, STAccess): when it is on, member audio streams only from the members app, so its files leave the public build.
