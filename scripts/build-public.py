@@ -37,8 +37,10 @@ files += ['fonts/fonts.css']
 if (ROOT/'homepage.js').is_file():files.append('homepage.js')
 if (ROOT/'images/og-listening.png').is_file():files.append('images/og-listening.png')
 # The homepage has its own versioned card. Existing library and about links retain their artwork.
-home_card='images/share/superthoughts-shift-v2.jpg'
+home_card='images/share/superthoughts-forest-v1.jpg'
 files.append(home_card)
+# Keep the previous URL available for existing shares.
+files.append('images/share/superthoughts-shift-v2.jpg')
 catalog=json.loads(subprocess.check_output(['node','-e',"global.window={};require('./pilot-catalog.js');console.log(JSON.stringify(window.STCatalog))"],cwd=ROOT))
 # Members gate (pilot-catalog.js, STAccess): when it is on, member audio streams only from the members app, so its files leave the public build.
 access=json.loads(subprocess.check_output(['node','-e',"global.window={};require('./pilot-catalog.js');console.log(JSON.stringify(window.STAccess))"],cwd=ROOT))
@@ -188,8 +190,11 @@ for page in OUT.rglob('*.html'):
  assert not title or '—' not in title.group(1),f'em dash in title: {page.relative_to(OUT)}'
  rel=page.relative_to(OUT).as_posix()
  if rel=='index.html':
+  headline=' '.join(re.sub(r'<[^>]+>', ' ', re.search(r'<h1\b[^>]*>(.*?)</h1>',text,re.S)[1]).split())
   for attr,tag in [('property','og:image'),('name','twitter:image')]:
    assert re.findall(fr'<meta {attr}="{tag}" content="([^"]+)"',text)==[f'{SITE}/{home_card}'],f'wrong homepage {tag}'
+   alt=re.findall(fr'<meta {attr}="{tag}:alt" content="([^"]+)"',text)
+   assert len(alt)==1 and headline and headline in alt[0],f'homepage {tag}:alt must match the headline'
  if rel=='index.html' or rel.startswith('guides/') or (rel.startswith('sessions/') and rel.count('/')==2 and page.parent.name in by_id):
   blocks=re.findall(r'<script type="application/ld\+json">(.*?)</script>',text,re.S)
   assert blocks,f'no JSON-LD: {rel}'
