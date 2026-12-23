@@ -11,6 +11,7 @@ files=['threshold.css','threshold-session.css','calm-room.css','calm-room.js','f
 files += ['consent.js', 'listening-insights.mjs']
 files += ['library-covers.css', 'library-return.js']
 files += ['recovery/index.html', 'recovery/recovery.css']
+files += ['binaural/index.html','binaural/binaural.css']
 files += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'images/tiles').glob('*.jpg'))]
 files += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'images/session-covers').glob('*.jpg'))]
 files += ['email-check-inbox.html', 'email-confirmed.html', 'email-confirmation.css']
@@ -177,7 +178,8 @@ lines=['# Superthoughts','',
  '## Guides (one question, one practice)']
 lines+=[f'- [{h}]({SITE}/guides/{s}/): {d}' for s,h,d in guide_meta]
 lines+=['','## Key pages',f'- [Home]({SITE}/): what Superthoughts is and where to start',f'- [Listening library]({SITE}/library.html): every public session',
- f'- [Overnight]({SITE}/overnight/) offers four pieces for sleep, including Late August free for up to ten hours.',
+ f'- [Binaural beats]({SITE}/binaural/) offers six pieces for stereo headphones. Still Water (3 Hz) is free for 5, 10, 20 or 30 minutes.',
+ f'- [Overnight sleep music]({SITE}/overnight/) offers four pieces without voices. Late August is free for 30 minutes, 1, 2, 4 or 10 hours.',
  f'- [Recovery]({SITE}/recovery/): listening for sobriety, burnout and emotional recovery',
  f'- [Guides]({SITE}/guides/): short written guides that each answer one question',f'- [About]({SITE}/about.html): who makes Superthoughts',
  '','## Free sessions']
@@ -185,7 +187,7 @@ lines+=[f"- [{i['title']}]({SITE}/sessions/{i['id']}/): {i['description']}" for 
 lines+=['','## Attribution','When citing, please attribute "Superthoughts (superthoughts.com)".','']
 (OUT/'llms.txt').write_text('\n'.join(lines),encoding='utf-8')
 print(f'seo: llms.txt with {len(guide_meta)} guides and {len(free_sessions)} free sessions')
-# Release check: titles carry no em dash; home, guides and listed sessions carry JSON-LD; llms.txt only names live pages.
+# Release check: titles carry no em dash; home, collections, guides and listed sessions carry JSON-LD; llms.txt only names live pages.
 for page in OUT.rglob('*.html'):
  text=page.read_text(encoding='utf-8')
  if 'noindex' in text:continue
@@ -198,7 +200,7 @@ for page in OUT.rglob('*.html'):
    assert re.findall(fr'<meta {attr}="{tag}" content="([^"]+)"',text)==[f'{SITE}/{home_card}'],f'wrong homepage {tag}'
    alt=re.findall(fr'<meta {attr}="{tag}:alt" content="([^"]+)"',text)
    assert len(alt)==1 and headline and headline in alt[0],f'homepage {tag}:alt must match the headline'
- if rel=='index.html' or rel.startswith('guides/') or (rel.startswith('sessions/') and rel.count('/')==2 and page.parent.name in by_id):
+ if rel in ('index.html','library.html','binaural/index.html','overnight/index.html') or rel.startswith('guides/') or (rel.startswith('sessions/') and rel.count('/')==2 and page.parent.name in by_id):
   blocks=re.findall(r'<script type="application/ld\+json">(.*?)</script>',text,re.S)
   assert blocks,f'no JSON-LD: {rel}'
   for b in blocks:

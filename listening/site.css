@@ -748,6 +748,7 @@ button.circle:focus:not(:focus-visible){outline:none}
     linear-gradient(95deg,#081c1eb0 6%,#091a1c80 38%,#071819cc 70%,#091b1ccc);
 }
 #binaural .eyebrow {margin:0 0 20px}
+.binaural-copy a{text-decoration:underline;text-underline-offset:.18em;text-decoration-color:#f4f3ea80}
 .binaural-copy {max-width:35ch;margin:22px 0 32px;color:#f4f3ea}
 .headphone-note {display:flex;gap:10px;align-items:center;font-size:.96rem;font-weight:410;letter-spacing:0}
 .headphone-note svg {width:21px;height:21px}
