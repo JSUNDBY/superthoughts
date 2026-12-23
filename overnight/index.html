@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09171c">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://superthoughts.com/overnight/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Overnight · Superthoughts">
+<meta property="og:description" content="Four pieces of original music for sleep. Listen to Late August for up to ten hours, free.">
+<meta property="og:url" content="https://superthoughts.com/overnight/">
+<meta property="og:image" content="https://superthoughts.com/images/hero-lake.jpg">
+<meta property="og:image:alt" content="The last light over a still lake between wooded hills.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://superthoughts.com/images/hero-lake.jpg">
+<title>Overnight · Superthoughts</title>
+<meta name="description" content="Four long pieces of original music for sleep. Listen to Late August for up to ten hours, free.">
+<link rel="icon" href="/images/favicon.svg">
+<link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/overnight/overnight.css">
+<script type="module" src="/overnight/overnight.js"></script>
+</head>
+<body>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M21 14a9 9 0 0 1-11-11A9.1 9.1 0 1 0 21 14Z"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.8 12.6C-1.2 7.3 5.9.1 11.1 5.4l.9.9.9-.9c5.2-5.3 12.3 1.9 7.3 7.2Z"/></symbol>
+  <symbol id="pulse" viewBox="0 0 24 24"><path d="M3 10v4M7.5 6v12M12 3v18M16.5 8v8M21 10v4" stroke-width="2"/></symbol>
+  <symbol id="playIcon" viewBox="0 0 24 24"><path d="M6 4.4c0-1.1 1.1-1.6 2-1.1l12 7.6c.8.5.8 1.7 0 2.2L8 20.7c-.9.5-2 0-2-1.1Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="pauseIcon" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+</svg>
+<div class="scene" aria-hidden="true"><img id="photo" src="/images/hero-lake.jpg" alt="" fetchpriority="high"></div>
+<header>
+  <a href="/" class="brand" aria-label="Superthoughts home">Superthoughts</a>
+  <button id="dim" title="Dim the screen"><svg aria-hidden="true"><use href="#moon"/></svg>Dim<span> screen</span></button>
+</header>
+<main>
+  <div class="intro"><h1>Overnight</h1><p>Four pieces of music for sleep.</p></div>
+  <div class="listening">
+    <section class="console" aria-label="Player">
+      <div class="record">
+        <button class="disc" id="play" aria-label="Play Late August"><svg aria-hidden="true"><use href="#playIcon"/></svg></button>
+        <div><h2 id="title">Late August</h2><p id="texture">Two soft notes on electric piano</p></div>
+        <button id="save" aria-label="Make Late August your favorite" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+      </div>
+      <audio id="audio" preload="none" playsinline></audio>
+      <div class="progress">
+        <input id="scrub" type="range" min="0" max="36000" value="0" step="1" aria-label="Playback position">
+        <div class="times"><span id="elapsed">0:00:00</span><span id="length">10:00:00</span></div>
+      </div>
+      <div class="timer-label"><h3 id="timerLabel">Sleep timer</h3><span id="timerInfo">10 hours</span></div>
+      <div id="lengths" role="group" aria-labelledby="timerLabel">
+        <button data-min="30" aria-pressed="false">30 min</button>
+        <button data-min="60" aria-pressed="false">1 hr</button>
+        <button data-min="120" aria-pressed="false">2 hr</button>
+        <button data-min="240" aria-pressed="false">4 hr</button>
+        <button data-min="all" aria-pressed="true">All night</button>
+      </div>
+      <p role="status" id="status">The music fades to silence at the end.</p>
+    </section>
+    <section aria-label="Overnight pieces" id="collection"></section>
+  </div>
+  <noscript>Turn on JavaScript to play these recordings.</noscript>
+</main>
+<footer><a href="/#music" id="back">All music</a><a href="https://members.superthoughts.com/login" id="account">Member sign in</a></footer>
+<dialog id="locked" aria-labelledby="lock-title">
+  <form method="dialog"><button aria-label="Close" class="close">×</button></form>
+  <h2 id="lock-title"></h2>
+  <p id="lock-copy"></p>
+  <a class="join" href="https://members.superthoughts.com/join" target="_blank" rel="noopener noreferrer">Explore membership</a>
+  <a id="login" href="https://members.superthoughts.com/login" target="_blank" rel="noopener noreferrer">Member sign in</a>
+  <button class="free">Listen to Late August free</button>
+</dialog>
+<button id="shade" aria-label="Restore screen" hidden><span>Tap anywhere to return</span></button>
+</body>
+</html>

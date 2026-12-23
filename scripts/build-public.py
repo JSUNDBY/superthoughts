@@ -23,6 +23,8 @@ files += [
 ]
 # Partner doorway: superthoughts.com/watershed for Watershed spa guests (table-card QR). Josh approved 2026-12-07. noindex.
 files += ['watershed/index.html']
+# Overnight audio streams from the membership service. No recordings ship in the site build.
+files += ['overnight/index.html','overnight/overnight.css','overnight/overnight.js']
 # Room: all-day sound and light for a spa or quiet room, played or left alone. Josh asked to publish it 2026-12-08. noindex.
 files += ['room/index.html','room/room.js','room/schedule.js','room/render.js','room/render.html','room/engine/soundbath.js']
 if (ROOT/'images/art/still-enough-motion-loop.mp4').is_file():files.append('images/art/still-enough-motion-loop.mp4')
@@ -175,6 +177,7 @@ lines=['# Superthoughts','',
  '## Guides (one question, one practice)']
 lines+=[f'- [{h}]({SITE}/guides/{s}/): {d}' for s,h,d in guide_meta]
 lines+=['','## Key pages',f'- [Home]({SITE}/): what Superthoughts is and where to start',f'- [Listening library]({SITE}/library.html): every public session',
+ f'- [Overnight]({SITE}/overnight/) offers four pieces for sleep, including Late August free for up to ten hours.',
  f'- [Recovery]({SITE}/recovery/): listening for sobriety, burnout and emotional recovery',
  f'- [Guides]({SITE}/guides/): short written guides that each answer one question',f'- [About]({SITE}/about.html): who makes Superthoughts',
  '','## Free sessions']

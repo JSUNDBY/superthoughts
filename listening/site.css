@@ -57,7 +57,7 @@ dialog::backdrop{background:#070b0d66;backdrop-filter:blur(10px)}
 #sheet{position:fixed;margin:0 0 0 auto;width:min(100%,610px);background:var(--paper);min-height:100dvh;max-height:100dvh}
 .sheets{padding:32px clamp(20px,4vw,55px) max(52px,env(safe-area-inset-bottom))}
 .circle{border:1px solid color-mix(in srgb,currentColor 35%,transparent);width:44px;height:44px}
-#menu button{font-size:1.7rem;display:flex;align-items:center;min-height:44px;margin-bottom:15px}
+#menu button,#menu>a:not(.myAccount){font-size:1.7rem;display:flex;align-items:center;min-height:44px;margin-bottom:15px}
 .search{gap:13px;border-bottom:1px solid currentColor}
 .search input{height:52px;font-size:1rem;width:100%;min-width:0}
 .search input::placeholder{color:inherit;opacity:.7}
@@ -528,6 +528,12 @@ header nav button:focus-visible,.circle:focus-visible{outline-offset:3px}
 #tones button{font-size:1.05rem;padding-bottom:11px}
 #soundName {color:var(--ink);font-weight:440;font-size:clamp(1.05rem,1.5vw,1.25rem)}
 #music .sounds .underline{font-size:.92rem;color:#dedfd5}
+#music .sounds .underline + .underline{margin-left:clamp(12px,2vw,28px)}
+@media(max-width:480px){
+  #music .sounds .underline + .underline{margin:0 auto;display:flex;width:fit-content}
+  .library-summary #resultCount{flex-basis:100%}
+}
+@media(max-width:345px){.library-summary a.underline{font-size:.79rem}}
 #studioNote{padding:calc(var(--space)*.64) var(--inset) calc(var(--space)*.82);gap:7.5%;align-items:center}
 #studioNote figure {width:46%;aspect-ratio:1.04;flex:1 1 auto}
 #studioNote>div{width:46.5%;flex:none}
@@ -587,8 +593,8 @@ button.circle:focus:not(:focus-visible){outline:none}
 #sheet[data-view=menu] #sheetTitle{position:absolute;clip-path:inset(50%);width:1px;height:1px}
 #sheet[data-view=menu] .sheets:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,#0c202082,#0c2020cc 50%,#0c2020 98%),url(/listening/reading/morning.webp) 52% 37% /cover no-repeat}
 #menu{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:clamp(62px,11vh,142px)}
-#menu button{margin:0;font:340 clamp(1.7rem,3.1vw,2.45rem)/1.2 var(--reading);letter-spacing:-.028em;min-height:60px}
-#menu button:hover{color:#d4dccc}
+#menu button,#menu>a:not(.myAccount){margin:0;font:340 clamp(1.7rem,3.1vw,2.45rem)/1.2 var(--reading);letter-spacing:-.028em;min-height:60px}
+#menu button:hover,#menu>a:not(.myAccount):hover{color:#d4dccc}
 #menu .myAccount{display:flex;align-items:center;margin-top:24px;padding-top:18px;border-top:1px solid var(--rule);width:100%;justify-content:flex-start;font-size:1.14rem;letter-spacing:-.015em;min-height:70px}
 #sheet[data-view=library] #sheetTitle{margin-bottom:12px}
 #library .search{border-color:#e6e9dc85}
@@ -601,7 +607,7 @@ button.circle:focus:not(:focus-visible){outline:none}
 .library-tools select option{background:var(--forest);color:inherit}
 .topic-pick span{position:absolute;right:4px;pointer-events:none;top:9px}
 .library-tools button {font-size:.95rem;letter-spacing:-.01em}
-.library-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;border-top:1px solid var(--rule);padding-top:9px;color:var(--mist)}
+.library-summary{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;column-gap:12px;row-gap:0;margin-top:18px;border-top:1px solid var(--rule);padding-top:9px;color:var(--mist)}
 #resultCount,.library-summary a{font-size:.86rem;letter-spacing:.01em;margin:0}
 .library-summary a{min-height:44px;align-items:center;white-space:nowrap}
 #results .result{gap:14px}
