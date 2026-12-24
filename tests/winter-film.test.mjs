@@ -9,6 +9,8 @@ test('First Snow has a free native watch page without autoplay or embedded third
   const schema=JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   assert.equal(schema['@type'],'VideoObject');
   assert.equal(schema.url,url);
+  assert.equal(schema.sameAs,'https://www.youtube.com/watch?v=VbSK-heHF7o');
+  assert.ok(page.includes('href="'+schema.sameAs+'" rel="noreferrer">Watch on YouTube</a>'));
   assert.ok(schema.isAccessibleForFree);
   assert.equal(schema.duration,'PT8H');
   assert.ok(page.includes('href="'+url+'"'));
