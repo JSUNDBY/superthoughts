@@ -8,6 +8,8 @@ const session=sessions[id]||sessions.still;
 const $=s=>document.querySelector(s);
 const room=$('#room'),audio=$('#pilot-audio'),play=$('#play'),seek=$('#seek'),art=$('#session-art');
 const sleepTimerDialog = $('#sleep-timer-dialog');
+const transcript = $('#transcript-lines');
+const prerendered = transcript.hasAttribute('data-prerendered');
 let artwork;
 if(art){
  art.dataset.color=session.color;
@@ -15,7 +17,7 @@ if(art){
  $('#description').textContent=session.description;
 }
 $('#title').textContent=session.title;$('#player-title').textContent=session.title;
-document.title=`${session.title} · Superthoughts`;
+if (!prerendered) document.title=`${session.title} · Superthoughts`;
 const item=(window.STCatalog||[]).find(s=>s.id===session.id);
 if(!item)throw Error('Missing session metadata');
 audio.src=item.src;seek.max=session.duration;$('#duration').textContent=clock(session.duration);
@@ -64,7 +66,23 @@ if(artwork){
 }
 function syncFull(){const full=document.fullscreenElement===room||room.classList.contains('expanded');$('#fullscreen').textContent=full?'Exit full screen':'Full screen';$('#fullscreen').setAttribute('aria-pressed',String(full));reveal()}
 $('#fullscreen').addEventListener('click',async()=>{if(document.fullscreenElement){await document.exitFullscreen()}else if(room.classList.contains('expanded')){room.classList.remove('expanded');document.body.classList.remove('has-expanded')}else{try{if(!room.requestFullscreen)throw Error('fallback');await room.requestFullscreen()}catch{room.classList.add('expanded');document.body.classList.add('has-expanded')}}syncFull()});document.addEventListener('fullscreenchange',syncFull);
-fetch(item.cues).then(r=>{if(!r.ok)throw Error('cues unavailable');return r.json()}).then(data=>{cues=data;const lines=$('#transcript-lines');lines.replaceChildren(...cues.map(c=>{const p=document.createElement('p');p.textContent=c.text;return p}));updateCaption()}).catch(()=>{$('#transcript-lines').textContent='The words could not load. The recording is still available.'});
+fetch(item.cues).then(response => {
+ if (!response.ok) throw Error('cues unavailable');
+ return response.json();
+}).then(data => {
+ if (!Array.isArray(data)) throw Error('invalid cues');
+ cues = data;
+ if (!prerendered) {
+  transcript.replaceChildren(...cues.map(cue => {
+   const paragraph = document.createElement('p');
+   paragraph.textContent = cue.text;
+   return paragraph;
+  }));
+ }
+ updateCaption();
+}).catch(() => {
+ if (!prerendered) transcript.textContent = 'The words could not load. The recording is still available.';
+});
 if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:session.title,artist:'Superthoughts',artwork:[{src:new URL(`images/art/${session.id}.jpg`,document.baseURI).href,sizes:'768x768',type:'image/jpeg'}]});navigator.mediaSession.setActionHandler('play',()=>{if(audio.paused)play.click()});navigator.mediaSession.setActionHandler('pause',()=>audio.pause());navigator.mediaSession.setActionHandler('seekto',event=>{if(Number.isFinite(event.seekTime)){audio.currentTime=event.seekTime;update()}})}
 addEventListener('pagehide',()=>{playback.flush();clearTimeout(hideTimer);clearTimeout(captionTimer)});
 addEventListener('pageshow',event=>{if(event.persisted&&!artwork)reveal()});

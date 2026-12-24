@@ -1,19 +1,26 @@
+const snowCover = '/overnight/first-snow.jpg';
 const tracks = [
-  ['late-august', 'Late August', 'Two soft notes on electric piano', 10, 'hero-lake'],
+  ['late-august', 'Late August', 'Two soft notes on electric piano', 10, 'hero-lake', true],
+  ['first-snow', 'First Snow', 'Soft electric piano and sustained bowed piano', 8, 'first-snow', true],
   ['lamplight', 'Lamplight', 'Slow chords on electric piano', 8, 'afterglow'],
   ['night-ferry', 'Night Ferry', 'Low notes on a bowed piano', 8, 'deep-tonal-rest'],
   ['after-snow', 'After Snow', 'Soft, suspended chords', 8, 'drift-into-sleep']
-].map(([id,title,note,hours,art],i)=>({
-  id,title,note,hours,free:i===0,
-  landscape: i ? '/images/session-covers/'+art+'.jpg' : '/images/hero-lake.jpg',
-  tile: i ? '/images/tiles/'+art+'.jpg' : '/images/hero-lake-960.jpg',
-  artwork: i ? '/images/art/'+art+'.jpg' : '/images/hero-lake-960.jpg'
-}));
+].map(([id,title,note,hours,art,free=false])=>{
+  const cover = id === 'first-snow' ? snowCover : null;
+  const isLake = id === 'late-august';
+  return {
+    id,title,note,hours,free,
+    landscape: cover || (isLake ? '/images/hero-lake.jpg' : '/images/session-covers/'+art+'.jpg'),
+    tile: cover || (isLake ? '/images/hero-lake-960.jpg' : '/images/tiles/'+art+'.jpg'),
+    artwork: cover || (isLake ? '/images/hero-lake-960.jpg' : '/images/art/'+art+'.jpg')
+  };
+});
 const $ = s => document.querySelector(s);
 const audio = $('#audio'), dialog = $('#locked'), seek = $('#scrub'), play = $('#play');
 const service = 'https://members.superthoughts.com';
 const favKey = 'st.overnight.favorite.v1';
-let current = tracks[0], minutes = 'all', member = false, favourite, pending, version=0;
+const linkedTrack = tracks.find(track => track.free && location.hash === '#' + track.id);
+let current = linkedTrack || tracks[0], minutes = 'all', member = false, favourite, pending, version=0;
 let fadeTimer, checking, action = 0;
 try { favourite = localStorage.getItem(favKey) } catch {}
 const status = msg => $('#status').textContent = msg;
@@ -97,7 +104,7 @@ function start(){
 function lock(track){
   pending=track;
   $('#lock-title').textContent=track.title;
-  $('#lock-copy').textContent='Members can listen to all four pieces. Late August is free for the whole night.';
+  $('#lock-copy').textContent='Members can listen to all five pieces. Late August and First Snow are free for the whole night.';
   if(!dialog.open)dialog.showModal();
 }
 async function access(){
@@ -122,7 +129,7 @@ async function refresh(initial=false) {
       status('Sign in again to hear the members’ pieces.');
     }else if(member && pending && dialog.open){
       dialog.close();select(pending);status('Ready. Tap play to begin.');
-    }else if(initial && !action && sequence===action){
+    }else if(initial && !linkedTrack && !action && sequence===action){
       const saved=tracks.find(t=>t.id===favourite && allowed(t));
       if(saved && current!==saved)select(saved);
     }

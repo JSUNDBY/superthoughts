@@ -107,3 +107,5 @@ dialog .free{font-size:.9rem;color:var(--dim);border-top:1px solid var(--line);p
 .liner dd{margin:0}
 .liner a{justify-content:flex-start;text-decoration:underline;text-underline-offset:.25em;padding:.5rem 0}
 .liner p:last-of-type{margin-bottom:.5rem}
+.film-link{align-self:flex-start;justify-content:flex-start;font-size:.95rem;margin-top:20px;color:var(--lit);text-decoration:underline;text-underline-offset:.3em}
+.film-link+.liner{margin-top:0}

@@ -6,9 +6,13 @@ import {binaural, lengths} from '../listening/binaural.mjs';
 const read = file => readFileSync(new URL('../'+file, import.meta.url), 'utf8');
 const base = 'https://superthoughts.com';
 const schema = html => JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
-const night = [...read('overnight/overnight.js').matchAll(/\['[^']+', '([^']+)', '[^']+', (\d+), '/g)]
-  .map(([,title,hours],i)=>({title,hours:Number(hours),free:i===0}));
-assert.equal(night.length,4);
+const night = [
+  ['Late August', 10, true],
+  ['First Snow', 8, true],
+  ['Lamplight', 8, false],
+  ['Night Ferry', 8, false],
+  ['After Snow', 8, false]
+].map(([title,hours,free])=>({title,hours,free}));
 for (const [slug,tracks,video] of [
   ['binaural',binaural,'9PDdU60HN6k'],
   ['overnight',night,'5cySxVRGoFs']
@@ -48,11 +52,17 @@ for (const [slug,tracks,video] of [
     assert.ok(html.includes(lengths.slice(0,-1).join(', ')+' or '+lengths.at(-1)+' minutes'));
     const player=read('index.html').match(/<section id="binaural"[\s\S]*?<\/section>/)[0];
     assert.ok(player.includes('href="/binaural/"'));
+  }else{
+    const firstSnow=items.find(({item})=>item.name==='First Snow').item;
+    assert.equal(firstSnow.url,base+'/overnight/first-snow/');
+    assert.match(firstSnow.description,/electric piano and sustained bowed piano, without voices/);
+    assert.ok(html.includes('href="/overnight/first-snow/"'));
   }
 });
 test('the library describes its content without loading the player',()=>{
   const html=read('library.html');
   assert.equal(schema(html).url,base+'/library.html');
   assert.ok(html.includes('href="/#binaural"'));
+  assert.ok(html.includes('href="/overnight/#first-snow">First Snow</a>'));
   assert.doesNotMatch(html,/noindex/);
 });

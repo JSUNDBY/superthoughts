@@ -1,0 +1,30 @@
+import {test} from 'node:test';
+import {readFileSync,existsSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const root=new URL('../',import.meta.url);
+const read=path=>readFileSync(new URL(path,root),'utf8');
+const page=read('overnight/first-snow/index.html');
+test('First Snow has a free native watch page without autoplay or embedded third-party players',()=>{
+  const url='https://superthoughts.com/overnight/first-snow/';
+  const schema=JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(schema['@type'],'VideoObject');
+  assert.equal(schema.url,url);
+  assert.ok(schema.isAccessibleForFree);
+  assert.equal(schema.duration,'PT8H');
+  assert.ok(page.includes('href="'+url+'"'));
+  assert.doesNotMatch(page,/noindex|<iframe|autoplay|<script src/i);
+  assert.match(page,/<video controls playsinline preload="none"/);
+  assert.ok(page.includes('src="'+schema.contentUrl+'"'));
+  assert.ok(existsSync(new URL('.'+new URL(schema.thumbnailUrl).pathname,root)));
+  assert.equal(read('sitemap.xml').split('<loc>'+url+'</loc>').length,2);
+  assert.ok(page.includes('href="/overnight/#first-snow"'));
+  assert.ok(read('overnight/index.html').includes('href="/overnight/first-snow/"'));
+});
+test('the sleep guide offers all four listening destinations and the smoking guide distinguishes its written practice',()=>{
+  const sleep=read('guides/sleep-meditation-with-music/index.html');
+  for(const path of ['sessions/still-enough-to-sleep/','/#binaural','/overnight/#first-snow','/overnight/#late-august'])assert.ok(sleep.includes('href="'+path+'"'),path);
+  const guide=read('guides/meditation-to-quit-smoking/index.html');
+  assert.match(guide,/free written practice/i);
+  assert.equal((guide.match(/class="guide-practice"/g)||[]).length,4);
+  assert.ok(guide.indexOf('id="one-minute-practice"')<guide.indexOf('class="guide-practice"'));
+});

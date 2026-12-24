@@ -5,6 +5,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const icons={
   phones:'<path d="M3.5 14v-2a8.5 8.5 0 0 1 17 0v2"/><rect x="3.5" y="12.5" width="4.5" height="7" rx="1.6"/><rect x="16" y="12.5" width="4.5" height="7" rx="1.6"/>',
   lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+  arrow:'<path d="M4 12h15m-6-6 6 6-6 6"/>',
   sound:'<path d="M3 10v4M7 7v10M11 3v18M15 6v12M19 9v6M23 11v2"/>',
   play:'<path d="M6 4.4c0-1.1 1.1-1.6 2-1.1l12 7.6c.8.5.8 1.7 0 2.2L8 20.7c-.9.5-2 0-2-1.1Z" fill="currentColor" stroke="none"/>',
   pause:'<path d="M6.5 4v16M17.5 4v16" stroke-width="4.7" stroke-linecap="round"/>',
@@ -18,6 +19,12 @@ window.icon=name=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" strok
 $$('[data-icon]').forEach(i=>i.innerHTML=icon(i.dataset.icon));
 const {endings,letters}=window.LISTENING;
 const tracks=[...window.TRACKS,...binaural], byId=new Map(tracks.map(t=>[t.id,t]));
+const libraryTracks=[...tracks,{
+  title:'First Snow', note:'Soft electric piano and sustained bowed piano without voices.',
+  topic:'Overnight', tags:'sleep bedtime all night wordless instrumental',
+  hours:8, seconds:8*3600, music:true, free:true,
+  href:'/overnight/#first-snow', image:'/overnight/first-snow.jpg'
+}];
 const track=id=>byId.get(id);
 const escapeText=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const duration=t=>Math.round(t.seconds/60)+' min';
@@ -72,6 +79,7 @@ chooseLength(minutes);
 
 function rowMeta(t,inCollection,requestedLength){
   const access=t.free?'Free':member?'Included':'Members';
+  if(t.href)return t.hours+' hours · '+t.topic+' · '+access;
   if(t.hz){
     const prefix=requestedLength?Number(requestedLength)+' min':'Binaural';
     return (inCollection?'':icon('phones')+prefix+' · ')+frequency(t)+' · '+access;
@@ -79,9 +87,11 @@ function rowMeta(t,inCollection,requestedLength){
   return duration(t)+' · '+(t.music?'Music':'Guided')+' · '+access;
 }
 function row(t,inCollection=false,requestedLength=null){
-  const image='<img class="result-photo" src="'+escapeText(thumbnail(t))+'" alt="" width="64" height="64" loading="lazy" decoding="async">';
+  const image='<img class="result-photo" src="'+escapeText(t.image || thumbnail(t))+'" alt="" width="64" height="64" loading="lazy" decoding="async">';
+  const text='<span>'+escapeText(t.title)+'<small>'+rowMeta(t,inCollection,requestedLength)+'</small></span>';
+  if(t.href)return '<a class="result free" href="'+escapeText(t.href)+'">'+image+text+'<i>'+icon('arrow')+'</i></a>';
   const choice=t.hz&&requestedLength?' data-length="'+requestedLength+'"':'';
-  return '<button'+choice+' class="result '+(t.free?'free':'member')+'" data-id="'+escapeText(t.id)+'">'+image+'<span>'+escapeText(t.title)+'<small>'+rowMeta(t,inCollection,requestedLength)+'</small></span><i>'+icon(t.free||member?'play':'lock')+'</i></button>';
+  return '<button'+choice+' class="result '+(t.free?'free':'member')+'" data-id="'+escapeText(t.id)+'">'+image+text+'<i>'+icon(t.free||member?'play':'lock')+'</i></button>';
 }
 $('#binauralList').innerHTML=binaural.map(t=>row(t,true)).join('');
 function selectCollection(key){
@@ -94,7 +104,7 @@ function selectCollection(key){
 let filter='all', libraryScroll=0, lastResult=null, panelId='', lastFocus;
 const titles={binauralGuide:'Binaural beats',recovery:'Recovery',detail:'Session info',mornings:'Three Mornings',letters:'Three Mornings',notes:'Email notes',menu:'Superthoughts',library:'Library',locked:'For members',about:'About',plans:'Membership',handoff:'Your choice'};
 const search=$('#search'), topicPick=$('#topicPick');
-for(const name of new Set(tracks.map(t=>t.topic)))topicPick.add(new Option(name,name));
+for(const name of new Set(libraryTracks.map(t=>t.topic)))topicPick.add(new Option(name,name));
 topicPick.addEventListener('change',renderLibrary);
 function resetFilters(key='all'){
   filter=key;topicPick.value='';search.value='';libraryScroll=0;lastResult=null;
@@ -111,11 +121,12 @@ function norm(text){return text.toLowerCase().replace(/[’']/g,'').replace(/[^a
 function renderLibrary(){
   const query=norm(search.value);
   const q=query.replace(/\b(\d+)\s*hz\b/g,'$1hz').replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|forty five)\b/g,n=>({one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,'forty five':45})[n]);
-  const time=q.match(/\b(under |less than |within |up to )?(\d+)\s*(?:mins?|minutes?)?\b/);
+  const time=q.match(/\b(under |less than |within |up to )?(\d+)(?:\s*(mins?|minutes?|h|hrs?|hours?))?\b/);
+  const timeInMinutes=time ? Number(time[2]) * (time[3]?.startsWith('h') ? 60 : 1) : null;
   const tokens=q.replace(time?.[0]||'','').split(' ').filter(w=>w&&!/^(i|have|want|need|for|a|to|me|let|the|in|im|some|can|my|ive|free|an|please|something|with|and|after|before|only|just|of|at|most|or|under|than|listen|help|is|feel|take|time|got)$/.test(w));
-  const requestedLength=matchingLength(time,filter==='short');
+  const requestedLength=matchingLength(time && [time[0],time[1],timeInMinutes],filter==='short');
   const ranked=[];
-  for(const t of tracks){
+  for(const t of libraryTracks){
     if(topicPick.value&&t.topic!==topicPick.value)continue;
     if(query==='emotional recovery'&&!t.tags.includes(query))continue;
     const mins=Math.round(t.seconds/60);
@@ -124,7 +135,7 @@ function renderLibrary(){
     const exact=query&&title.includes(query);
     if(t.hz){
       if(requestedLength===0)continue;
-    }else if(!exact&&time&&(time[1]?(/^(under|less)/.test(time[1])?t.seconds>=60*+time[2]:t.seconds>60*+time[2]):mins!==+time[2]))continue;
+    }else if(!exact&&time&&(time[1]?(/^(under|less)/.test(time[1])?t.seconds>=60*timeInMinutes:t.seconds>60*timeInMinutes):mins!==timeInMinutes))continue;
     const hay=norm([t.title,t.note,t.topic,t.tags,t.music?'music':'guided'].join(' ')).split(' ');
     const score=tokens.filter(term=>hay.some(w=>w===term||term.length>=3&&w.startsWith(term))).length;
     if(!exact&&tokens.length&&score===0)continue;
@@ -159,7 +170,7 @@ function panel(id,back=false){
       heard>0?'I’ll send three recordings, starting with “Before You Check Anything.” The one you just heard is on day '+(heard+1)+'.':seriesIntro;
   }
   if(panelId==='library'&&sheet.open&&id!=='library'){
-    libraryScroll=sheet.scrollTop;lastResult=document.activeElement.closest('#results button');
+    libraryScroll=sheet.scrollTop;lastResult=document.activeElement.closest('#results :is(button,a)');
   }
   panelId=id;
   sheet.dataset.view=id;
@@ -503,8 +514,8 @@ async function checkMembership(){
   $('#letterInvite').hidden=true;
   $('#membership .invite').innerHTML='<h2>Your library</h2><a class="underline" href="https://members.superthoughts.com/">My account</a>';
   $('#membership .offer').innerHTML=`
-    <button data-action="library">All recordings <span>${tracks.length}</span></button>
-    <button data-action="allMusic">Music only <span>${tracks.filter(t=>t.music).length}</span></button>`;
+    <button data-action="library">All recordings <span>${libraryTracks.length}</span></button>
+    <button data-action="allMusic">Music only <span>${libraryTracks.filter(t=>t.music).length}</span></button>`;
   for(const button of $$('.result.member')){
     const trackInfo=track(button.dataset.id);
     button.querySelector('i').innerHTML=icon('play');

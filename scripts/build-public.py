@@ -25,6 +25,7 @@ files += [
 # Partner doorway: superthoughts.com/watershed for Watershed spa guests (table-card QR). Josh approved 2026-12-07. noindex.
 files += ['watershed/index.html']
 # Overnight audio streams from the membership service. No recordings ship in the site build.
+files += ['overnight/first-snow/index.html','overnight/first-snow/poster.jpg','overnight/first-snow.jpg']
 files += ['overnight/index.html','overnight/overnight.css','overnight/overnight.js']
 # Room: all-day sound and light for a spa or quiet room, played or left alone. Josh asked to publish it 2026-12-08. noindex.
 files += ['room/index.html','room/room.js','room/schedule.js','room/render.js','room/render.html','room/engine/soundbath.js']
@@ -116,6 +117,7 @@ if held:
 import html as _html
 SITE='https://superthoughts.com'
 ORG={'@type':'Organization','@id':SITE+'/#organization','name':'Superthoughts','url':SITE+'/'}
+subprocess.run(['node','scripts/render-free-transcripts.mjs','--check'],cwd=ROOT,check=True)
 guide_meta=[]  # (slug, h1, description) for every guide, in hub order
 links={}       # session id -> guides that link to it
 for g in sorted((OUT/'guides').glob('*/index.html')):
@@ -136,6 +138,7 @@ for page in sorted((OUT/'sessions').glob('*/index.html')):
  audio={'@context':'https://schema.org','@type':'AudioObject','name':item['title'],'description':item['description'],
   'url':f'{SITE}/sessions/{sid}/','duration':iso(int(item['duration'])),'encodingFormat':'audio/mpeg','inLanguage':'en',
   'genre':'Guided meditation' if item['type']=='guided' else 'Ambient music','isAccessibleForFree':free,'publisher':ORG}
+ if free:audio['creator']={'@type':'Person','@id':SITE+'/about.html#josh-sundby','name':'Josh Sundby','url':SITE+'/about.html'}
  if free:audio['contentUrl']=item['src'] if item['src'].startswith('https://') else f"{SITE}/{item['src']}"
  if (OUT/f'images/share/{sid}.jpg').is_file():audio['thumbnailUrl']=f'{SITE}/images/share/{sid}.jpg'
  elif (OUT/f'images/art/{sid}.jpg').is_file():audio['thumbnailUrl']=f'{SITE}/images/art/{sid}.jpg'
@@ -179,7 +182,8 @@ lines=['# Superthoughts','',
 lines+=[f'- [{h}]({SITE}/guides/{s}/): {d}' for s,h,d in guide_meta]
 lines+=['','## Key pages',f'- [Home]({SITE}/): what Superthoughts is and where to start',f'- [Listening library]({SITE}/library.html): every public session',
  f'- [Binaural beats]({SITE}/binaural/) offers six pieces for stereo headphones. Still Water (3 Hz) is free for 5, 10, 20 or 30 minutes.',
- f'- [Overnight sleep music]({SITE}/overnight/) offers four pieces without voices. Late August is free for 30 minutes, 1, 2, 4 or 10 hours.',
+ f'- [Overnight sleep music]({SITE}/overnight/) offers five pieces without voices. Late August (10 hours) and First Snow (8 hours) are free, with 30-minute, 1-, 2- and 4-hour timers.',
+ f'- [First Snow]({SITE}/overnight/first-snow/) is a free eight-hour winter sleep film with a dim screen and no talking.',
  f'- [Recovery]({SITE}/recovery/): listening for sobriety, burnout and emotional recovery',
  f'- [Guides]({SITE}/guides/): short written guides that each answer one question',f'- [About]({SITE}/about.html): who makes Superthoughts',
  '','## Free sessions']
@@ -200,7 +204,7 @@ for page in OUT.rglob('*.html'):
    assert re.findall(fr'<meta {attr}="{tag}" content="([^"]+)"',text)==[f'{SITE}/{home_card}'],f'wrong homepage {tag}'
    alt=re.findall(fr'<meta {attr}="{tag}:alt" content="([^"]+)"',text)
    assert len(alt)==1 and headline and headline in alt[0],f'homepage {tag}:alt must match the headline'
- if rel in ('index.html','library.html','binaural/index.html','overnight/index.html') or rel.startswith('guides/') or (rel.startswith('sessions/') and rel.count('/')==2 and page.parent.name in by_id):
+ if rel in ('index.html','library.html','binaural/index.html','overnight/index.html','overnight/first-snow/index.html','about.html') or rel.startswith('guides/') or (rel.startswith('sessions/') and rel.count('/')==2 and page.parent.name in by_id):
   blocks=re.findall(r'<script type="application/ld\+json">(.*?)</script>',text,re.S)
   assert blocks,f'no JSON-LD: {rel}'
   for b in blocks:
