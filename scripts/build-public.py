@@ -96,11 +96,16 @@ if gated:
   if src.startswith('https://'):public[src]=slug
  for name,slug in {'open-to-receive.mp3':'open-to-receive','the-quantum-reset.mp3':'the-quantum-reset'}.items():
   public[f'https://audio.superthoughts.com/free/{name}']=slug
+ local_members={i['src']:i['id'] for i in catalog if i['id'] in gated and i['src'].startswith('audio/')}
  member=lambda slug:f"{access['app']}/audio/{slug}"
  for path in OUT.rglob('*'):
   if path.suffix not in ('.html','.js','.json') or not path.is_file():continue
   text=path.read_text(encoding='utf-8');new=text
   for url,slug in public.items():new=new.replace(url,member(slug))
+  # The earliest session pages still point to relative MP3s that the member gate excludes.
+  if path.suffix=='.html' and 'audio/' in new:
+   for src,slug in local_members.items():
+    new=new.replace('src="'+src+'"','src="'+member(slug)+'"').replace('href="'+src+'"','href="'+member(slug)+'"')
   if new!=text:path.write_text(new,encoding='utf-8')
  leaks=[(str(p.relative_to(OUT)),u) for p in OUT.rglob('*') if p.suffix in ('.html','.js','.json') and p.is_file() for u in public if u in p.read_text(encoding='utf-8')]
  leaks+=[(str(p.relative_to(OUT)),'mp3') for p in OUT.rglob('*.mp3') if any(p.name.startswith(s+'-') or p.name==s+'.mp3' for s in gated)]
@@ -117,11 +122,26 @@ if held:
 import html as _html
 SITE='https://superthoughts.com'
 ORG={'@type':'Organization','@id':SITE+'/#organization','name':'Superthoughts','url':SITE+'/'}
+JOSH={'@type':'Person','@id':SITE+'/about.html#josh-sundby','name':'Josh Sundby','url':SITE+'/about.html'}
 subprocess.run(['node','scripts/render-free-transcripts.mjs','--check'],cwd=ROOT,check=True)
 guide_meta=[]  # (slug, h1, description) for every guide, in hub order
 links={}       # session id -> guides that link to it
-for g in sorted((OUT/'guides').glob('*/index.html')):
- text=g.read_text(encoding='utf-8');slug=g.parent.name
+# Earlier guide templates used an illustrated logo. Match the wordmark on the listening pages.
+old_mark='<img src="images/superthoughts-symbol.svg" width="30" height="30" alt=""><span>superthoughts.</span>'
+def guide_identity(match):
+ doc=json.loads(match[1])
+ for node in doc.get('@graph',[doc]):
+  if node.get('@type')!='Article':continue
+  if node.get('publisher',{}).get('name')=='Superthoughts':node['publisher']=ORG
+  if node.get('author',{}).get('name')=='Josh Sundby':node['author']=JOSH
+ return '<script type="application/ld+json">'+json.dumps(doc,ensure_ascii=False).replace('</','<\\/')+'</script>'
+for g in sorted((OUT/'guides').rglob('index.html')):
+ text=g.read_text(encoding='utf-8')
+ text=text.replace(old_mark,'<span>Superthoughts</span>',1)
+ text=re.sub(r'<script type="application/ld\+json">(.*?)</script>',guide_identity,text,flags=re.S)
+ g.write_text(text,encoding='utf-8')
+ if g.parent==OUT/'guides':continue
+ slug=g.parent.name
  h1=_html.unescape(re.search(r'<h1>(.*?)</h1>',text).group(1))
  desc=_html.unescape(re.search(r'<meta name="description" content="([^"]*)"',text).group(1))
  guide_meta.append((slug,h1,desc))
@@ -131,14 +151,20 @@ links={sid:[(s,h) for _,s,h in sorted(v)[:2]] for sid,v in links.items()}  # car
 by_id={item['id']:item for item in catalog}
 iso=lambda s:'PT'+(f'{s//60}M' if s>=60 else '')+(f'{s%60}S' if s%60 else '')
 pages=0
-for page in sorted((OUT/'sessions').glob('*/index.html')):
- sid=page.parent.name;item=by_id.get(sid);text=page.read_text(encoding='utf-8')
+still_id='still-enough-to-listen'
+still_page=OUT/'still-enough.html'
+for page in [still_page,*sorted((OUT/'sessions').glob('*/index.html'))]:
+ sid=still_id if page==still_page else page.parent.name
+ item=by_id.get(sid);text=page.read_text(encoding='utf-8')
  if not item or 'noindex' in text:continue
  free=sid not in gated
  audio={'@context':'https://schema.org','@type':'AudioObject','name':item['title'],'description':item['description'],
   'url':f'{SITE}/sessions/{sid}/','duration':iso(int(item['duration'])),'encodingFormat':'audio/mpeg','inLanguage':'en',
   'genre':'Guided meditation' if item['type']=='guided' else 'Ambient music','isAccessibleForFree':free,'publisher':ORG}
- if free:audio['creator']={'@type':'Person','@id':SITE+'/about.html#josh-sundby','name':'Josh Sundby','url':SITE+'/about.html'}
+ if page==still_page:
+  assert free and not item.get('unlisted') and item['src'] in text and 'data-prerendered' in text
+  audio.update(url=SITE+'/still-enough.html',name='Still Enough to Listen',description=_html.unescape(re.search(r'<meta name="description" content="([^"]+)"', text)[1]))
+ if free:audio['creator']=JOSH
  if free:audio['contentUrl']=item['src'] if item['src'].startswith('https://') else f"{SITE}/{item['src']}"
  if (OUT/f'images/share/{sid}.jpg').is_file():audio['thumbnailUrl']=f'{SITE}/images/share/{sid}.jpg'
  elif (OUT/f'images/art/{sid}.jpg').is_file():audio['thumbnailUrl']=f'{SITE}/images/art/{sid}.jpg'
@@ -173,9 +199,9 @@ indexable=lambda rel:(OUT/rel).is_file() and 'noindex' not in (OUT/rel).read_tex
 free_sessions=[i for i in catalog if i['id'] not in gated and not i.get('unlisted') and indexable(f"sessions/{i['id']}/index.html")]
 today=__import__('datetime').date.today().isoformat()
 lines=['# Superthoughts','',
- f'> Superthoughts (superthoughts.com) publishes guided meditation sessions and original music, made to be listened to slowly. '
- f'Each session is built around one real moment, such as racing thoughts at bedtime, the Sunday scaries or the pause before saying yes. '
- f'The {len(free_sessions)} free sessions listed below stream on the site; more sessions are part of a paid membership at members.superthoughts.com. '
+ f'> Superthoughts is an online library of guided mindfulness meditations and original music by Josh Sundby in Minneapolis, Minnesota. '
+ f'Listen online for free without an account, including nine minutes of guided mindfulness or up to ten hours of sleep music. '
+ 'More sessions are available with membership at members.superthoughts.com. '
  'The recordings are for relaxation and attention, made as art. They are not medical or mental health care. '
  f'This file was generated {today}.','',
  '## Guides (one question, one practice)']
@@ -186,11 +212,12 @@ lines+=['','## Key pages',f'- [Home]({SITE}/): what Superthoughts is and where t
  f'- [First Snow]({SITE}/overnight/first-snow/) is a free eight-hour winter sleep film with a dim screen and no talking.',
  f'- [Recovery]({SITE}/recovery/): listening for sobriety, burnout and emotional recovery',
  f'- [Guides]({SITE}/guides/): short written guides that each answer one question',f'- [About]({SITE}/about.html): who makes Superthoughts',
- '','## Free sessions']
+ '','## Free sessions',
+ f'- [Still Enough to Listen]({SITE}/still-enough.html) is a nine-minute guided mindfulness meditation with a full transcript.']
 lines+=[f"- [{i['title']}]({SITE}/sessions/{i['id']}/): {i['description']}" for i in free_sessions]
 lines+=['','## Attribution','When citing, please attribute "Superthoughts (superthoughts.com)".','']
 (OUT/'llms.txt').write_text('\n'.join(lines),encoding='utf-8')
-print(f'seo: llms.txt with {len(guide_meta)} guides and {len(free_sessions)} free sessions')
+print(f'seo: llms.txt with {len(guide_meta)} guides and {len(free_sessions)+1} free sessions')
 # Release check: titles carry no em dash; home, collections, guides and listed sessions carry JSON-LD; llms.txt only names live pages.
 for page in OUT.rglob('*.html'):
  text=page.read_text(encoding='utf-8')
@@ -204,7 +231,9 @@ for page in OUT.rglob('*.html'):
    assert re.findall(fr'<meta {attr}="{tag}" content="([^"]+)"',text)==[f'{SITE}/{home_card}'],f'wrong homepage {tag}'
    alt=re.findall(fr'<meta {attr}="{tag}:alt" content="([^"]+)"',text)
    assert len(alt)==1 and headline and headline in alt[0],f'homepage {tag}:alt must match the headline'
- if rel in ('index.html','library.html','binaural/index.html','overnight/index.html','overnight/first-snow/index.html','about.html') or rel.startswith('guides/') or (rel.startswith('sessions/') and rel.count('/')==2 and page.parent.name in by_id):
+ if rel.startswith('guides/'):
+  assert 'superthoughts-symbol.svg' not in text and 'deep-sleep.superthoughts.com' not in text, f'Legacy branding or program link in {rel}'
+ if rel in ('index.html','still-enough.html','library.html','binaural/index.html','overnight/index.html','overnight/first-snow/index.html','about.html') or rel.startswith('guides/') or (rel.startswith('sessions/') and rel.count('/')==2 and page.parent.name in by_id):
   blocks=re.findall(r'<script type="application/ld\+json">(.*?)</script>',text,re.S)
   assert blocks,f'no JSON-LD: {rel}'
   for b in blocks:

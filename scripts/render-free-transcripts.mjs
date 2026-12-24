@@ -4,6 +4,7 @@ import vm from 'node:vm';
 
 // Refresh these HTML blocks after updating the cue files. Pass --check to verify without writing.
 const approvedSessions = [
+  'still-enough-to-listen',
   'after-a-tense-conversation',
   'the-empowerment-practice',
   'three-minute-reset',
@@ -25,7 +26,7 @@ const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').rep
 
 const updates = approvedSessions.map(id => {
   const item = catalog.find(session => session.id === id);
-  const page = `sessions/${id}/index.html`;
+  const page = id === 'still-enough-to-listen' ? 'still-enough.html' : `sessions/${id}/index.html`;
   const html = read(page);
   assert(item?.type === 'guided' && item.cues && !item.unlisted && !memberIds.has(id) && !html.includes('noindex'),
     `${id} must be a listed free guided session`);
